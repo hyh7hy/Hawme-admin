@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#030B20" />
-<title>TIJARA STORE — Shop Smart. Live Better.</title>
+<title>TIJARA STORE — Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -12,22 +12,19 @@
 <style>
 :root{
   --bg:#030B20; --bg-sec:#07152F; --card:#0B1B38; --card-hover:#0F2247;
-  --blue:#087BFF; --blue-elec:#087CFF; --cyan:#00D5FF;
-  --white:#FFFFFF; --text-sec:#AAB9D1; --text-mut:#6B7C99;
+  --blue:#087BFF; --cyan:#00D5FF; --white:#FFFFFF;
+  --text-sec:#AAB9D1; --text-mut:#6B7C99;
   --border:#14294F; --border-soft:#0E2144;
   --success:#22C55E; --warn:#F59E0B; --danger:#EF4444;
   --grad-brand:linear-gradient(135deg,#087BFF 0%,#00D5FF 100%);
   --grad-soft:linear-gradient(135deg,rgba(8,123,255,.18) 0%,rgba(0,213,255,.10) 100%);
-  --glow-blue:0 0 0 1px rgba(8,123,255,.35),0 8px 32px -8px rgba(8,123,255,.45);
   --radius-sm:10px; --radius:14px; --radius-lg:20px; --radius-xl:26px;
-  --nav-h:64px; --header-h:60px; --safe-b:env(safe-area-inset-bottom,0px);
+  --sidebar-w:260px; --header-h:60px; --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--white);
-  min-height:100vh;min-height:100dvh;overflow-x:hidden;
-  padding-bottom:calc(var(--nav-h) + var(--safe-b));
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  min-height:100vh;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea,select{font-family:inherit;font-size:16px}
@@ -35,18 +32,16 @@ a{color:inherit;text-decoration:none}
 .tabular{font-variant-numeric:tabular-nums}
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(ellipse 70% 400px at 50% -80px,rgba(8,123,255,.18),transparent 70%),
-  radial-gradient(circle at 90% 20%,rgba(0,213,255,.06),transparent 40%),
-  radial-gradient(circle at 8% 80%,rgba(8,123,255,.06),transparent 40%)}
+  radial-gradient(circle at 90% 20%,rgba(0,213,255,.06),transparent 40%)}
 #app{position:relative;z-index:1}
 h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.15}
 p{margin:0}
-.h-hero{font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:-.03em;line-height:1.08}
-.h-sec{font-size:clamp(18px,3.6vw,24px);font-weight:800}
+.h-sec{font-size:20px;font-weight:800}
 .h-sm{font-size:14px;font-weight:700}
 .txt-sec{color:var(--text-sec)}.txt-mut{color:var(--text-mut)}
 .txt-cyan{color:var(--cyan)}.txt-blue{color:var(--blue)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:12px 20px;border-radius:var(--radius);font-weight:700;font-size:14px;
+  padding:10px 16px;border-radius:var(--radius);font-weight:700;font-size:13px;
   transition:transform .15s,opacity .15s,box-shadow .2s;white-space:nowrap}
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:var(--grad-brand);color:#03102A;box-shadow:0 6px 20px -8px rgba(8,123,255,.6)}
@@ -54,109 +49,115 @@ p{margin:0}
 .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--white)}
 .btn-ghost:hover{border-color:var(--blue);background:rgba(8,123,255,.06)}
 .btn-soft{background:var(--grad-soft);border:1px solid var(--border);color:var(--white)}
-.btn-block{width:100%}.btn-sm{padding:9px 14px;font-size:12px;border-radius:var(--radius-sm)}
-.btn-lg{padding:15px 24px;font-size:15px}
 .btn-danger{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#FCA5A5}
+.btn-success{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.4);color:#86EFAC}
+.btn-block{width:100%}.btn-sm{padding:7px 12px;font-size:11px;border-radius:8px}
+.btn-lg{padding:13px 22px;font-size:14px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
   box-shadow:0 8px 24px -12px rgba(0,0,0,.6)}
-.card-pad{padding:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;
-  font-size:13px;font-weight:600;background:var(--card);border:1px solid var(--border);
-  color:var(--text-sec);white-space:nowrap;transition:all .15s}
-.chip.active{background:var(--grad-brand);color:#03102A;border-color:transparent;font-weight:800;
-  box-shadow:0 4px 16px -6px rgba(8,123,255,.6)}
-.chip:active{transform:scale(.96)}
-.input{width:100%;padding:13px 14px;border-radius:var(--radius);background:var(--bg-sec);
-  border:1px solid var(--border);color:var(--white);font-size:15px;transition:border-color .15s}
+.card-pad{padding:16px}
+.input{width:100%;padding:11px 13px;border-radius:var(--radius);background:var(--bg-sec);
+  border:1px solid var(--border);color:var(--white);font-size:14px;transition:border-color .15s}
 .input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,123,255,.15)}
 .input::placeholder{color:var(--text-mut)}
 .label{display:block;font-size:12px;font-weight:700;color:var(--text-sec);margin-bottom:6px}
-textarea.input{resize:vertical;min-height:80px;line-height:1.5}
+textarea.input{resize:vertical;min-height:70px;line-height:1.5}
 select.input{appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23AAB9D1' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
 .row{display:flex;align-items:center}.col{display:flex;flex-direction:column}
-.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}.gap-5{gap:20px}
-.center{justify-content:center}.between{justify-content:space-between}
+.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
+.between{justify-content:space-between}.center{justify-content:center}
 .hidden{display:none!important}
-.header{position:sticky;top:0;z-index:40;background:rgba(3,11,32,.85);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border-soft)}
-.header-inner{height:var(--header-h);display:flex;align-items:center;gap:12px;padding:0 16px}
-.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+/* App shell */
+.shell{display:grid;grid-template-columns:var(--sidebar-w) 1fr;min-height:100vh}
+@media (max-width:900px){.shell{grid-template-columns:1fr}}
+.sidebar{background:var(--bg-sec);border-right:1px solid var(--border);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+@media (max-width:900px){.sidebar{display:none}}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 16px;border-bottom:1px solid var(--border);margin-bottom:10px}
 .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--grad-brand);
-  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#03102A;
-  box-shadow:0 4px 14px -4px rgba(8,123,255,.7)}
-.brand-name{font-weight:900;font-size:15px;letter-spacing:-.02em;line-height:1}
-.brand-sub{font-size:10px;font-weight:600;color:var(--cyan);letter-spacing:.04em;line-height:1;margin-top:2px}
-.search-shell{flex:1;max-width:520px;position:relative}
-.search-shell input{width:100%;height:40px;padding:0 40px 0 38px;border-radius:99px;
-  background:var(--bg-sec);border:1px solid var(--border);color:var(--white);font-size:14px}
-.search-shell input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(8,123,255,.15)}
-.search-shell .ico-l{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-mut);pointer-events:none}
-.search-shell .ico-r{position:absolute;right:6px;top:50%;transform:translateY(-50%);
-  width:28px;height:28px;border-radius:99px;display:flex;align-items:center;justify-content:center;color:var(--text-sec)}
-.search-shell .ico-r:hover{background:rgba(255,255,255,.06)}
-@media (max-width:640px){.search-shell{max-width:none}}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;height:calc(var(--nav-h) + var(--safe-b));
-  padding-bottom:var(--safe-b);background:rgba(7,21,47,.92);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
-.nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  font-size:10px;font-weight:600;color:var(--text-mut);position:relative;transition:color .15s}
-.nav-btn .nav-ico{width:22px;height:22px;transition:transform .2s}
-.nav-btn.active{color:var(--cyan)}
-.nav-btn.active .nav-ico{transform:translateY(-1px)}
-.nav-btn.active::before{content:"";position:absolute;top:0;width:26px;height:3px;
-  border-radius:0 0 99px 99px;background:var(--grad-brand);box-shadow:0 0 12px rgba(0,213,255,.8)}
-.nav-btn .badge{position:absolute;top:8px;right:calc(50% - 22px);min-width:16px;height:16px;
-  padding:0 4px;border-radius:99px;background:var(--danger);color:#fff;font-size:9px;font-weight:800;
-  display:flex;align-items:center;justify-content:center}
-.prod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:640px){.prod-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
-@media (min-width:960px){.prod-grid{grid-template-columns:repeat(4,1fr);gap:18px}}
-.prod-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s;
-  cursor:pointer;position:relative}
-.prod-card:hover{border-color:rgba(8,123,255,.5);transform:translateY(-2px)}
-.prod-img{aspect-ratio:1/1;background:var(--bg-sec);position:relative;overflow:hidden}
-.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.prod-card:hover .prod-img img{transform:scale(1.05)}
-.prod-disc{position:absolute;top:8px;left:8px;padding:3px 7px;border-radius:6px;
-  background:var(--danger);color:#fff;font-size:10px;font-weight:800;letter-spacing:.02em}
-.prod-body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.prod-cat{font-size:10px;font-weight:700;color:var(--cyan);text-transform:uppercase;letter-spacing:.05em}
-.prod-title{font-size:13px;font-weight:700;line-height:1.3;color:var(--white);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
-.prod-price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.prod-price{font-size:15px;font-weight:900;color:var(--white)}
-.prod-old{font-size:11px;color:var(--text-mut);text-decoration:line-through}
-.prod-stock{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;align-self:flex-start;margin-top:2px}
-.stock-in{background:rgba(34,197,94,.15);color:#4ADE80}
-.stock-out{background:rgba(239,68,68,.15);color:#FCA5A5}
-.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card-hover) 50%,var(--card) 75%);
-  background-size:200% 100%;animation:skel 1.4s infinite;border-radius:var(--radius)}
-@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.skel-img{aspect-ratio:1/1;border-radius:0}
-.skel-line{height:12px;border-radius:6px;margin:6px 11px}
-.skel-line.w60{width:60%}.skel-line.w40{width:40%}
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#03102A}
+.brand-name{font-weight:900;font-size:14px;letter-spacing:-.02em;line-height:1}
+.brand-sub{font-size:10px;font-weight:600;color:var(--cyan);margin-top:2px}
+.side-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+  font-size:13px;font-weight:600;color:var(--text-sec);cursor:pointer;transition:all .12s}
+.side-item:hover{background:rgba(255,255,255,.04);color:var(--white)}
+.side-item.active{background:var(--grad-soft);color:var(--cyan);border:1px solid var(--border)}
+.side-item .count{margin-left:auto;font-size:10px;font-weight:800;padding:2px 6px;border-radius:99px;
+  background:var(--grad-brand);color:#03102A}
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{height:var(--header-h);border-bottom:1px solid var(--border);background:rgba(3,11,32,.85);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:flex;align-items:center;gap:12px;padding:0 16px;position:sticky;top:0;z-index:30}
+.page-title{font-size:15px;font-weight:800;flex:1}
+.user-chip{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border-radius:99px;
+  background:var(--card);border:1px solid var(--border);font-size:12px;font-weight:700}
+.user-chip .av{width:26px;height:26px;border-radius:99px;background:var(--grad-brand);
+  display:flex;align-items:center;justify-content:center;color:#03102A;font-weight:900;font-size:12px}
+.content{padding:20px 16px 60px;flex:1}
+@media (max-width:600px){.content{padding:14px 12px 80px}}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.page-head h1{font-size:22px;font-weight:900}
+.page-head p{font-size:12px;color:var(--text-sec);margin-top:3px}
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;position:relative;overflow:hidden}
+.stat-card .s-ico{width:34px;height:34px;border-radius:10px;background:var(--grad-soft);color:var(--cyan);
+  display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.stat-card .s-val{font-size:22px;font-weight:900;line-height:1}
+.stat-card .s-lbl{font-size:11px;color:var(--text-sec);margin-top:4px;font-weight:600}
+/* Tabs */
+.tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;
+  background:var(--card);border:1px solid var(--border);color:var(--text-sec);cursor:pointer}
+.tab.active{background:var(--grad-brand);color:#03102A;border-color:transparent}
+/* Tables */
+.table-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden}
+.table{width:100%;border-collapse:collapse;font-size:13px}
+.table th{text-align:left;padding:12px 14px;font-size:11px;font-weight:800;color:var(--text-sec);
+  text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);background:var(--bg-sec)}
+.table td{padding:12px 14px;border-bottom:1px solid var(--border-soft);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tr:hover td{background:rgba(255,255,255,.02)}
+.table .cell-title{font-weight:700;font-size:13px;line-height:1.3}
+.table .cell-sub{font-size:11px;color:var(--text-mut);margin-top:2px}
+.table .thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;background:var(--bg-sec)}
+@media (max-width:700px){.table thead{display:none}
+  .table,.table tbody,.table tr,.table td{display:block;width:100%}
+  .table tr{padding:12px;border-bottom:1px solid var(--border)}
+  .table td{padding:4px 0;border:none}}
+/* Status pills */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;
+  font-size:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.p-pending,.p-review{background:rgba(245,158,11,.15);color:#FCD34D}
+.p-accepted{background:rgba(8,123,255,.15);color:#93C5FD}
+.p-preparing{background:rgba(0,213,255,.15);color:#67E8F9}
+.p-out{background:rgba(168,85,247,.15);color:#D8B4FE}
+.p-delivered,.p-listed,.p-approved{background:rgba(34,197,94,.15);color:#86EFAC}
+.p-sold{background:rgba(0,213,255,.15);color:#67E8F9}
+.p-cancelled,.p-rejected{background:rgba(239,68,68,.15);color:#FCA5A5}
+.p-verified{background:rgba(34,197,94,.15);color:#86EFAC}
+.p-unverified{background:rgba(245,158,11,.15);color:#FCD34D}
+/* Modal */
 .overlay{position:fixed;inset:0;z-index:60;background:rgba(3,11,32,.85);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .overlay.show{opacity:1;pointer-events:auto}
 @media (min-width:640px){.overlay{align-items:center;padding:16px}}
-.sheet{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:var(--card);
+.sheet{width:100%;max-width:620px;max-height:92vh;overflow-y:auto;background:var(--card);
   border:1px solid var(--border);border-radius:24px 24px 0 0;padding:20px;
   transform:translateY(20px);transition:transform .25s;padding-bottom:calc(20px + var(--safe-b))}
-@media (min-width:640px){.sheet{border-radius:var(--radius-xl);max-height:90vh;padding:24px}}
+@media (min-width:640px){.sheet{border-radius:var(--radius-xl);max-height:90vh}}
 .overlay.show .sheet{transform:translateY(0)}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
 .sheet-title{font-size:18px;font-weight:800}
-.sheet-close{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+.sheet-close{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
   background:var(--bg-sec);border:1px solid var(--border);color:var(--text-sec)}
 .sheet-close:hover{border-color:var(--danger);color:#FCA5A5}
-.sheet-grab{width:36px;height:4px;border-radius:99px;background:var(--border);margin:0 auto 12px}
-@media (min-width:640px){.sheet-grab{display:none}}
+/* Toast */
 #toast-root{position:fixed;top:calc(var(--header-h) + 12px);right:12px;left:12px;z-index:80;
   display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:flex-end}
 @media (min-width:640px){#toast-root{left:auto;max-width:380px}}
@@ -168,116 +169,60 @@ select.input{appearance:none;
 .toast.s-success{border-color:rgba(34,197,94,.5)}.toast.s-success .t-ico{color:#4ADE80}
 .toast.s-error{border-color:rgba(239,68,68,.5)}.toast.s-error .t-ico{color:#FCA5A5}
 .toast.s-info{border-color:rgba(8,123,255,.5)}.toast.s-info .t-ico{color:var(--cyan)}
-.hero{position:relative;border-radius:var(--radius-xl);overflow:hidden;padding:28px 22px;
-  background:radial-gradient(ellipse 90% 140% at 100% 0%,rgba(0,213,255,.28),transparent 55%),
-  radial-gradient(ellipse 80% 140% at 0% 100%,rgba(8,123,255,.35),transparent 60%),
-  linear-gradient(135deg,#07152F 0%,#0B1B38 100%);
-  border:1px solid rgba(8,123,255,.35);box-shadow:var(--glow-blue)}
-.hero h1{color:#fff;margin-bottom:8px;max-width:520px}
-.hero p{color:#C8D6EC;font-size:14px;line-height:1.5;max-width:460px;margin-bottom:18px}
-.hero .btn{box-shadow:0 8px 26px -8px rgba(0,213,255,.7)}
-.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
-.cat-scroll::-webkit-scrollbar{display:none}
+/* Auth screen */
+.auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.auth-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:28px;box-shadow:0 20px 50px -20px rgba(0,0,0,.8)}
+/* Skeleton */
+.skel{background:linear-gradient(90deg,var(--card) 25%,var(--card-hover) 50%,var(--card) 75%);
+  background-size:200% 100%;animation:skel 1.4s infinite;border-radius:var(--radius)}
+@keyframes skel{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel-line{height:14px;border-radius:6px;margin-bottom:8px}
+/* Empty */
 .empty{text-align:center;padding:44px 20px;color:var(--text-sec)}
 .empty .emoji{width:56px;height:56px;border-radius:16px;background:var(--grad-soft);
   border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
   margin:0 auto 14px;color:var(--cyan)}
 .empty h3{font-size:15px;font-weight:800;color:var(--white);margin-bottom:6px}
 .empty p{font-size:13px;max-width:320px;margin:0 auto}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:22px 0 12px}
-.sec-head h2{font-size:17px;font-weight:800}
-.sec-head .link{font-size:12px;font-weight:700;color:var(--cyan)}
-.stepper{display:flex;gap:4px;margin-top:12px}
-.step-dot{flex:1;height:4px;border-radius:99px;background:var(--border);transition:background .2s}
-.step-dot.done{background:var(--grad-brand);box-shadow:0 0 8px rgba(8,123,255,.5)}
-.status-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;
-  font-size:11px;font-weight:800;letter-spacing:.02em}
-.sp-pending{background:rgba(245,158,11,.15);color:#FCD34D}
-.sp-accepted{background:rgba(8,123,255,.15);color:#93C5FD}
-.sp-preparing{background:rgba(0,213,255,.15);color:#67E8F9}
-.sp-out{background:rgba(168,85,247,.15);color:#D8B4FE}
-.sp-delivered{background:rgba(34,197,94,.15);color:#86EFAC}
-.sp-cancelled{background:rgba(239,68,68,.15);color:#FCA5A5}
-.sp-review{background:rgba(245,158,11,.15);color:#FCD34D}
-.sp-listed{background:rgba(34,197,94,.15);color:#86EFAC}
-.sp-sold{background:rgba(0,213,255,.15);color:#67E8F9}
-.sp-rejected{background:rgba(239,68,68,.15);color:#FCA5A5}
-.copy-field{display:flex;align-items:center;gap:8px;background:var(--bg-sec);
-  border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px;font-size:13px}
-.copy-field .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;
-  color:var(--cyan);flex:1;word-break:break-all}
-.copy-field button{font-size:11px;font-weight:800;color:var(--blue);padding:4px 8px;border-radius:6px}
-.copy-field button:hover{background:rgba(8,123,255,.1)}
-.img-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.img-preview{aspect-ratio:1/1;border-radius:10px;overflow:hidden;position:relative;
-  background:var(--bg-sec);border:1px solid var(--border)}
-.img-preview img{width:100%;height:100%;object-fit:cover}
-.img-preview .rm{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:6px;
-  background:rgba(3,11,32,.9);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:#FCA5A5}
+/* Proof image */
+.proof-img{max-width:100%;max-height:400px;border-radius:10px;border:1px solid var(--border);object-fit:contain;background:var(--bg-sec)}
+.mobile-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;height:60px;padding-bottom:var(--safe-b);
+  background:rgba(7,21,47,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);
+  display:none;grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.mobile-nav{display:grid}}
+.mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;font-size:10px;font-weight:600;color:var(--text-mut)}
+.mobile-nav button.active{color:var(--cyan)}
+@media (max-width:900px){.content{padding-bottom:80px}}
 .divider{height:1px;background:var(--border);margin:14px 0}
-.pill-count{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;
-  background:var(--grad-soft);color:var(--cyan);border:1px solid var(--border)}
-.scroll-x{overflow-x:auto;scrollbar-width:none}.scroll-x::-webkit-scrollbar{display:none}
-.feature-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.feature-3 .f-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:12px 10px;text-align:center}
-.feature-3 .f-item .f-ico{width:32px;height:32px;border-radius:10px;background:var(--grad-soft);
-  display:flex;align-items:center;justify-content:center;margin:0 auto 8px;color:var(--cyan)}
-.feature-3 .f-item .f-t{font-size:11px;font-weight:800}
-.feature-3 .f-item .f-s{font-size:10px;color:var(--text-mut);margin-top:2px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:8px}
+.img-grid img{aspect-ratio:1/1;width:100%;object-fit:cover;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px}
+.kv .k{color:var(--text-mut);font-weight:600}
+.kv .v{font-weight:700}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="toast-root"></div>
-
-<header class="header" id="site-header">
-  <div class="header-inner wrap" style="padding:0">
-    <div class="brand" onclick="Router.go('home')" style="cursor:pointer">
-      <div class="brand-mark">T</div>
-      <div>
-        <div class="brand-name">TIJARA STORE</div>
-        <div class="brand-sub">JIMMA · ETHIOPIA</div>
-      </div>
-    </div>
-    <div class="search-shell" style="margin-left:auto">
-      <span class="ico-l"><i data-lucide="search" style="width:16px;height:16px"></i></span>
-      <input id="global-search" type="search" placeholder="Search products, categories…" autocomplete="off" aria-label="Search products">
-      <button class="ico-r hidden" id="search-clear" aria-label="Clear search"><i data-lucide="x" style="width:14px;height:14px"></i></button>
-    </div>
-  </div>
-</header>
-
-<nav class="bottom-nav" id="bottom-nav" aria-label="Primary">
-  <button class="nav-btn active" data-nav="home" onclick="Router.go('home')">
-    <span class="nav-ico"><i data-lucide="home"></i></span><span>Home</span></button>
-  <button class="nav-btn" data-nav="progress" onclick="Router.go('progress')">
-    <span class="nav-ico"><i data-lucide="activity"></i></span><span>Progress</span>
-    <span class="badge hidden" id="progress-badge">0</span></button>
-  <button class="nav-btn" data-nav="sell" onclick="Router.go('sell')">
-    <span class="nav-ico"><i data-lucide="tag"></i></span><span>Sell</span></button>
-  <button class="nav-btn" data-nav="contact" onclick="Router.go('contact')">
-    <span class="nav-ico"><i data-lucide="phone"></i></span><span>Contact</span></button>
-</nav>
-
 <div class="overlay" id="modal-root" onclick="if(event.target===this)Modals.close()">
   <div class="sheet" id="modal-sheet" role="dialog" aria-modal="true"></div>
-</div>
-<div class="overlay" id="auth-root" onclick="if(event.target===this)AuthGate.close()">
-  <div class="sheet" id="auth-sheet"></div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, onAuthStateChanged, signOut }
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword }
   from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc,
-  query, where, onSnapshot, serverTimestamp, getDocs }
+import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+  collection, addDoc, query, where, orderBy, onSnapshot, serverTimestamp, getDocs, limit }
   from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getStorage, ref as storageRef, uploadBytes, getDownloadURL }
+  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
-/* ---------------------------------------------------------------------------
-   CONFIG
---------------------------------------------------------------------------- */
+/* ============================================================================
+   ADMIN CONFIG — SAME FIREBASE PROJECT AS index.html
+   ============================================================================ */
 const FIREBASE_CONFIG = {
   apiKey:"AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
   authDomain:"my-tiktok-cbd6f.firebaseapp.com",
@@ -294,1084 +239,1005 @@ const SUPABASE_CONFIG = {
   publishableKey:"sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f",
   buckets:{ products:"product-images", submissions:"customer-submissions", proofs:"payment-proofs" }
 };
-const fbApp = initializeApp(FIREBASE_CONFIG);
-const auth  = getAuth(fbApp);
-const db    = getFirestore(fbApp);
-window.__tijara = { auth, db, SUPABASE_CONFIG };
 
-/* ---------------------------------------------------------------------------
+const fbApp = initializeApp(FIREBASE_CONFIG);
+const auth   = getAuth(fbApp);
+const db     = getFirestore(fbApp);
+
+/* ============================================================================
    UTILITIES
---------------------------------------------------------------------------- */
+   ============================================================================ */
 const ETB = new Intl.NumberFormat('en-ET',{maximumFractionDigits:0});
-const Utils = {
+const U = {
   money(n){ return `${ETB.format(Number(n)||0)} ETB`; },
   esc(s){ if(s==null) return ''; return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c])); },
-  discountPct(price,oldPrice){ const p=Number(price)||0,o=Number(oldPrice)||0;
-    if(!o||o<=p) return 0; return Math.round(((o-p)/o)*100); },
-  normalizePhone(raw){
-    let s=String(raw||'').replace(/[\s\-()]/g,'');
-    if(s.startsWith('+251')) s=s.slice(4);
-    else if(s.startsWith('251')) s=s.slice(3);
-    else if(s.startsWith('0')) s=s.slice(1);
-    if(!/^[79]\d{8}$/.test(s)) return null;
-    return '+251'+s;
-  },
-  prettyPhone(e164){ if(!e164) return ''; return '0'+String(e164).replace('+251',''); },
-  debounce(fn,ms=300){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; },
-  tsToDate(ts){ if(!ts) return null; if(typeof ts.toDate==='function') return ts.toDate();
+  ts(ts){ if(!ts) return null; if(typeof ts.toDate==='function') return ts.toDate();
     if(ts.seconds) return new Date(ts.seconds*1000); return new Date(ts); },
-  dateFmt(ts){ const d=Utils.tsToDate(ts); if(!d) return '—';
-    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); },
-  copy(text){ navigator.clipboard.writeText(text).then(
-    ()=>Toast.show('Copied','success'), ()=>Toast.show('Copy failed','error')); }
+  fmt(ts){ const d=U.ts(ts); if(!d) return '—';
+    return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+
+      d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); },
+  debounce(fn,ms=300){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a),ms); }; }
 };
 
 const Toast = {
   root: document.getElementById('toast-root'),
-  show(msg,type='info',ms=3200){
+  show(msg,type='info',ms=3400){
     const el=document.createElement('div'); el.className=`toast s-${type}`;
     const icon = type==='success'?'check-circle':type==='error'?'alert-circle':'info';
-    el.innerHTML=`<span class="t-ico"><i data-lucide="${icon}" style="width:16px;height:16px"></i></span><span>${Utils.esc(msg)}</span>`;
+    el.innerHTML=`<span class="t-ico"><i data-lucide="${icon}" style="width:16px;height:16px"></i></span><span>${U.esc(msg)}</span>`;
     this.root.appendChild(el); lucide.createIcons();
     requestAnimationFrame(()=>el.classList.add('show'));
     setTimeout(()=>{ el.classList.remove('show'); setTimeout(()=>el.remove(),220); },ms);
   }
 };
 
-/* ---------------------------------------------------------------------------
-   SUPABASE STORAGE
---------------------------------------------------------------------------- */
-const Storage = {
-  _cleanName(file){
-    const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
-    return `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+const Modals = {
+  root: document.getElementById('modal-root'), sheet: document.getElementById('modal-sheet'),
+  open(html,{wide=false}={}){
+    this.sheet.innerHTML=html; this.sheet.style.maxWidth=wide?'760px':'620px';
+    this.root.classList.add('show'); document.body.style.overflow='hidden'; lucide.createIcons();
   },
+  close(){ this.root.classList.remove('show'); document.body.style.overflow=''; this.sheet.innerHTML=''; }
+};
+
+/* ============================================================================
+   SUPABASE STORAGE HELPER (same pattern as index.html)
+   ============================================================================ */
+const StorageSB = {
+  _name(file){ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+    return `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`; },
   async upload(bucketKey,file,subPath=''){
-    const bucket = SUPABASE_CONFIG.buckets[bucketKey];
-    if(!bucket) throw new Error('Unknown bucket: '+bucketKey);
-    if(!file) throw new Error('No file selected.');
-    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type))
-      throw new Error('Only JPG, PNG, WEBP or GIF images are allowed.');
-    if(file.size > 5*1024*1024) throw new Error('Image must be under 5 MB.');
-    const name=this._cleanName(file);
+    const bucket=SUPABASE_CONFIG.buckets[bucketKey];
+    if(!bucket) throw new Error('Unknown bucket');
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('Only JPG/PNG/WEBP/GIF allowed');
+    if(file.size>5*1024*1024) throw new Error('Max 5 MB');
+    const name=this._name(file);
     const path=`${subPath?subPath.replace(/\/+$/,'')+'/':''}${name}`;
     const endpoint=`${SUPABASE_CONFIG.storageUrl}/object/${bucket}/${path}`;
-    const res=await fetch(endpoint,{
-      method:'POST',
-      headers:{ 'apikey':SUPABASE_CONFIG.publishableKey,
+    const res=await fetch(endpoint,{ method:'POST',
+      headers:{'apikey':SUPABASE_CONFIG.publishableKey,
         'Authorization':`Bearer ${SUPABASE_CONFIG.publishableKey}`,
-        'Content-Type':file.type||'image/jpeg', 'x-upsert':'true' },
-      body:file
-    });
-    if(!res.ok){ const txt=await res.text().catch(()=>'');
-      throw new Error(`Upload failed (${res.status}). ${txt.slice(0,140)}`); }
+        'Content-Type':file.type||'image/jpeg','x-upsert':'true'},
+      body:file });
+    if(!res.ok){ const t=await res.text().catch(()=>'');
+      throw new Error(`Upload failed (${res.status}) ${t.slice(0,140)}`); }
     return { bucket, path,
       publicUrl: bucketKey==='proofs' ? null :
         `${SUPABASE_CONFIG.storageUrl}/object/public/${bucket}/${path}` };
   },
   async uploadMany(bucketKey,files,subPath=''){
-    const out=[]; for(const f of files){ out.push(await this.upload(bucketKey,f,subPath)); } return out;
+    const out=[]; for(const f of files) out.push(await this.upload(bucketKey,f,subPath)); return out;
+  },
+  // Signed URL for a private proof file (requires Supabase policy that allows admin)
+  async signProof(path, expiresIn=3600){
+    const endpoint=`${SUPABASE_CONFIG.storageUrl}/object/sign/${SUPABASE_CONFIG.buckets.proofs}/${path}`;
+    const res=await fetch(endpoint,{ method:'POST',
+      headers:{'apikey':SUPABASE_CONFIG.publishableKey,
+        'Authorization':`Bearer ${SUPABASE_CONFIG.publishableKey}`,
+        'Content-Type':'application/json'},
+      body:JSON.stringify({ expiresIn }) });
+    if(!res.ok){ const t=await res.text().catch(()=>'');
+      throw new Error(`Sign failed (${res.status}) ${t.slice(0,140)}`); }
+    const j=await res.json();
+    return `${SUPABASE_CONFIG.storageUrl}${j.signedURL}`;
   }
 };
 
-/* ---------------------------------------------------------------------------
-   AUTH
---------------------------------------------------------------------------- */
-const Auth = {
-  user:null, profile:null, _recaptcha:null, _confirmation:null, _pendingPhone:null, _pendingName:null,
+/* ============================================================================
+   ADMIN AUTH
+   ============================================================================ */
+const AdminAuth = {
+  user:null,
+  isAdmin:false,
   init(){
     onAuthStateChanged(auth, async (u)=>{
-      this.user = u || null;
-      if(u){
+      this.user = u||null;
+      if(!u){ this.isAdmin=false; this.renderLogin(); return; }
+      // Check admin claim OR admin users doc
+      let admin=false;
+      try{
+        const token = await u.getIdTokenResult(true);
+        if(token.claims && token.claims.admin === true) admin=true;
+      }catch(_){}
+      if(!admin){
         try{
-          const snap=await getDoc(doc(db,'users',u.uid));
-          this.profile = snap.exists() ? {uid:u.uid, ...snap.data()} :
-            {uid:u.uid, fullName:'', phoneNumber:u.phoneNumber||''};
-        }catch(e){ this.profile={uid:u.uid, fullName:'', phoneNumber:u.phoneNumber||''}; }
-        localStorage.setItem('tijara_user', JSON.stringify(this.profile));
-      } else {
-        this.profile=null; localStorage.removeItem('tijara_user');
+          const s=await getDoc(doc(db,'admins',u.uid));
+          if(s.exists() && s.data().active===true) admin=true;
+        }catch(_){}
       }
-      Progress.onAuthChanged();
+      this.isAdmin = admin;
+      if(!admin){
+        this.renderDenied();
+      } else {
+        Shell.render();
+      }
     });
-    const cached=localStorage.getItem('tijara_user');
-    if(cached){ try{ this.profile=JSON.parse(cached); }catch(_){} }
   },
-  isAuthed(){ return !!this.user; },
-  async ensureVerifiedRecaptcha(){
-    if(this._recaptcha){ try{ await this._recaptcha.clear(); }catch(_){} this._recaptcha=null; }
-    if(!document.getElementById('recaptcha-anchor-node')){
-      const host=document.createElement('div'); host.id='recaptcha-anchor-node';
-      host.style.display='none'; document.body.appendChild(host);
-    }
-    this._recaptcha=new RecaptchaVerifier(auth,'recaptcha-anchor-node',{
-      size:'invisible', 'callback':()=>{}, 'expired-callback':()=>{ this._recaptcha=null; }
-    });
-    await this._recaptcha.render();
-    return this._recaptcha;
-  },
-  async startPhoneSignIn(rawPhone,fullName){
-    const e164=Utils.normalizePhone(rawPhone);
-    if(!e164) throw new Error('Enter a valid Ethiopian phone number (e.g. 09XXXXXXXX).');
-    if(!fullName||fullName.trim().length<2) throw new Error('Enter your full name.');
-    const verifier=await this.ensureVerifiedRecaptcha();
-    const result=await signInWithPhoneNumber(auth,e164,verifier);
-    this._confirmation=result; this._pendingPhone=e164; this._pendingName=fullName.trim();
-    return e164;
-  },
-  async confirmOtp(code){
-    if(!this._confirmation) throw new Error('Start sign-in again.');
-    if(!code||!/^\d{6}$/.test(code.trim())) throw new Error('Enter the 6-digit code.');
-    const cred=await this._confirmation.confirm(code.trim());
-    const u=cred.user;
-    const ref=doc(db,'users',u.uid); const snap=await getDoc(ref);
-    if(snap.exists()){
-      await updateDoc(ref,{ phoneNumber:u.phoneNumber||this._pendingPhone,
-        fullName:this._pendingName||snap.data().fullName||'', updatedAt:serverTimestamp() });
-    } else {
-      await setDoc(ref,{ uid:u.uid, fullName:this._pendingName||'',
-        phoneNumber:u.phoneNumber||this._pendingPhone,
-        createdAt:serverTimestamp(), updatedAt:serverTimestamp() });
-    }
-    this._confirmation=null; return u;
-  },
-  async signOut(){ await signOut(auth); Toast.show('Signed out','info'); Router.go('home'); }
-};
-
-const AuthGate = {
-  root: document.getElementById('auth-root'), sheet: document.getElementById('auth-sheet'), _onSuccess:null,
-  open(onSuccess){ this._onSuccess=onSuccess||null; this.renderStep1(); this.root.classList.add('show'); lucide.createIcons(); },
-  close(){ this.root.classList.remove('show'); this._onSuccess=null; },
-  renderStep1(){
-    this.sheet.innerHTML=`
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <div>
-          <div class="sheet-title">Sign in to continue</div>
-          <div class="txt-sec" style="font-size:12px;margin-top:4px">We'll verify your phone with a one-time code.</div>
-        </div>
-        <button class="sheet-close" onclick="AuthGate.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
-      </div>
-      <form id="auth-form" class="col gap-3">
-        <div><label class="label">Full name</label>
-          <input class="input" id="auth-name" autocomplete="name" placeholder="e.g. Amina Yusuf" required></div>
-        <div><label class="label">Phone number</label>
-          <input class="input" id="auth-phone" type="tel" inputmode="tel" autocomplete="tel"
-                 placeholder="09XXXXXXXX or +2519XXXXXXXX" required>
-          <div class="txt-mut" style="font-size:11px;margin-top:6px">Ethiopian numbers only. Standard SMS rates apply.</div></div>
-        <button type="submit" class="btn btn-primary btn-block btn-lg" id="auth-send-btn">Send verification code</button>
-      </form>`;
-    document.getElementById('auth-form').addEventListener('submit',(e)=>this.handleSend(e));
-    lucide.createIcons();
-  },
-  async handleSend(e){
-    e.preventDefault();
-    const btn=document.getElementById('auth-send-btn');
-    const name=document.getElementById('auth-name').value.trim();
-    const phone=document.getElementById('auth-phone').value.trim();
-    btn.disabled=true; btn.textContent='Sending…';
-    try{ await Auth.startPhoneSignIn(phone,name); this.renderStep2(); }
-    catch(err){ Toast.show(err.message||'Could not send code.','error');
-      btn.disabled=false; btn.textContent='Send verification code'; }
-  },
-  renderStep2(){
-    this.sheet.innerHTML=`
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <div>
-          <div class="sheet-title">Enter verification code</div>
-          <div class="txt-sec" style="font-size:12px;margin-top:4px">We sent a 6-digit code to ${Utils.esc(Utils.prettyPhone(Auth._pendingPhone))}.</div>
-        </div>
-        <button class="sheet-close" onclick="AuthGate.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
-      </div>
-      <form id="otp-form" class="col gap-3">
-        <input class="input" id="otp-code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
-               placeholder="• • • • • •" style="letter-spacing:.5em;text-align:center;font-size:20px;font-weight:800" required>
-        <button type="submit" class="btn btn-primary btn-block btn-lg" id="otp-verify-btn">Verify & continue</button>
-        <button type="button" class="btn btn-ghost btn-block" id="otp-back-btn">Use a different number</button>
-      </form>`;
-    document.getElementById('otp-form').addEventListener('submit',(e)=>this.handleVerify(e));
-    document.getElementById('otp-back-btn').addEventListener('click',()=>this.renderStep1());
-    document.getElementById('otp-code').focus(); lucide.createIcons();
-  },
-  async handleVerify(e){
-    e.preventDefault();
-    const btn=document.getElementById('otp-verify-btn');
-    const code=document.getElementById('otp-code').value;
-    btn.disabled=true; btn.textContent='Verifying…';
-    try{ await Auth.confirmOtp(code); this.close(); Toast.show('Welcome to Tijara Store','success');
-      if(this._onSuccess){ const fn=this._onSuccess; this._onSuccess=null; fn(); } }
-    catch(err){ Toast.show(err.message||'Invalid code','error');
-      btn.disabled=false; btn.textContent='Verify & continue'; }
-  }
-};
-
-/* ---------------------------------------------------------------------------
-   SHELL + ROUTER + MODALS
---------------------------------------------------------------------------- */
-const Shell = {
-  init(){
-    const inp=document.getElementById('global-search');
-    const clr=document.getElementById('search-clear');
-    const onSearch=Utils.debounce(()=>{
-      const q=inp.value.trim(); clr.classList.toggle('hidden',!q);
-      if(Router.current!=='home') Router.go('home');
-      Home.applySearch(q);
-    },250);
-    inp.addEventListener('input',onSearch);
-    clr.addEventListener('click',()=>{ inp.value=''; onSearch(); inp.focus(); });
-  },
-  setNav(view){ document.querySelectorAll('.nav-btn').forEach(b=>{
-    b.classList.toggle('active', b.dataset.nav===view); }); }
-};
-const Router = {
-  current:'home', views:{},
-  register(name,fn){ this.views[name]=fn; },
-  async go(view,param=null){
-    if(!this.views[view]) view='home';
-    this.current=view; Shell.setNav(view);
-    const app=document.getElementById('app');
-    app.innerHTML=`<div class="wrap" style="padding-top:14px">
-      <div class="skel skel-line" style="height:24px;width:180px"></div>
-      <div class="skel skel-line" style="height:14px;width:120px;margin-top:8px"></div></div>`;
-    try{ const html=await this.views[view](param); app.innerHTML=html; lucide.createIcons();
-      window.scrollTo({top:0,behavior:'instant'}); }
-    catch(err){ console.error(err);
-      app.innerHTML=`<div class="wrap"><div class="empty">
-        <div class="emoji"><i data-lucide="alert-triangle" style="width:22px;height:22px"></i></div>
-        <h3>Something went wrong</h3><p>${Utils.esc(err.message||'Try again.')}</p></div></div>`;
-      lucide.createIcons(); }
-  }
-};
-const Modals = {
-  root:document.getElementById('modal-root'), sheet:document.getElementById('modal-sheet'),
-  open(html,{onMount=null,wide=false}={}){
-    this.sheet.innerHTML=html; this.sheet.style.maxWidth=wide?'680px':'520px';
-    this.root.classList.add('show'); document.body.style.overflow='hidden'; lucide.createIcons();
-    if(onMount) onMount(this.sheet);
-  },
-  close(){ this.root.classList.remove('show'); document.body.style.overflow=''; this.sheet.innerHTML=''; }
-};
-
-/* ---------------------------------------------------------------------------
-   DATA LAYER
---------------------------------------------------------------------------- */
-const Data = {
-  watchProducts(cb,{status='active'}={}){
-    const q=query(collection(db,'products'),where('status','==',status));
-    return onSnapshot(q, snap=>{ cb(snap.docs.map(d=>({productId:d.id,...d.data()}))); },
-      err=>{ console.error('products listener',err); cb([],err); });
-  },
-  async getProduct(productId){ const s=await getDoc(doc(db,'products',productId));
-    return s.exists()?{productId:s.id,...s.data()}:null; },
-  async createOrder(order){ const ref=await addDoc(collection(db,'orders'),
-    {...order, createdAt:serverTimestamp(), updatedAt:serverTimestamp()}); return ref.id; },
-  watchMyOrders(uid,cb){
-    const q=query(collection(db,'orders'),where('userId','==',uid));
-    return onSnapshot(q, snap=>{ const list=snap.docs.map(d=>({orderId:d.id,...d.data()}));
-      list.sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))); cb(list); },
-      err=>cb([],err));
-  },
-  async createSellingSubmission(sub){
-    const ref=await addDoc(collection(db,'selling_submissions'),
-      {...sub, status:'pending_review', adminNotes:'', listedProductId:null, soldAt:null,
-        createdAt:serverTimestamp(), updatedAt:serverTimestamp()}); return ref.id;
-  },
-  watchMySubmissions(uid,cb){
-    const q=query(collection(db,'selling_submissions'),where('userId','==',uid));
-    return onSnapshot(q, snap=>{ const list=snap.docs.map(d=>({offerId:d.id,...d.data()}));
-      list.sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))); cb(list); },
-      err=>cb([],err));
-  }
-};
-
-/* ---------------------------------------------------------------------------
-   HOME
---------------------------------------------------------------------------- */
-const Home = {
-  _products:[], _unsub:null, _filter:{category:'All',sort:'latest',q:''},
-  async render(){
-    if(this._unsub){ try{ this._unsub(); }catch(_){} this._unsub=null; }
-    const CATS=['All','Phones','Computers','Electronics','Clothes','Accessories','Home & Living','Other'];
-    setTimeout(()=>{
-      this._unsub=Data.watchProducts((list,err)=>{ this._products=list; this.paintGrid();
-        if(err) Toast.show('Could not load products','error'); });
-    },0);
-    return `
-      <div class="wrap" style="padding-top:14px">
-        <section class="hero">
-          <h1 class="h-hero">Shop Smart.<br>
-            <span style="background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent">Live Better.</span></h1>
-          <p>Discover electronics, fashion and more — delivered across Jimma.</p>
-          <button class="btn btn-primary btn-lg" onclick="document.getElementById('featured-section').scrollIntoView({behavior:'smooth'})">
-            Explore Products <i data-lucide="arrow-right" style="width:16px;height:16px"></i></button>
-        </section>
-        <div class="feature-3" style="margin-top:14px">
-          <div class="f-item"><div class="f-ico"><i data-lucide="truck" style="width:16px;height:16px"></i></div><div class="f-t">Fast Delivery</div><div class="f-s">Across Jimma</div></div>
-          <div class="f-item"><div class="f-ico"><i data-lucide="shield-check" style="width:16px;height:16px"></i></div><div class="f-t">Verified</div><div class="f-s">Quality checked</div></div>
-          <div class="f-item"><div class="f-ico"><i data-lucide="wallet" style="width:16px;height:16px"></i></div><div class="f-t">Flexible Pay</div><div class="f-s">COD or prepaid</div></div>
-        </div>
-        <div class="sec-head"><h2>Categories</h2></div>
-        <div class="cat-scroll" id="cat-scroll">
-          ${CATS.map(c=>`<button class="chip ${c==='All'?'active':''}" data-cat="${c}" onclick="Home.setCategory('${c}')">${c}</button>`).join('')}
-        </div>
-        <div class="sec-head" id="featured-section">
-          <h2>Featured Products</h2>
-          <select class="input" id="sort-select" onchange="Home.setSort(this.value)"
-                  style="width:auto;padding:7px 30px 7px 12px;font-size:12px;border-radius:99px">
-            <option value="latest">Latest</option><option value="low">Lowest price</option>
-            <option value="high">Highest price</option><option value="disc">Discounted</option>
-          </select>
-        </div>
-        <div id="prod-grid" class="prod-grid">
-          ${Array.from({length:6}).map(()=>`<div class="card" style="overflow:hidden">
-            <div class="skel skel-img"></div><div class="skel skel-line w60"></div>
-            <div class="skel skel-line w40"></div></div>`).join('')}
+  renderLogin(){
+    document.getElementById('app').innerHTML=`
+      <div class="auth-screen">
+        <div class="auth-card">
+          <div class="brand" style="border:none;padding:0 0 18px;margin:0">
+            <div class="brand-mark">T</div>
+            <div><div class="brand-name">TIJARA STORE</div>
+              <div class="brand-sub">ADMIN CONSOLE</div></div>
+          </div>
+          <h1 style="font-size:20px;font-weight:900;margin-bottom:4px">Admin sign in</h1>
+          <p class="txt-sec" style="font-size:12px;margin-bottom:18px">Only authorized administrators can access this console.</p>
+          <form id="login-form" class="col gap-3">
+            <div><label class="label">Email</label>
+              <input class="input" id="login-email" type="email" autocomplete="username" required></div>
+            <div><label class="label">Password</label>
+              <input class="input" id="login-password" type="password" autocomplete="current-password" required></div>
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="login-btn">Sign in</button>
+          </form>
+          <div class="divider"></div>
+          <p class="txt-mut" style="font-size:11px;text-align:center">
+            Admin access is granted only via Firebase custom claim <code style="color:var(--cyan)">admin:true</code>
+            or an <code style="color:var(--cyan)">admins/{uid}</code> document with <code>active:true</code>.
+          </p>
         </div>
       </div>`;
+    document.getElementById('login-form').addEventListener('submit',(e)=>this.handleLogin(e));
+    lucide.createIcons();
   },
-  applySearch(q){ this._filter.q=(q||'').toLowerCase().trim(); this.paintGrid(); },
-  setCategory(c){ this._filter.category=c;
-    document.querySelectorAll('#cat-scroll .chip').forEach(b=>{
-      b.classList.toggle('active', b.dataset.cat===c); }); this.paintGrid(); },
-  setSort(v){ this._filter.sort=v; this.paintGrid(); },
-  _filtered(){
-    const f=this._filter; let arr=this._products.slice();
-    if(f.category && f.category!=='All') arr=arr.filter(p=>(p.category||'')===f.category);
-    if(f.q){ const q=f.q; arr=arr.filter(p=>
-      (p.title||'').toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q)||
-      (p.description||'').toLowerCase().includes(q)||
-      (Array.isArray(p.keywords)&&p.keywords.join(' ').toLowerCase().includes(q))); }
-    const num=(x)=>Number(x)||0;
-    switch(f.sort){
-      case 'low': arr.sort((a,b)=>num(a.price)-num(b.price)); break;
-      case 'high': arr.sort((a,b)=>num(b.price)-num(a.price)); break;
-      case 'disc': arr.sort((a,b)=>Utils.discountPct(b.price,b.oldPrice)-Utils.discountPct(a.price,a.oldPrice)); break;
-      default: arr.sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+  async handleLogin(e){
+    e.preventDefault();
+    const btn=document.getElementById('login-btn');
+    const email=document.getElementById('login-email').value.trim();
+    const password=document.getElementById('login-password').value;
+    btn.disabled=true; btn.textContent='Signing in…';
+    try{
+      await signInWithEmailAndPassword(auth,email,password);
+    }catch(err){
+      Toast.show(err.message||'Sign in failed','error');
+      btn.disabled=false; btn.textContent='Sign in';
     }
-    return arr;
   },
-  paintGrid(){
-    const grid=document.getElementById('prod-grid'); if(!grid) return;
-    const arr=this._filtered();
-    if(!arr.length){ grid.innerHTML=`<div style="grid-column:1/-1"><div class="empty">
-      <div class="emoji"><i data-lucide="package-open" style="width:22px;height:22px"></i></div>
-      <h3>No products found</h3><p>Try a different category or clear your search.</p></div></div>`;
-      lucide.createIcons(); return; }
-    grid.innerHTML=arr.map(p=>this.card(p)).join(''); lucide.createIcons();
-  },
-  card(p){
-    const disc=Utils.discountPct(p.price,p.oldPrice);
-    const img=Array.isArray(p.images)&&p.images[0]?p.images[0]:'';
-    const inStock=(p.stockStatus||'in_stock')!=='out_of_stock';
-    return `<article class="prod-card" onclick="Product.open('${p.productId}')">
-      <div class="prod-img">
-        ${img?`<img src="${Utils.esc(img)}" alt="${Utils.esc(p.title||'Product')}" loading="lazy">`:
-          `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-mut)"><i data-lucide="image" style="width:28px;height:28px"></i></div>`}
-        ${disc>0?`<span class="prod-disc">-${disc}%</span>`:''}
-      </div>
-      <div class="prod-body">
-        <div class="prod-cat">${Utils.esc(p.category||'Other')}</div>
-        <div class="prod-title">${Utils.esc(p.title||'Untitled')}</div>
-        <div class="prod-price-row">
-          <span class="prod-price tabular">${Utils.money(p.price)}</span>
-          ${disc>0?`<span class="prod-old tabular">${Utils.money(p.oldPrice)}</span>`:''}
+  renderDenied(){
+    document.getElementById('app').innerHTML=`
+      <div class="auth-screen">
+        <div class="auth-card" style="text-align:center">
+          <div style="width:64px;height:64px;border-radius:20px;background:rgba(239,68,68,.12);
+            border:1px solid rgba(239,68,68,.4);display:flex;align-items:center;justify-content:center;
+            margin:0 auto 16px;color:#FCA5A5">
+            <i data-lucide="shield-x" style="width:28px;height:28px"></i></div>
+          <h1 style="font-size:18px;font-weight:900;margin-bottom:6px">Access denied</h1>
+          <p class="txt-sec" style="font-size:13px;margin-bottom:18px">
+            This account does not have administrator privileges.</p>
+          <button class="btn btn-ghost btn-block" onclick="AdminAuth.logout()">Sign out</button>
         </div>
-        <span class="prod-stock ${inStock?'stock-in':'stock-out'}">${inStock?'In stock':'Out of stock'}</span>
-      </div></article>`;
+      </div>`;
+    lucide.createIcons();
+  },
+  async logout(){ await signOut(auth); Toast.show('Signed out','info'); }
+};
+
+/* ============================================================================
+   SHELL
+   ============================================================================ */
+const Shell = {
+  current:'dashboard',
+  render(){
+    document.getElementById('app').innerHTML=`
+      <div class="shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark">T</div>
+            <div><div class="brand-name">TIJARA STORE</div>
+              <div class="brand-sub">ADMIN CONSOLE</div></div>
+          </div>
+          <div class="side-item" data-nav="dashboard" onclick="Shell.nav('dashboard')">
+            <i data-lucide="layout-dashboard" style="width:16px;height:16px"></i><span>Dashboard</span></div>
+          <div class="side-item" data-nav="orders" onclick="Shell.nav('orders')">
+            <i data-lucide="shopping-bag" style="width:16px;height:16px"></i><span>Orders</span>
+            <span class="count hidden" id="sc-orders">0</span></div>
+          <div class="side-item" data-nav="products" onclick="Shell.nav('products')">
+            <i data-lucide="package" style="width:16px;height:16px"></i><span>Products</span></div>
+          <div class="side-item" data-nav="submissions" onclick="Shell.nav('submissions')">
+            <i data-lucide="tag" style="width:16px;height:16px"></i><span>Selling Offers</span>
+            <span class="count hidden" id="sc-subs">0</span></div>
+          <div class="side-item" data-nav="payments" onclick="Shell.nav('payments')">
+            <i data-lucide="wallet" style="width:16px;height:16px"></i><span>Payments</span>
+            <span class="count hidden" id="sc-pay">0</span></div>
+          <div class="side-item" data-nav="users" onclick="Shell.nav('users')">
+            <i data-lucide="users" style="width:16px;height:16px"></i><span>Users</span></div>
+          <div class="side-item" data-nav="notifications" onclick="Shell.nav('notifications')">
+            <i data-lucide="bell" style="width:16px;height:16px"></i><span>Notifications</span></div>
+          <div style="flex:1"></div>
+          <button class="btn btn-danger btn-block btn-sm" onclick="AdminAuth.logout()">
+            <i data-lucide="log-out" style="width:14px;height:14px"></i>Sign out</button>
+        </aside>
+        <div class="main">
+          <div class="topbar">
+            <div class="page-title" id="page-title">Dashboard</div>
+            <div class="user-chip">
+              <div class="av" id="admin-av">A</div>
+              <span id="admin-email" class="txt-sec" style="font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+            </div>
+          </div>
+          <div class="content" id="content"></div>
+        </div>
+      </div>
+      <nav class="mobile-nav">
+        <button data-mnav="dashboard" onclick="Shell.nav('dashboard')">
+          <i data-lucide="layout-dashboard" style="width:18px;height:18px"></i><span>Home</span></button>
+        <button data-mnav="orders" onclick="Shell.nav('orders')">
+          <i data-lucide="shopping-bag" style="width:18px;height:18px"></i><span>Orders</span></button>
+        <button data-mnav="submissions" onclick="Shell.nav('submissions')">
+          <i data-lucide="tag" style="width:18px;height:18px"></i><span>Offers</span></button>
+        <button data-mnav="products" onclick="Shell.nav('products')">
+          <i data-lucide="package" style="width:18px;height:18px"></i><span>Products</span></button>
+      </nav>`;
+    const email = AdminAuth.user?.email || '';
+    document.getElementById('admin-email').textContent = email;
+    document.getElementById('admin-av').textContent = (email[0]||'A').toUpperCase();
+    this.nav('dashboard');
+    this.initBadges();
+    lucide.createIcons();
+  },
+  nav(view){
+    this.current=view;
+    document.querySelectorAll('.side-item').forEach(el=>{
+      el.classList.toggle('active', el.dataset.nav===view);
+    });
+    document.querySelectorAll('.mobile-nav button').forEach(el=>{
+      el.classList.toggle('active', el.dataset.mnav===view);
+    });
+    const titles={dashboard:'Dashboard',orders:'Orders',products:'Products',
+      submissions:'Selling Offers',payments:'Payments',users:'Users',notifications:'Notifications'};
+    const pt=document.getElementById('page-title'); if(pt) pt.textContent=titles[view]||'Admin';
+    const content=document.getElementById('content'); if(!content) return;
+    content.innerHTML=`<div class="skel skel-line" style="width:200px;height:22px"></div>
+      <div class="skel skel-line" style="width:140px;margin-top:8px"></div>`;
+    try{
+      if(view==='dashboard') Dashboard.render();
+      if(view==='orders') Orders.render();
+      if(view==='products') Products.render();
+      if(view==='submissions') Submissions.render();
+      if(view==='payments') Payments.render();
+      if(view==='users') Users.render();
+      if(view==='notifications') Notifications.render();
+    }catch(e){ console.error(e); Toast.show('Failed to load view','error'); }
+  },
+  initBadges(){
+    // Live counters
+    onSnapshot(query(collection(db,'orders'), where('orderStatus','in',['pending','accepted','preparing'])),
+      snap=>{ const el=document.getElementById('sc-orders');
+        if(el){ el.textContent=snap.size; el.classList.toggle('hidden', snap.size===0); } });
+    onSnapshot(query(collection(db,'selling_submissions'), where('status','==','pending_review')),
+      snap=>{ const el=document.getElementById('sc-subs');
+        if(el){ el.textContent=snap.size; el.classList.toggle('hidden', snap.size===0); } });
+    onSnapshot(query(collection(db,'orders'), where('paymentStatus','==','pending_verification')),
+      snap=>{ const el=document.getElementById('sc-pay');
+        if(el){ el.textContent=snap.size; el.classList.toggle('hidden', snap.size===0); } });
   }
 };
-Router.register('home',()=>Home.render());
 
-/* ---------------------------------------------------------------------------
-   PRODUCT DETAILS
---------------------------------------------------------------------------- */
-const Product = {
-  async open(productId){
-    Modals.open(`<div class="sheet-grab"></div><div style="padding:30px;text-align:center" class="txt-sec">Loading…</div>`);
-    try{ const p=await Data.getProduct(productId);
-      if(!p){ Modals.close(); Toast.show('Product not found','error'); return; }
-      this.renderModal(p);
-    }catch(e){ Modals.close(); Toast.show('Could not load product','error'); }
-  },
-  renderModal(p){
-    const disc=Utils.discountPct(p.price,p.oldPrice);
-    const imgs=Array.isArray(p.images)&&p.images.length?p.images:[];
-    const inStock=(p.stockStatus||'in_stock')!=='out_of_stock';
-    Modals.open(`
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <div>
-          <div class="txt-cyan" style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase">${Utils.esc(p.category||'Other')}</div>
-          <div class="sheet-title" style="margin-top:4px">${Utils.esc(p.title||'Product')}</div>
+/* ============================================================================
+   DASHBOARD
+   ============================================================================ */
+const Dashboard = {
+  async render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Dashboard</h1><p>Overview of Tijara Store activity.</p></div>
+        <button class="btn btn-ghost btn-sm" onclick="Dashboard.render()">
+          <i data-lucide="refresh-cw" style="width:14px;height:14px"></i>Refresh</button>
+      </div>
+      <div class="stats-grid" id="stats-grid">
+        ${['Total Orders','Pending Orders','Pending Payments','Pending Offers','Active Products','Customers'].map(t=>`
+          <div class="stat-card"><div class="s-ico"><i data-lucide="loader" style="width:16px;height:16px"></i></div>
+            <div class="s-val skel" style="width:60px;height:24px"></div>
+            <div class="s-lbl">${t}</div></div>`).join('')}
+      </div>
+      <div class="row gap-4" style="flex-wrap:wrap">
+        <div class="card card-pad" style="flex:1;min-width:280px">
+          <div class="h-sm" style="margin-bottom:12px">Recent Orders</div>
+          <div id="recent-orders"></div>
         </div>
+        <div class="card card-pad" style="flex:1;min-width:280px">
+          <div class="h-sm" style="margin-bottom:12px">Pending Selling Offers</div>
+          <div id="recent-subs"></div>
+        </div>
+      </div>`;
+    lucide.createIcons();
+
+    // Fetch counts
+    const [orders, products, users] = await Promise.all([
+      getDocs(collection(db,'orders')),
+      getDocs(query(collection(db,'products'), where('status','==','active'))),
+      getDocs(collection(db,'users'))
+    ]);
+    const allOrders = orders.docs.map(d=>({orderId:d.id,...d.data()}));
+    const pendingOrders = allOrders.filter(o=>['pending','accepted','preparing'].includes(o.orderStatus)).length;
+    const pendingPay = allOrders.filter(o=>o.paymentStatus==='pending_verification').length;
+    const subsSnap = await getDocs(query(collection(db,'selling_submissions'), where('status','==','pending_review')));
+    const stats = [
+      {v:allOrders.length, l:'Total Orders', icon:'shopping-bag'},
+      {v:pendingOrders,    l:'Pending Orders', icon:'clock'},
+      {v:pendingPay,       l:'Pending Payments', icon:'wallet'},
+      {v:subsSnap.size,    l:'Pending Offers', icon:'tag'},
+      {v:products.size,    l:'Active Products', icon:'package'},
+      {v:users.size,       l:'Customers', icon:'users'}
+    ];
+    document.getElementById('stats-grid').innerHTML=stats.map(s=>`
+      <div class="stat-card">
+        <div class="s-ico"><i data-lucide="${s.icon}" style="width:16px;height:16px"></i></div>
+        <div class="s-val tabular">${s.v}</div>
+        <div class="s-lbl">${s.l}</div>
+      </div>`).join('');
+    lucide.createIcons();
+
+    // Recent orders
+    const ro = allOrders.sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0))).slice(0,5);
+    document.getElementById('recent-orders').innerHTML = ro.length ?
+      ro.map(o=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:12px">
+        <div style="min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${U.esc(o.productTitle||'')}</div>
+          <div class="txt-mut" style="font-size:11px">${U.esc(o.orderId||'')} · ${U.fmt(o.createdAt)}</div></div>
+        <span class="txt-cyan tabular" style="font-weight:900">${U.money(o.totalPrice)}</span></div>`).join('') :
+      `<p class="txt-mut" style="font-size:12px">No orders yet.</p>`;
+
+    // Recent submissions
+    const rsSnap = await getDocs(query(collection(db,'selling_submissions'), where('status','==','pending_review'), limit(5)));
+    const rs = rsSnap.docs.map(d=>({offerId:d.id,...d.data()}));
+    document.getElementById('recent-subs').innerHTML = rs.length ?
+      rs.map(s=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--border-soft);font-size:12px">
+        <div style="min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${U.esc(s.productName||'')}</div>
+          <div class="txt-mut" style="font-size:11px">${U.esc(s.sellerName||'')} · ${U.money(s.expectedPrice)}</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="Submissions.openDetail('${s.offerId}')">Review</button></div>`).join('') :
+      `<p class="txt-mut" style="font-size:12px">No pending offers.</p>`;
+  }
+};
+
+/* ============================================================================
+   ORDERS
+   ============================================================================ */
+const ORDER_STATUSES = ['pending','accepted','preparing','out_for_delivery','delivered','cancelled'];
+const ORDER_LABELS = { pending:'Pending', accepted:'Accepted', preparing:'Preparing',
+  out_for_delivery:'Out for delivery', delivered:'Delivered', cancelled:'Cancelled' };
+const ORDER_PILL = { pending:'p-pending', accepted:'p-accepted', preparing:'p-preparing',
+  out_for_delivery:'p-out', delivered:'p-delivered', cancelled:'p-cancelled' };
+
+const Orders = {
+  _filter:'all', _orders:[], _unsub:null,
+  render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Orders</h1><p>Manage all customer orders and delivery status.</p></div>
+      </div>
+      <div class="tabs">
+        ${[['all','All'],['pending','Pending'],['accepted','Accepted'],['preparing','Preparing'],
+            ['out_for_delivery','Out for delivery'],['delivered','Delivered'],['cancelled','Cancelled']]
+          .map(([v,l])=>`<button class="tab ${this._filter===v?'active':''}" onclick="Orders.setFilter('${v}')">${l}</button>`).join('')}
+      </div>
+      <div class="table-wrap" id="orders-table"></div>`;
+    if(this._unsub){ try{ this._unsub(); }catch(_){} }
+    this._unsub = onSnapshot(collection(db,'orders'), snap=>{
+      this._orders = snap.docs.map(d=>({orderId:d.id,...d.data()}))
+        .sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+      this.paint();
+    });
+    lucide.createIcons();
+  },
+  setFilter(f){ this._filter=f;
+    document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+    event.target.classList.add('active'); this.paint(); },
+  paint(){
+    const el=document.getElementById('orders-table'); if(!el) return;
+    const list = this._filter==='all' ? this._orders : this._orders.filter(o=>o.orderStatus===this._filter);
+    if(!list.length){ el.innerHTML=`<div class="empty">
+      <div class="emoji"><i data-lucide="inbox" style="width:22px;height:22px"></i></div>
+      <h3>No orders here</h3><p>Orders will appear as they're placed.</p></div>`;
+      lucide.createIcons(); return; }
+    el.innerHTML=`<table class="table">
+      <thead><tr>
+        <th>Order</th><th>Customer</th><th>Total</th><th>Payment</th><th>Status</th><th></th>
+      </tr></thead>
+      <tbody>${list.map(o=>`
+        <tr>
+          <td>
+            <div class="row gap-3">
+              ${o.productImage?`<img src="${U.esc(o.productImage)}" class="thumb">`:
+                `<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-mut)"><i data-lucide="package" style="width:16px;height:16px"></i></div>`}
+              <div>
+                <div class="cell-title">${U.esc(o.productTitle||'')}</div>
+                <div class="cell-sub">${U.esc(o.orderId||'')} · ${U.fmt(o.createdAt)}</div>
+              </div>
+            </div>
+          </td>
+          <td><div class="cell-title">${U.esc(o.customerName||'')}</div>
+            <div class="cell-sub">${U.esc(o.customerPhone||'')}</div></td>
+          <td class="tabular" style="font-weight:900">${U.money(o.totalPrice)}</td>
+          <td><span class="pill ${o.paymentStatus==='verified'?'p-verified':'p-unverified'}">
+            ${U.esc((o.paymentStatus||'').replace(/_/g,' '))}</span>
+            <div class="cell-sub" style="margin-top:3px">${U.esc(o.paymentMethod||'')}</div></td>
+          <td><span class="pill ${ORDER_PILL[o.orderStatus]||'p-pending'}">
+            ${U.esc(ORDER_LABELS[o.orderStatus]||o.orderStatus)}</span></td>
+          <td><button class="btn btn-ghost btn-sm" onclick="Orders.openDetail('${o.orderId}')">View</button></td>
+        </tr>`).join('')}</tbody></table>`;
+    lucide.createIcons();
+  },
+  async openDetail(orderId){
+    const snap=await getDoc(doc(db,'orders',orderId));
+    if(!snap.exists()) return Toast.show('Order not found','error');
+    const o={orderId:snap.id,...snap.data()};
+    Modals.open(`
+      <div class="sheet-head">
+        <div><div class="sheet-title">Order details</div>
+          <div class="txt-sec" style="font-size:12px;margin-top:2px">${U.esc(o.orderId||'')}</div></div>
         <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
       </div>
-      <div class="card" style="overflow:hidden;margin-bottom:14px">
-        <div style="aspect-ratio:1/1;background:var(--bg-sec)">
-          ${imgs[0]?`<img id="main-img" src="${Utils.esc(imgs[0])}" style="width:100%;height:100%;object-fit:cover">`:
-            `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-mut)"><i data-lucide="image" style="width:40px;height:40px"></i></div>`}
+      <div class="card card-pad" style="margin-bottom:14px;padding:12px">
+        <div class="row gap-3">
+          ${o.productImage?`<img src="${U.esc(o.productImage)}" class="thumb" style="width:60px;height:60px">`:''}
+          <div style="flex:1"><div class="cell-title">${U.esc(o.productTitle||'')}</div>
+            <div class="cell-sub">Qty ${o.quantity||1} · ${U.money(o.unitPrice)} each</div>
+            <div class="txt-cyan tabular" style="font-weight:900;margin-top:4px">${U.money(o.totalPrice)}</div></div>
         </div>
-        ${imgs.length>1?`<div class="scroll-x" style="display:flex;gap:8px;padding:10px">
-          ${imgs.map(u=>`<div onclick="document.getElementById('main-img').src='${Utils.esc(u)}'"
-            style="flex:0 0 56px;height:56px;border-radius:8px;overflow:hidden;border:1px solid var(--border);cursor:pointer">
-            <img src="${Utils.esc(u)}" style="width:100%;height:100%;object-fit:cover"></div>`).join('')}
-          </div>`:''}
       </div>
-      <div class="row between" style="align-items:flex-end;margin-bottom:10px">
-        <div>
-          <div class="prod-price tabular" style="font-size:24px">${Utils.money(p.price)}</div>
-          ${disc>0?`<div class="row gap-2" style="margin-top:2px">
-            <span class="prod-old tabular">${Utils.money(p.oldPrice)}</span>
-            <span class="prod-disc" style="position:static">-${disc}%</span></div>`:''}
+      <div class="kv" style="margin-bottom:14px">
+        <span class="k">Customer</span><span class="v">${U.esc(o.customerName||'')}</span>
+        <span class="k">Phone</span><span class="v tabular">${U.esc(o.customerPhone||'')}</span>
+        <span class="k">Delivery</span><span class="v">${U.esc((o.deliveryLocation?.area||'')+', '+(o.deliveryLocation?.city||''))}
+          ${o.deliveryLocation?.street?' · '+U.esc(o.deliveryLocation.street):''}</span>
+        ${o.latitude?`<span class="k">GPS</span><span class="v tabular">${o.latitude.toFixed(5)}, ${o.longitude.toFixed(5)}</span>`:''}
+        ${o.deliveryLocation?.instructions?`<span class="k">Notes</span><span class="v">${U.esc(o.deliveryLocation.instructions)}</span>`:''}
+        <span class="k">Payment</span><span class="v">${U.esc(o.paymentMethod||'')}</span>
+        <span class="k">Pay status</span><span class="v">${U.esc((o.paymentStatus||'').replace(/_/g,' '))}</span>
+        ${o.paymentPhone?`<span class="k">Sender phone</span><span class="v tabular">${U.esc(o.paymentPhone)}</span>`:''}
+        ${o.transactionReference?`<span class="k">Txn ref</span><span class="v">${U.esc(o.transactionReference)}</span>`:''}
+      </div>
+
+      ${o.paymentProofPath?`
+        <div class="divider"></div>
+        <div class="h-sm" style="margin-bottom:8px">Payment proof</div>
+        <button class="btn btn-soft btn-sm" onclick="Payments.viewProof('${U.esc(o.orderId)}')">
+          <i data-lucide="image" style="width:14px;height:14px"></i>View screenshot</button>`:''}
+
+      <div class="divider"></div>
+      <div class="h-sm" style="margin-bottom:8px">Update status</div>
+      <select class="input" id="ord-status" onchange="Orders.updateStatus('${o.orderId}', this.value)">
+        ${ORDER_STATUSES.map(s=>`<option value="${s}" ${o.orderStatus===s?'selected':''}>${ORDER_LABELS[s]}</option>`).join('')}
+      </select>
+      <div class="divider"></div>
+      <div class="h-sm" style="margin-bottom:8px">Payment status</div>
+      <select class="input" id="ord-pay" onchange="Orders.updatePayStatus('${o.orderId}', this.value)">
+        ${['pending_verification','verified','cod_pending','paid_on_delivery','rejected']
+          .map(s=>`<option value="${s}" ${o.paymentStatus===s?'selected':''}>${s.replace(/_/g,' ')}</option>`).join('')}
+      </select>
+    `,{wide:true});
+  },
+  async updateStatus(orderId, status){
+    try{
+      await updateDoc(doc(db,'orders',orderId),{ orderStatus:status, updatedAt:serverTimestamp() });
+      Toast.show('Status updated','success');
+      // Create notification for customer
+      const s=await getDoc(doc(db,'orders',orderId));
+      const o=s.data();
+      await addDoc(collection(db,'notifications'),{
+        userId:o.userId, title:'Order update',
+        message:`Your order ${o.orderId||''} is now ${ORDER_LABELS[status]||status}.`,
+        type:'order', relatedId:orderId, isRead:false, createdAt:serverTimestamp()
+      });
+    }catch(e){ Toast.show('Update failed: '+e.message,'error'); }
+  },
+  async updatePayStatus(orderId, status){
+    try{
+      await updateDoc(doc(db,'orders',orderId),{ paymentStatus:status, updatedAt:serverTimestamp() });
+      Toast.show('Payment status updated','success');
+    }catch(e){ Toast.show('Update failed: '+e.message,'error'); }
+  }
+};
+
+/* ============================================================================
+   PRODUCTS
+   ============================================================================ */
+const Products = {
+  _unsub:null,
+  render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Products</h1><p>Add, edit, or remove items from the marketplace.</p></div>
+        <button class="btn btn-primary btn-sm" onclick="Products.openForm()">
+          <i data-lucide="plus" style="width:14px;height:14px"></i>Add Product</button>
+      </div>
+      <div class="table-wrap" id="products-table"></div>`;
+    if(this._unsub){ try{ this._unsub(); }catch(_){} }
+    this._unsub = onSnapshot(collection(db,'products'), snap=>{
+      this._products = snap.docs.map(d=>({productId:d.id,...d.data()}))
+        .sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+      this.paint();
+    });
+  },
+  paint(){
+    const el=document.getElementById('products-table'); if(!el) return;
+    const list=this._products||[];
+    if(!list.length){ el.innerHTML=`<div class="empty">
+      <div class="emoji"><i data-lucide="package" style="width:22px;height:22px"></i></div>
+      <h3>No products yet</h3><p>Click "Add Product" to create your first listing.</p></div>`;
+      lucide.createIcons(); return; }
+    el.innerHTML=`<table class="table"><thead><tr>
+      <th>Product</th><th>Category</th><th>Price</th><th>Status</th><th></th>
+    </tr></thead><tbody>${list.map(p=>`
+      <tr>
+        <td><div class="row gap-3">
+          ${p.images?.[0]?`<img src="${U.esc(p.images[0])}" class="thumb">`:
+            `<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-mut)"><i data-lucide="image" style="width:16px;height:16px"></i></div>`}
+          <div><div class="cell-title">${U.esc(p.title||'')}</div>
+            <div class="cell-sub">${U.esc((p.description||'').slice(0,60))}</div></div>
+        </div></td>
+        <td>${U.esc(p.category||'')}</td>
+        <td><div class="tabular" style="font-weight:900">${U.money(p.price)}</div>
+          ${p.oldPrice?`<div class="cell-sub" style="text-decoration:line-through">${U.money(p.oldPrice)}</div>`:''}</td>
+        <td><span class="pill ${p.status==='active'?'p-verified':'p-unverified'}">${U.esc(p.status||'inactive')}</span></td>
+        <td>
+          <div class="row gap-2">
+            <button class="btn btn-ghost btn-sm" onclick="Products.openForm('${p.productId}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="Products.confirmDelete('${p.productId}')">Delete</button>
+          </div>
+        </td>
+      </tr>`).join('')}</tbody></table>`;
+    lucide.createIcons();
+  },
+  _files:[], _urls:[],
+  async openForm(productId=null){
+    this._files=[]; this._urls=[];
+    let p={ title:'', description:'', category:'Other', price:'', oldPrice:'',
+            stockStatus:'in_stock', status:'active', specifications:{}, images:[] };
+    if(productId){
+      const s=await getDoc(doc(db,'products',productId));
+      if(s.exists()) p={...p,...s.data()};
+    }
+    const CATS=['Phones','Computers','Electronics','Clothes','Accessories','Home & Living','Other'];
+    Modals.open(`
+      <div class="sheet-head">
+        <div><div class="sheet-title">${productId?'Edit product':'New product'}</div></div>
+        <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      <form id="prod-form" class="col gap-3">
+        <input type="hidden" id="prod-id" value="${productId||''}">
+        <div><label class="label">Title</label>
+          <input class="input" id="prod-title" value="${U.esc(p.title)}" required></div>
+        <div><label class="label">Description</label>
+          <textarea class="input" id="prod-desc" rows="3" required>${U.esc(p.description)}</textarea></div>
+        <div class="row gap-3">
+          <div style="flex:1"><label class="label">Category</label>
+            <select class="input" id="prod-cat">
+              ${CATS.map(c=>`<option ${p.category===c?'selected':''}>${c}</option>`).join('')}
+            </select></div>
+          <div style="flex:1"><label class="label">Stock</label>
+            <select class="input" id="prod-stock">
+              <option value="in_stock" ${p.stockStatus==='in_stock'?'selected':''}>In stock</option>
+              <option value="out_of_stock" ${p.stockStatus==='out_of_stock'?'selected':''}>Out of stock</option>
+            </select></div>
         </div>
-        <span class="prod-stock ${inStock?'stock-in':'stock-out'}">${inStock?'In stock':'Out of stock'}</span>
+        <div class="row gap-3">
+          <div style="flex:1"><label class="label">Price (ETB)</label>
+            <input class="input tabular" id="prod-price" type="number" min="0" value="${p.price||''}" required></div>
+          <div style="flex:1"><label class="label">Old price (optional)</label>
+            <input class="input tabular" id="prod-old" type="number" min="0" value="${p.oldPrice||''}"></div>
+        </div>
+        <div><label class="label">Product images</label>
+          <input type="file" id="prod-files" accept="image/*" multiple class="input" style="padding:9px"></div>
+        <div id="prod-preview" class="img-grid"></div>
+        ${p.images&&p.images.length?`<div class="txt-mut" style="font-size:11px">Current images:</div>
+          <div class="img-grid">${p.images.map(u=>`<img src="${U.esc(u)}">`).join('')}</div>`:''}
+        <div class="row gap-3">
+          <div style="flex:1"><label class="label">Status</label>
+            <select class="input" id="prod-status">
+              <option value="active" ${p.status==='active'?'selected':''}>Active</option>
+              <option value="inactive" ${p.status==='inactive'?'selected':''}>Inactive</option>
+            </select></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="prod-submit">Save Product</button>
+      </form>`,{wide:true});
+    document.getElementById('prod-files').addEventListener('change',(e)=>{
+      this._files=Array.from(e.target.files||[]).slice(0,8);
+      const pv=document.getElementById('prod-preview');
+      pv.innerHTML=this._files.map((f,i)=>`<img data-pv="${i}">`).join('');
+      this._files.forEach((f,i)=>{
+        const r=new FileReader(); r.onload=ev=>{ const img=pv.querySelector(`[data-pv="${i}"]`); if(img) img.src=ev.target.result; };
+        r.readAsDataURL(f);
+      });
+    });
+    document.getElementById('prod-form').addEventListener('submit',(e)=>this.submit(e, p));
+  },
+  async submit(e, existing){
+    e.preventDefault();
+    const id=document.getElementById('prod-id').value;
+    const title=document.getElementById('prod-title').value.trim();
+    const desc=document.getElementById('prod-desc').value.trim();
+    const cat=document.getElementById('prod-cat').value;
+    const price=parseFloat(document.getElementById('prod-price').value);
+    const oldPrice=parseFloat(document.getElementById('prod-old').value)||0;
+    const stock=document.getElementById('prod-stock').value;
+    const status=document.getElementById('prod-status').value;
+    if(!title||title.length<2) return Toast.show('Enter title','error');
+    if(!(price>=0)) return Toast.show('Enter valid price','error');
+    const btn=document.getElementById('prod-submit');
+    btn.disabled=true; btn.textContent='Saving…';
+    try{
+      let images = existing.images || [];
+      if(this._files.length){
+        btn.textContent='Uploading images…';
+        const uploaded = await StorageSB.uploadMany('products',this._files,'products');
+        images = uploaded.map(u=>u.publicUrl||'').filter(Boolean);
+      }
+      const payload = { title, description:desc, category:cat, price,
+        oldPrice, stockStatus:stock, status, images,
+        updatedAt:serverTimestamp() };
+      if(id){ await updateDoc(doc(db,'products',id), payload); }
+      else {
+        payload.createdAt = serverTimestamp();
+        payload.discount = oldPrice > price ? Math.round(((oldPrice-price)/oldPrice)*100) : 0;
+        payload.specifications = {};
+        await addDoc(collection(db,'products'), payload);
+      }
+      Toast.show('Saved','success'); Modals.close();
+    }catch(err){ console.error(err); Toast.show(err.message||'Save failed','error');
+      btn.disabled=false; btn.textContent='Save Product'; }
+  },
+  confirmDelete(productId){
+    Modals.open(`
+      <div class="sheet-head"><div class="sheet-title">Delete product?</div>
+        <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button></div>
+      <p class="txt-sec" style="font-size:13px;margin-bottom:16px">This cannot be undone.</p>
+      <div class="row gap-3">
+        <button class="btn btn-ghost" style="flex:1" onclick="Modals.close()">Cancel</button>
+        <button class="btn btn-danger" style="flex:1" onclick="Products.doDelete('${productId}')">Delete</button>
+      </div>`);
+  },
+  async doDelete(id){
+    try{ await deleteDoc(doc(db,'products',id)); Toast.show('Deleted','success'); Modals.close(); }
+    catch(e){ Toast.show('Delete failed','error'); }
+  }
+};
+
+/* ============================================================================
+   SELLING SUBMISSIONS
+   ============================================================================ */
+const Submissions = {
+  _filter:'pending_review', _subs:[], _unsub:null,
+  render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Selling Offers</h1><p>Review and approve seller submissions.</p></div>
+      </div>
+      <div class="tabs">
+        ${[['pending_review','Pending'],['approved','Approved'],['listed','Listed'],['sold','Sold'],['rejected','Rejected']]
+          .map(([v,l])=>`<button class="tab ${this._filter===v?'active':''}" onclick="Submissions.setFilter('${v}')">${l}</button>`).join('')}
+      </div>
+      <div class="table-wrap" id="subs-table"></div>`;
+    if(this._unsub){ try{ this._unsub(); }catch(_){} }
+    this._unsub = onSnapshot(collection(db,'selling_submissions'), snap=>{
+      this._subs = snap.docs.map(d=>({offerId:d.id,...d.data()}))
+        .sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+      this.paint();
+    });
+  },
+  setFilter(f){ this._filter=f;
+    document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));
+    event.target.classList.add('active'); this.paint(); },
+  paint(){
+    const el=document.getElementById('subs-table'); if(!el) return;
+    const list=this._subs.filter(s=>s.status===this._filter);
+    if(!list.length){ el.innerHTML=`<div class="empty">
+      <div class="emoji"><i data-lucide="tag" style="width:22px;height:22px"></i></div>
+      <h3>No offers here</h3><p>Submitted offers will appear as sellers submit them.</p></div>`;
+      lucide.createIcons(); return; }
+    el.innerHTML=`<table class="table"><thead><tr>
+      <th>Product</th><th>Seller</th><th>Price</th><th>Status</th><th></th>
+    </tr></thead><tbody>${list.map(s=>`
+      <tr>
+        <td><div class="row gap-3">
+          ${s.images?.[0]?`<img src="${U.esc(s.images[0])}" class="thumb">`:
+            `<div class="thumb" style="display:flex;align-items:center;justify-content:center;color:var(--text-mut)"><i data-lucide="image" style="width:16px;height:16px"></i></div>`}
+          <div><div class="cell-title">${U.esc(s.productName||'')}</div>
+            <div class="cell-sub">${U.esc(s.category||'')} · ${U.esc(s.condition||'')}</div></div>
+        </div></td>
+        <td><div class="cell-title">${U.esc(s.sellerName||'')}</div>
+          <div class="cell-sub">${U.esc(s.sellerPhone||'')}</div></td>
+        <td class="tabular" style="font-weight:900">${U.money(s.expectedPrice)}</td>
+        <td><span class="pill p-${s.status==='pending_review'?'review':s.status}">
+          ${U.esc(s.status.replace(/_/g,' '))}</span></td>
+        <td><button class="btn btn-ghost btn-sm" onclick="Submissions.openDetail('${s.offerId}')">View</button></td>
+      </tr>`).join('')}</tbody></table>`;
+    lucide.createIcons();
+  },
+  async openDetail(offerId){
+    const s=await getDoc(doc(db,'selling_submissions',offerId));
+    if(!s.exists()) return Toast.show('Offer not found','error');
+    const o={offerId:s.id,...s.data()};
+    Modals.open(`
+      <div class="sheet-head">
+        <div><div class="sheet-title">${U.esc(o.productName||'Offer')}</div>
+          <div class="txt-sec" style="font-size:12px;margin-top:2px">Offer ${o.offerId.slice(-10).toUpperCase()}</div></div>
+        <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
+      </div>
+      ${o.images&&o.images.length?`<div class="img-grid" style="margin-bottom:12px">
+        ${o.images.map(u=>`<img src="${U.esc(u)}">`).join('')}</div>`:''}
+      <div class="kv" style="margin-bottom:14px">
+        <span class="k">Seller</span><span class="v">${U.esc(o.sellerName||'')}</span>
+        <span class="k">Phone</span><span class="v tabular">${U.esc(o.sellerPhone||'')}</span>
+        <span class="k">Category</span><span class="v">${U.esc(o.category||'')}</span>
+        <span class="k">Condition</span><span class="v">${U.esc(o.condition||'')}</span>
+        <span class="k">Expected</span><span class="v tabular">${U.money(o.expectedPrice)}</span>
+        <span class="k">Submitted</span><span class="v">${U.fmt(o.createdAt)}</span>
+        <span class="k">Status</span><span class="v"><span class="pill p-${o.status==='pending_review'?'review':o.status}">
+          ${U.esc(o.status.replace(/_/g,' '))}</span></span>
       </div>
       <div class="divider"></div>
       <div class="h-sm" style="margin-bottom:6px">Description</div>
-      <p class="txt-sec" style="font-size:13px;line-height:1.6;white-space:pre-wrap">${Utils.esc(p.description||'No description provided.')}</p>
-      ${p.specifications&&Object.keys(p.specifications).length?`
-        <div class="divider"></div><div class="h-sm" style="margin-bottom:8px">Specifications</div>
-        <div class="card card-pad" style="padding:12px">
-          ${Object.entries(p.specifications).map(([k,v])=>`
-            <div class="row between" style="padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:12px">
-              <span class="txt-mut">${Utils.esc(k)}</span><span style="font-weight:700">${Utils.esc(v)}</span>
-            </div>`).join('')}
-        </div>`:''}
-      <div class="divider"></div>
-      <div class="card card-pad" style="padding:12px;background:var(--grad-soft)">
-        <div class="row gap-2" style="font-size:12px">
-          <i data-lucide="truck" style="width:16px;height:16px;color:var(--cyan)"></i>
-          <span><strong>Delivery:</strong> Jimma town delivery in 1–3 working days. Payment on delivery or prepaid accepted.</span>
-        </div>
-      </div>
-      <div style="margin-top:14px">
-        <button class="btn btn-primary btn-block btn-lg" ${!inStock?'disabled':''}
-          onclick="Checkout.start('${p.productId}')">
-          ${inStock?'ORDER NOW':'Out of stock'}</button>
-      </div>`);
-  }
-};
+      <p class="txt-sec" style="font-size:13px;white-space:pre-wrap;margin-bottom:12px">${U.esc(o.description||'')}</p>
+      ${o.additionalInfo?`<div class="h-sm" style="margin-bottom:6px">Additional info</div>
+        <p class="txt-sec" style="font-size:13px;white-space:pre-wrap;margin-bottom:12px">${U.esc(o.additionalInfo)}</p>`:''}
 
-/* ---------------------------------------------------------------------------
-   CHECKOUT
---------------------------------------------------------------------------- */
-const Checkout = {
-  state:null, _submitting:false,
-  async start(productId){
-    const p=await Data.getProduct(productId);
-    if(!p) return Toast.show('Product unavailable','error');
-    if(!Auth.isAuthed()){ AuthGate.open(()=>this.start(productId)); return; }
-    this.state={
-      product:p, quantity:1,
-      customer:{ name:Auth.profile?.fullName||'', phone:Utils.prettyPhone(Auth.profile?.phoneNumber||'') },
-      delivery:{ city:'Jimma', area:'', street:'', instructions:'', lat:null, lng:null, method:'' },
-      payment:{ method:'COD', phone:'', ref:'', proof:null, proofUrl:null, proofPath:null },
-      step:1
-    };
-    localStorage.setItem('tijara_checkout_draft', JSON.stringify({ productId, at:Date.now() }));
-    this.render();
-  },
-  close(){ Modals.close(); this.state=null; },
-  render(){
-    const s=this.state; const steps=['Info','Delivery','Payment','Proof','Confirm'];
-    Modals.open(`
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <div><div class="sheet-title">Checkout</div>
-          <div class="txt-sec" style="font-size:12px;margin-top:2px">Step ${s.step} of 5 · ${steps[s.step-1]}</div></div>
-        <button class="sheet-close" onclick="Checkout.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
-      </div>
-      <div class="stepper" style="margin-bottom:16px">
-        ${steps.map((_,i)=>`<div class="step-dot ${i<s.step?'done':''}"></div>`).join('')}
-      </div>
-      <div id="checkout-body"></div>`,{wide:true});
-    this.renderStep();
-  },
-  renderStep(){
-    const s=this.state; const body=document.getElementById('checkout-body');
-    if(s.step===1) this.stepInfo(body);
-    if(s.step===2) this.stepDelivery(body);
-    if(s.step===3) this.stepPayment(body);
-    if(s.step===4) this.stepProof(body);
-    if(s.step===5) this.stepConfirm(body);
-    lucide.createIcons();
-  },
-  stepInfo(body){
-    const s=this.state,p=s.product;
-    body.innerHTML=`
-      <div class="card" style="overflow:hidden;margin-bottom:14px">
-        <div class="row gap-3" style="padding:10px">
-          <div style="width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--bg-sec);flex-shrink:0">
-            ${p.images?.[0]?`<img src="${Utils.esc(p.images[0])}" style="width:100%;height:100%;object-fit:cover">`:''}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:700;line-height:1.3">${Utils.esc(p.title)}</div>
-            <div class="txt-cyan tabular" style="font-size:14px;font-weight:900;margin-top:2px">${Utils.money(p.price)}</div>
-          </div></div></div>
-      <div class="col gap-3">
-        <div><label class="label">Full name</label>
-          <input class="input" id="co-name" value="${Utils.esc(s.customer.name)}" required></div>
-        <div><label class="label">Phone number</label>
-          <input class="input" id="co-phone" type="tel" value="${Utils.esc(s.customer.phone)}" required></div>
-        <div><label class="label">Quantity</label>
-          <input class="input" id="co-qty" type="number" min="1" value="${s.quantity}"></div>
-        <button class="btn btn-primary btn-block btn-lg" onclick="Checkout.nextInfo()">Continue to delivery</button>
-      </div>`;
-  },
-  nextInfo(){
-    const name=document.getElementById('co-name').value.trim();
-    const phone=document.getElementById('co-phone').value.trim();
-    const qty=Math.max(1,parseInt(document.getElementById('co-qty').value||'1',10));
-    if(!name||name.length<2) return Toast.show('Enter your full name','error');
-    if(!Utils.normalizePhone(phone)) return Toast.show('Enter a valid Ethiopian phone','error');
-    this.state.customer={name,phone}; this.state.quantity=qty;
-    this.state.step=2; this.renderStep();
-  },
-  stepDelivery(body){
-    const d=this.state.delivery;
-    body.innerHTML=`
-      <div class="col gap-3">
-        <div class="card card-pad" style="padding:12px">
-          <div class="h-sm" style="margin-bottom:8px">Where should we deliver your order?</div>
-          <button class="btn btn-soft btn-block" onclick="Checkout.detectLocation()" id="geo-btn">
-            <i data-lucide="map-pin" style="width:16px;height:16px"></i> Detect my location
-          </button>
-          <div class="txt-mut" style="font-size:11px;margin-top:8px" id="geo-status">
-            Optional. You can also enter your location manually below.</div>
-        </div>
-        <div><label class="label">City</label>
-          <input class="input" id="co-city" value="${Utils.esc(d.city)}"></div>
-        <div><label class="label">Area / neighborhood</label>
-          <input class="input" id="co-area" value="${Utils.esc(d.area)}" placeholder="e.g. Hermata, Merkato"></div>
-        <div><label class="label">Street or landmark</label>
-          <input class="input" id="co-street" value="${Utils.esc(d.street)}" placeholder="Near…"></div>
-        <div><label class="label">Additional instructions (optional)</label>
-          <textarea class="input" id="co-instr" rows="2">${Utils.esc(d.instructions)}</textarea></div>
-        <div class="row gap-3">
-          <button class="btn btn-ghost" onclick="Checkout.state.step=1;Checkout.renderStep()">Back</button>
-          <button class="btn btn-primary" style="flex:1" onclick="Checkout.nextDelivery()">Continue to payment</button>
-        </div>
-      </div>`;
-  },
-  async detectLocation(){
-    const status=document.getElementById('geo-status');
-    const btn=document.getElementById('geo-btn');
-    if(!navigator.geolocation) return Toast.show('Location not supported by this browser','error');
-    btn.disabled=true; status.textContent='Requesting permission…';
-    navigator.geolocation.getCurrentPosition(
-      (pos)=>{ this.state.delivery.lat=pos.coords.latitude;
-        this.state.delivery.lng=pos.coords.longitude;
-        this.state.delivery.method='gps';
-        status.innerHTML=`<span style="color:#4ADE80">Location captured.</span> You can still edit the fields below.`;
-        btn.disabled=false; },
-      (err)=>{ status.textContent='Could not detect. Please enter manually below.';
-        btn.disabled=false; },
-      {enableHighAccuracy:true,timeout:8000,maximumAge:60000}
-    );
-  },
-  nextDelivery(){
-    const city=document.getElementById('co-city').value.trim();
-    const area=document.getElementById('co-area').value.trim();
-    const street=document.getElementById('co-street').value.trim();
-    const instructions=document.getElementById('co-instr').value.trim();
-    if(!city) return Toast.show('Enter your city','error');
-    if(!area) return Toast.show('Enter your area / neighborhood','error');
-    if(!this.state.delivery.method) this.state.delivery.method='manual';
-    Object.assign(this.state.delivery,{city,area,street,instructions});
-    this.state.step=3; this.renderStep();
-  },
-  stepPayment(body){
-    const p=this.state.product, q=this.state.quantity;
-    const total=(Number(p.price)||0)*q;
-    const m=this.state.payment.method;
-    body.innerHTML=`
-      <div class="card card-pad" style="padding:12px;margin-bottom:14px">
-        <div class="row between" style="font-size:13px"><span class="txt-mut">Quantity</span>
-          <span class="tabular" style="font-weight:700">${q}</span></div>
-        <div class="row between" style="font-size:13px;margin-top:6px"><span class="txt-mut">Total</span>
-          <span class="tabular" style="font-weight:900;color:var(--cyan)">${Utils.money(total)}</span></div>
-      </div>
-      <div class="col gap-3">
-        <button class="card card-pad" style="text-align:left;padding:14px;${m==='COD'?'border-color:var(--blue)':''}"
-                onclick="Checkout.setPayment('COD')">
-          <div class="row between"><span class="h-sm">Payment on delivery</span>
-            <span class="chip ${m==='COD'?'active':''}" style="padding:4px 9px;font-size:11px">${m==='COD'?'Selected':''}</span></div>
-          <div class="txt-sec" style="font-size:12px;margin-top:4px">Pay when the product arrives.</div></button>
-        <button class="card card-pad" style="text-align:left;padding:14px;${['Telebirr','CBE'].includes(m)?'border-color:var(--blue)':''}"
-                onclick="Checkout.setPayment('Telebirr')">
-          <div class="row between"><span class="h-sm">Pay first</span>
-            <span class="chip ${['Telebirr','CBE'].includes(m)?'active':''}" style="padding:4px 9px;font-size:11px">${['Telebirr','CBE'].includes(m)?'Selected':''}</span></div>
-          <div class="txt-sec" style="font-size:12px;margin-top:4px">Transfer before delivery — choose Telebirr or CBE.</div></button>
-        ${['Telebirr','CBE'].includes(m)?`
-          <div class="card card-pad" style="padding:12px;background:var(--grad-soft)">
-            <div class="h-sm" style="margin-bottom:8px">Choose payment method</div>
-            <button class="chip ${m==='Telebirr'?'active':''}" onclick="Checkout.setPayment('Telebirr')">Telebirr</button>
-            <button class="chip ${m==='CBE'?'active':''}" style="margin-left:6px" onclick="Checkout.setPayment('CBE')">CBE</button>
-            <div class="divider"></div>
-            ${m==='Telebirr'?`
-              <div class="txt-sec" style="font-size:12px;margin-bottom:6px">Telebirr account</div>
-              <div class="copy-field"><span class="mono">0996350347</span>
-                <button onclick="Utils.copy('0996350347')">Copy</button></div>
-              <div class="txt-mut" style="font-size:11px;margin-top:6px">Account name: <strong>Hanif</strong></div>
-            `:`
-              <div class="txt-sec" style="font-size:12px;margin-bottom:6px">CBE account</div>
-              <div class="copy-field"><span class="mono">1000081905847</span>
-                <button onclick="Utils.copy('1000081905847')">Copy</button></div>
-              <div class="txt-mut" style="font-size:11px;margin-top:6px">Account name: <strong>Mekdes Yembo</strong></div>
-            `}
-          </div>`:''}
-        <div class="row gap-3">
-          <button class="btn btn-ghost" onclick="Checkout.state.step=2;Checkout.renderStep()">Back</button>
-          <button class="btn btn-primary" style="flex:1" onclick="Checkout.nextPayment()">
-            ${['Telebirr','CBE'].includes(m)?'Continue to payment proof':'Continue to confirm'}</button>
-        </div>
-      </div>`;
-  },
-  setPayment(m){ this.state.payment.method=m; this.renderStep(); },
-  nextPayment(){
-    const m=this.state.payment.method;
-    if(m==='COD'){ this.state.step=5; }
-    else { this.state.step=4; }
-    this.renderStep();
-  },
-  stepProof(body){
-    const p=this.state.product, q=this.state.quantity;
-    const total=(Number(p.price)||0)*q;
-    const m=this.state.payment.method;
-    const pr=this.state.payment;
-    body.innerHTML=`
-      <div class="card card-pad" style="padding:12px;margin-bottom:14px">
-        <div class="row between" style="font-size:13px"><span class="txt-mut">Amount due</span>
-          <span class="tabular" style="font-weight:900;color:var(--cyan)">${Utils.money(total)}</span></div>
-        <div class="txt-sec" style="font-size:12px;margin-top:6px">Transfer to the ${m} account, then upload your receipt below.</div>
-      </div>
-      <div class="col gap-3">
-        <div><label class="label">Sender payment phone</label>
-          <input class="input" id="proof-phone" type="tel" value="${Utils.esc(pr.phone||this.state.customer.phone)}" placeholder="09XXXXXXXX"></div>
-        <div><label class="label">Transaction reference (optional)</label>
-          <input class="input" id="proof-ref" value="${Utils.esc(pr.ref)}" placeholder="e.g. FT…"></div>
-        <div><label class="label">Payment screenshot</label>
-          <input type="file" id="proof-file" accept="image/*" class="input" style="padding:10px"></div>
-        <div id="proof-preview"></div>
-        <div class="row gap-3">
-          <button class="btn btn-ghost" onclick="Checkout.state.step=3;Checkout.renderStep()">Back</button>
-          <button class="btn btn-primary" style="flex:1" id="proof-next" onclick="Checkout.nextProof()">Continue to confirm</button>
-        </div>
-      </div>`;
-    const fileInput=document.getElementById('proof-file');
-    const preview=document.getElementById('proof-preview');
-    fileInput.addEventListener('change',()=>{
-      const f=fileInput.files[0]; if(!f){ preview.innerHTML=''; return; }
-      if(!/^image\//.test(f.type)) return Toast.show('Select an image','error');
-      if(f.size>5*1024*1024) return Toast.show('Max 5 MB','error');
-      const reader=new FileReader();
-      reader.onload=e=>{ preview.innerHTML=`<div class="img-preview" style="max-width:120px">
-        <img src="${e.target.result}"></div>`; };
-      reader.readAsDataURL(f);
-    });
-  },
-  async nextProof(){
-    const phone=document.getElementById('proof-phone').value.trim();
-    const ref=document.getElementById('proof-ref').value.trim();
-    const file=document.getElementById('proof-file').files[0];
-    if(!Utils.normalizePhone(phone)) return Toast.show('Enter a valid sender phone','error');
-    if(!file) return Toast.show('Upload your payment screenshot','error');
-    const btn=document.getElementById('proof-next'); btn.disabled=true; btn.textContent='Uploading…';
-    try{
-      const res=await Storage.upload('proofs',file,`orders/${Auth.user.uid}`);
-      this.state.payment.phone=phone; this.state.payment.ref=ref;
-      this.state.payment.proofPath=res.path; this.state.payment.proofUrl=null;
-      this.state.step=5; this.renderStep();
-    }catch(e){ Toast.show(e.message||'Upload failed','error');
-      btn.disabled=false; btn.textContent='Continue to confirm'; }
-  },
-  stepConfirm(body){
-    const s=this.state,p=s.product,q=s.quantity;
-    const total=(Number(p.price)||0)*q;
-    const paymentLabel=s.payment.method==='COD'?'Payment on delivery':`Pay first — ${s.payment.method}`;
-    body.innerHTML=`
-      <div class="card card-pad" style="padding:14px;margin-bottom:14px">
-        <div class="row gap-3" style="margin-bottom:10px">
-          <div style="width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--bg-sec);flex-shrink:0">
-            ${p.images?.[0]?`<img src="${Utils.esc(p.images[0])}" style="width:100%;height:100%;object-fit:cover">`:''}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:700;line-height:1.3">${Utils.esc(p.title)}</div>
-            <div class="txt-mut" style="font-size:11px;margin-top:2px">Qty ${q} · ${Utils.money(p.price)} each</div>
-          </div></div>
+      ${o.status==='pending_review'?`
         <div class="divider"></div>
-        <div class="col gap-2" style="font-size:12px">
-          <div class="row between"><span class="txt-mut">Customer</span><span style="font-weight:700">${Utils.esc(s.customer.name)}</span></div>
-          <div class="row between"><span class="txt-mut">Phone</span><span class="tabular" style="font-weight:700">${Utils.esc(s.customer.phone)}</span></div>
-          <div class="row between"><span class="txt-mut">Delivery</span><span style="font-weight:700;text-align:right;max-width:60%">${Utils.esc(s.delivery.area)}, ${Utils.esc(s.delivery.city)}${s.delivery.street?' · '+Utils.esc(s.delivery.street):''}</span></div>
-          <div class="row between"><span class="txt-mut">Payment</span><span style="font-weight:700">${Utils.esc(paymentLabel)}</span></div>
-          <div class="row between" style="font-size:14px;margin-top:4px"><span class="txt-sec">Total</span>
-            <span class="tabular" style="font-weight:900;color:var(--cyan)">${Utils.money(total)}</span></div>
-        </div>
-      </div>
-      <div class="row gap-3">
-        <button class="btn btn-ghost" onclick="Checkout.state.step=${s.payment.method==='COD'?3:4};Checkout.renderStep()">Back</button>
-        <button class="btn btn-primary" style="flex:1" id="confirm-btn" onclick="Checkout.confirm()">CONFIRM ORDER</button>
-      </div>`;
+        <div class="row gap-3">
+          <button class="btn btn-danger" style="flex:1" onclick="Submissions.reject('${o.offerId}')">Reject</button>
+          <button class="btn btn-success" style="flex:1" onclick="Submissions.approve('${o.offerId}')">Approve & List</button>
+        </div>`:''}
+      ${o.status==='listed'?`
+        <div class="divider"></div>
+        <button class="btn btn-primary btn-block" onclick="Submissions.markSold('${o.offerId}')">Mark as Sold</button>`:''}
+    `,{wide:true});
   },
-  async confirm(){
-    if(this._submitting) return;
-    this._submitting=true;
-    const btn=document.getElementById('confirm-btn');
-    if(btn){ btn.disabled=true; btn.textContent='Placing order…'; }
-    const s=this.state,p=s.product,q=s.quantity;
-    const total=(Number(p.price)||0)*q;
+  async approve(offerId){
     try{
-      const orderId=await Data.createOrder({
-        orderId:'pending',
-        userId:Auth.user.uid,
-        customerName:s.customer.name,
-        customerPhone:Utils.normalizePhone(s.customer.phone)||s.customer.phone,
-        productId:p.productId,
-        productTitle:p.title,
-        productImage:(p.images&&p.images[0])||'',
-        quantity:q,
-        unitPrice:Number(p.price)||0,
-        totalPrice:total,
-        deliveryLocation:{ city:s.delivery.city, area:s.delivery.area,
-          street:s.delivery.street, instructions:s.delivery.instructions },
-        latitude:s.delivery.lat, longitude:s.delivery.lng,
-        paymentMethod:s.payment.method==='COD'?'COD':s.payment.method,
-        paymentPhone:s.payment.phone||'',
-        transactionReference:s.payment.ref||'',
-        paymentProofPath:s.payment.proofPath||null,
-        paymentProofUrl:s.payment.proofUrl||null,
-        paymentStatus:s.payment.method==='COD'?'cod_pending':'pending_verification',
-        orderStatus:'pending'
+      const s=await getDoc(doc(db,'selling_submissions',offerId));
+      const o=s.data();
+      // Create product listing from offer
+      const prodRef = await addDoc(collection(db,'products'),{
+        title:o.productName||'', description:o.description||'',
+        category:o.category||'Other', price:o.expectedPrice||0, oldPrice:0, discount:0,
+        images:o.images||[], specifications:{ condition:o.condition||'' },
+        stockStatus:'in_stock', status:'active',
+        createdAt:serverTimestamp(), updatedAt:serverTimestamp()
       });
-      // Write the human-readable orderId back (firestore id stays as doc id)
-      try{ await updateDoc(doc(db,'orders',orderId),
-        { orderId:'TJR-'+orderId.slice(-8).toUpperCase() }); }catch(_){}
-      localStorage.removeItem('tijara_checkout_draft');
-      this.showSuccess('TJR-'+orderId.slice(-8).toUpperCase());
-    }catch(e){
-      console.error(e);
-      Toast.show(e.message||'Could not place order','error');
-      if(btn){ btn.disabled=false; btn.textContent='CONFIRM ORDER'; }
-    }finally{ this._submitting=false; }
+      await updateDoc(doc(db,'selling_submissions',offerId),{
+        status:'listed', listedProductId:prodRef.id, updatedAt:serverTimestamp()
+      });
+      await addDoc(collection(db,'notifications'),{
+        userId:o.userId, title:'Offer approved',
+        message:`Your offer "${o.productName}" is now listed on Tijara Store!`,
+        type:'offer', relatedId:offerId, isRead:false, createdAt:serverTimestamp()
+      });
+      Toast.show('Approved & listed','success'); Modals.close();
+    }catch(e){ console.error(e); Toast.show('Approve failed: '+e.message,'error'); }
   },
-  showSuccess(orderId){
-    Modals.open(`
-      <div class="sheet-grab"></div>
-      <div style="text-align:center;padding:10px 0 6px">
-        <div style="width:64px;height:64px;border-radius:20px;background:var(--grad-soft);
-          border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#4ADE80">
-          <i data-lucide="check-circle" style="width:28px;height:28px"></i></div>
-        <div class="h-sec" style="margin-bottom:4px">Order placed!</div>
-        <p class="txt-sec" style="font-size:13px">We've received your order. Our team will contact you shortly.</p>
-        <div class="card" style="margin:16px 0;padding:12px">
-          <div class="txt-mut" style="font-size:11px">Order ID</div>
-          <div class="tabular" style="font-size:16px;font-weight:900;color:var(--cyan)">${Utils.esc(orderId)}</div>
-        </div>
-        <button class="btn btn-primary btn-block btn-lg" onclick="Modals.close();Checkout.state=null;Router.go('progress')">
-          View order progress</button>
-        <button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="Modals.close();Checkout.state=null">
-          Keep shopping</button>
-      </div>`);
+  async reject(offerId){
+    const reason = prompt('Rejection reason (visible to seller):','Not suitable at this time.');
+    if(reason===null) return;
+    try{
+      const s=await getDoc(doc(db,'selling_submissions',offerId));
+      const o=s.data();
+      await updateDoc(doc(db,'selling_submissions',offerId),{
+        status:'rejected', adminNotes:reason||'', updatedAt:serverTimestamp()
+      });
+      await addDoc(collection(db,'notifications'),{
+        userId:o.userId, title:'Offer rejected',
+        message:`Your offer "${o.productName}" was not approved. Reason: ${reason||'N/A'}`,
+        type:'offer', relatedId:offerId, isRead:false, createdAt:serverTimestamp()
+      });
+      Toast.show('Rejected','info'); Modals.close();
+    }catch(e){ Toast.show('Reject failed','error'); }
+  },
+  async markSold(offerId){
+    try{
+      const s=await getDoc(doc(db,'selling_submissions',offerId));
+      const o=s.data();
+      await updateDoc(doc(db,'selling_submissions',offerId),{
+        status:'sold', soldAt:serverTimestamp(), updatedAt:serverTimestamp()
+      });
+      if(o.listedProductId){
+        await updateDoc(doc(db,'products',o.listedProductId),{
+          status:'inactive', stockStatus:'out_of_stock', updatedAt:serverTimestamp()
+        });
+      }
+      await addDoc(collection(db,'notifications'),{
+        userId:o.userId, title:'Product sold',
+        message:`Congratulations! Your product "${o.productName}" has been sold.`,
+        type:'offer', relatedId:offerId, isRead:false, createdAt:serverTimestamp()
+      });
+      Toast.show('Marked as sold','success'); Modals.close();
+    }catch(e){ Toast.show('Update failed','error'); }
   }
 };
 
-/* ---------------------------------------------------------------------------
-   PROGRESS
---------------------------------------------------------------------------- */
-const ORDER_STEPS = ['pending','accepted','preparing','out_for_delivery','delivered'];
-const ORDER_LABELS = { pending:'Pending', accepted:'Accepted', preparing:'Preparing',
-  out_for_delivery:'Out for delivery', delivered:'Delivered', cancelled:'Cancelled' };
-const ORDER_CLASSES = { pending:'sp-pending', accepted:'sp-accepted', preparing:'sp-preparing',
-  out_for_delivery:'sp-out', delivered:'sp-delivered', cancelled:'sp-cancelled' };
-const SUB_LABELS = { pending_review:'Under Review', approved:'Approved', listed:'Listed',
-  sold:'Sold', rejected:'Rejected' };
-const SUB_CLASSES = { pending_review:'sp-review', approved:'sp-listed', listed:'sp-listed',
-  sold:'sp-sold', rejected:'sp-rejected' };
-
-const Progress = {
-  _orders:null, _subs:null, _ordersUnsub:null, _subsUnsub:null,
-  async render(){
-    if(!Auth.isAuthed()){
-      return `<div class="wrap" style="padding-top:20px">
-        <div class="empty">
-          <div class="emoji"><i data-lucide="user" style="width:22px;height:22px"></i></div>
-          <h3>Sign in to see your progress</h3>
-          <p>View your orders, track deliveries and manage selling offers.</p>
-          <button class="btn btn-primary" style="margin-top:14px" onclick="AuthGate.open(()=>Router.go('progress'))">Sign in</button>
-        </div></div>`;
-    }
-    this.detach();
-    setTimeout(()=>{
-      this._ordersUnsub=Data.watchMyOrders(Auth.user.uid,(list)=>{ this._orders=list; this.paintOrders(); });
-      this._subsUnsub=Data.watchMySubmissions(Auth.user.uid,(list)=>{ this._subs=list; this.paintSubs(); });
-    },0);
-    const draft=(()=>{ try{ return JSON.parse(localStorage.getItem('tijara_checkout_draft')||'null'); }catch(_){return null;} })();
-    return `
-      <div class="wrap" style="padding-top:16px">
-        <div class="row between" style="margin-bottom:6px">
-          <div><div class="h-sec">Progress</div>
-            <div class="txt-sec" style="font-size:12px;margin-top:2px">
-              ${Utils.esc(Auth.profile?.fullName||'')} · ${Utils.esc(Utils.prettyPhone(Auth.profile?.phoneNumber||''))}</div></div>
-          <button class="btn btn-ghost btn-sm" onclick="Auth.signOut()">Sign out</button>
-        </div>
-        ${draft?`<div class="card card-pad" style="margin-top:12px;padding:12px;background:var(--grad-soft)">
-          <div class="row between">
-            <div><div class="h-sm">You have an unfinished checkout</div>
-              <div class="txt-mut" style="font-size:11px;margin-top:2px">Resume from where you left off.</div></div>
-            <button class="btn btn-primary btn-sm" onclick="Checkout.start('${Utils.esc(draft.productId)}')">Continue</button>
-          </div></div>`:''}
-        <div class="sec-head"><h2>My Orders</h2><span class="pill-count" id="orders-count">0</span></div>
-        <div id="orders-list"><div class="skel skel-line" style="height:80px"></div></div>
-        <div class="sec-head"><h2>My Selling Offers</h2><span class="pill-count" id="subs-count">0</span></div>
-        <div id="subs-list"><div class="skel skel-line" style="height:80px"></div></div>
-      </div>`;
-  },
-  onAuthChanged(){
-    if(document.getElementById('orders-list')){
-      if(Auth.isAuthed()) Router.go('progress'); else Router.go('progress');
-    }
-  },
-  detach(){ try{ this._ordersUnsub&&this._ordersUnsub(); }catch(_){}
-    try{ this._subsUnsub&&this._subsUnsub(); }catch(_){} },
-  paintOrders(){
-    const el=document.getElementById('orders-list'); if(!el) return;
-    const list=this._orders||[];
-    document.getElementById('orders-count').textContent=list.length;
-    if(!list.length){ el.innerHTML=`<div class="empty">
-      <div class="emoji"><i data-lucide="package" style="width:22px;height:22px"></i></div>
-      <h3>No orders yet</h3><p>When you place an order it will appear here.</p></div>`;
-      lucide.createIcons(); return; }
-    el.innerHTML=list.map(o=>this.orderCard(o)).join(''); lucide.createIcons();
-  },
-  orderCard(o){
-    const status=o.orderStatus||'pending';
-    const cls=ORDER_CLASSES[status]||'sp-pending';
-    const lbl=ORDER_LABELS[status]||status;
-    const idx=ORDER_STEPS.indexOf(status);
-    const payStatus=o.paymentStatus||'';
-    return `<div class="card" style="margin-bottom:10px;padding:12px">
-      <div class="row gap-3">
-        <div style="width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--bg-sec);flex-shrink:0">
-          ${o.productImage?`<img src="${Utils.esc(o.productImage)}" style="width:100%;height:100%;object-fit:cover">`:''}</div>
-        <div style="flex:1;min-width:0">
-          <div class="row between gap-2">
-            <div style="font-size:13px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${Utils.esc(o.productTitle||'Order')}</div>
-            <span class="status-pill ${cls}">${lbl}</span>
-          </div>
-          <div class="txt-mut tabular" style="font-size:11px;margin-top:2px">${Utils.esc(o.orderId||'')} · ${Utils.dateFmt(o.createdAt)}</div>
-          <div class="row between" style="margin-top:6px">
-            <span class="txt-cyan tabular" style="font-size:13px;font-weight:900">${Utils.money(o.totalPrice)}</span>
-            <span class="txt-mut" style="font-size:11px">${Utils.esc(o.paymentMethod||'')}${payStatus?` · ${Utils.esc(payStatus.replace(/_/g,' '))}`:''}</span>
-          </div>
-        </div>
-      </div>
-      ${status!=='cancelled'?`<div class="stepper">
-        ${ORDER_STEPS.map((_,i)=>`<div class="step-dot ${i<=idx?'done':''}"></div>`).join('')}</div>`:''}
-    </div>`;
-  },
-  paintSubs(){
-    const el=document.getElementById('subs-list'); if(!el) return;
-    const list=this._subs||[];
-    document.getElementById('subs-count').textContent=list.length;
-    if(!list.length){ el.innerHTML=`<div class="empty">
-      <div class="emoji"><i data-lucide="tag" style="width:22px;height:22px"></i></div>
-      <h3>No selling offers yet</h3><p>Submit a product from the Sell tab.</p></div>`;
-      lucide.createIcons(); return; }
-    el.innerHTML=list.map(s=>{
-      const cls=SUB_CLASSES[s.status]||'sp-review';
-      const lbl=SUB_LABELS[s.status]||s.status;
-      return `<div class="card" style="margin-bottom:10px;padding:12px">
-        <div class="row gap-3">
-          <div style="width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--bg-sec);flex-shrink:0">
-            ${s.images?.[0]?`<img src="${Utils.esc(s.images[0])}" style="width:100%;height:100%;object-fit:cover">`:''}</div>
-          <div style="flex:1;min-width:0">
-            <div class="row between gap-2">
-              <div style="font-size:13px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${Utils.esc(s.productName||'Submission')}</div>
-              <span class="status-pill ${cls}">${lbl}</span>
-            </div>
-            <div class="txt-mut" style="font-size:11px;margin-top:2px">${Utils.esc(s.category||'')} · ${Utils.dateFmt(s.createdAt)}</div>
-            <div class="txt-cyan tabular" style="font-size:13px;font-weight:900;margin-top:4px">${Utils.money(s.expectedPrice)}</div>
-            ${s.status==='listed'?`<div class="txt-sec" style="font-size:11px;margin-top:6px">Approved and listed on Tijara Store.</div>`:''}
-            ${s.status==='sold'?`<div style="font-size:11px;margin-top:6px;color:#86EFAC">Congratulations! Your product has been sold.</div>`:''}
-          </div>
-        </div></div>`;
-    }).join('');
-    lucide.createIcons();
-  }
-};
-Router.register('progress',()=>Progress.render());
-
-/* ---------------------------------------------------------------------------
-   SELL
---------------------------------------------------------------------------- */
-const Sell = {
-  _files:[], _urls:[],
+/* ============================================================================
+   PAYMENTS
+   ============================================================================ */
+const Payments = {
+  _unsub:null,
   render(){
-    return `<div class="wrap" style="padding-top:16px">
-      <div class="hero" style="padding:24px 20px">
-        <div class="txt-cyan" style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Sell on Tijara</div>
-        <h1 class="h-sec" style="margin-bottom:6px">Want to Sell Something?</h1>
-        <p style="margin-bottom:16px">Let Tijara Store help you sell your products in Jimma.</p>
-        <button class="btn btn-primary btn-lg" onclick="Sell.openForm()">SUBMIT YOUR PRODUCT</button>
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Payments</h1><p>Verify prepaid orders by reviewing their screenshots.</p></div>
       </div>
-      <div class="card card-pad" style="margin-top:14px">
-        <div class="h-sm" style="margin-bottom:10px">How it works</div>
-        <div class="col gap-2" style="font-size:12px">
-          <div class="row gap-2"><span class="pill-count">1</span><span class="txt-sec">Submit your product with photos and price.</span></div>
-          <div class="row gap-2"><span class="pill-count">2</span><span class="txt-sec">We review market price and suitability.</span></div>
-          <div class="row gap-2"><span class="pill-count">3</span><span class="txt-sec">If approved, it's listed on the marketplace.</span></div>
-          <div class="row gap-2"><span class="pill-count">4</span><span class="txt-sec">We contact you, collect the item, and sell it.</span></div>
-        </div>
-      </div>
-    </div>`;
-  },
-  openForm(){
-    if(!Auth.isAuthed()){ AuthGate.open(()=>Sell.openForm()); return; }
-    this._files=[]; this._urls=[];
-    const CATS=['Phones','Computers','Electronics','Clothes','Accessories','Home & Living','Other'];
-    Modals.open(`
-      <div class="sheet-grab"></div>
-      <div class="sheet-head">
-        <div><div class="sheet-title">Submit a product</div>
-          <div class="txt-sec" style="font-size:12px;margin-top:2px">We'll review and contact you.</div></div>
-        <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button>
-      </div>
-      <form id="sell-form" class="col gap-3">
-        <div><label class="label">Product name</label>
-          <input class="input" id="sell-name" required></div>
-        <div class="row gap-3">
-          <div style="flex:1"><label class="label">Category</label>
-            <select class="input" id="sell-cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
-          <div style="flex:1"><label class="label">Condition</label>
-            <select class="input" id="sell-cond"><option value="New">New</option><option value="Used">Used</option></select></div>
-        </div>
-        <div><label class="label">Description</label>
-          <textarea class="input" id="sell-desc" rows="3" required></textarea></div>
-        <div class="row gap-3">
-          <div style="flex:1"><label class="label">Expected price (ETB)</label>
-            <input class="input tabular" id="sell-price" type="number" min="1" required></div>
-          <div style="flex:1"><label class="label">Your phone</label>
-            <input class="input" id="sell-phone" type="tel" value="${Utils.esc(Utils.prettyPhone(Auth.profile?.phoneNumber||''))}" required></div>
-        </div>
-        <div><label class="label">Product images</label>
-          <input type="file" id="sell-files" accept="image/*" multiple class="input" style="padding:10px"></div>
-        <div id="sell-preview" class="img-preview-grid"></div>
-        <div><label class="label">Additional info (optional)</label>
-          <textarea class="input" id="sell-notes" rows="2"></textarea></div>
-        <button type="submit" class="btn btn-primary btn-block btn-lg" id="sell-submit">SUBMIT FOR REVIEW</button>
-      </form>`,{wide:true});
-    document.getElementById('sell-files').addEventListener('change',(e)=>this.onFiles(e));
-    document.getElementById('sell-form').addEventListener('submit',(e)=>this.submit(e));
-  },
-  onFiles(e){
-    this._files=Array.from(e.target.files||[]).slice(0,6);
-    const preview=document.getElementById('sell-preview');
-    preview.innerHTML=this._files.map((f,i)=>{
-      return `<div class="img-preview">
-        <img data-pv="${i}" alt="">
-        <button type="button" class="rm" onclick="Sell.rmFile(${i})"><i data-lucide="x" style="width:10px;height:10px"></i></button>
-      </div>`;
-    }).join('');
-    lucide.createIcons();
-    this._files.forEach((f,i)=>{
-      const reader=new FileReader();
-      reader.onload=ev=>{ const img=preview.querySelector(`[data-pv="${i}"]`); if(img) img.src=ev.target.result; };
-      reader.readAsDataURL(f);
+      <div class="table-wrap" id="pay-table"></div>`;
+    if(this._unsub){ try{ this._unsub(); }catch(_){} }
+    this._unsub = onSnapshot(collection(db,'orders'), snap=>{
+      this._orders = snap.docs.map(d=>({orderId:d.id,...d.data()}))
+        .filter(o=>o.paymentMethod!=='COD')
+        .sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+      this.paint();
     });
   },
-  rmFile(i){ this._files.splice(i,1); const e={target:{files:[]}}; this.onFiles(e); },
-  async submit(e){
-    e.preventDefault();
-    const name=document.getElementById('sell-name').value.trim();
-    const cat=document.getElementById('sell-cat').value;
-    const cond=document.getElementById('sell-cond').value;
-    const desc=document.getElementById('sell-desc').value.trim();
-    const price=parseFloat(document.getElementById('sell-price').value);
-    const phone=document.getElementById('sell-phone').value.trim();
-    const notes=document.getElementById('sell-notes').value.trim();
-    if(!name||name.length<2) return Toast.show('Enter product name','error');
-    if(!desc||desc.length<10) return Toast.show('Description too short','error');
-    if(!(price>0)) return Toast.show('Enter a valid price','error');
-    if(!Utils.normalizePhone(phone)) return Toast.show('Enter a valid phone','error');
-    if(!this._files.length) return Toast.show('Add at least one image','error');
-    const btn=document.getElementById('sell-submit');
-    btn.disabled=true; btn.textContent='Uploading images…';
+  paint(){
+    const el=document.getElementById('pay-table'); if(!el) return;
+    const list=this._orders||[];
+    if(!list.length){ el.innerHTML=`<div class="empty">
+      <div class="emoji"><i data-lucide="wallet" style="width:22px;height:22px"></i></div>
+      <h3>No prepaid orders</h3><p>Prepaid payments will appear here for verification.</p></div>`;
+      lucide.createIcons(); return; }
+    el.innerHTML=`<table class="table"><thead><tr>
+      <th>Order</th><th>Amount</th><th>Sender</th><th>Status</th><th></th>
+    </tr></thead><tbody>${list.map(o=>`
+      <tr>
+        <td><div class="cell-title">${U.esc(o.orderId||'')}</div>
+          <div class="cell-sub">${U.esc(o.productTitle||'')}</div></td>
+        <td class="tabular" style="font-weight:900">${U.money(o.totalPrice)}</td>
+        <td><div class="cell-title tabular">${U.esc(o.paymentPhone||'')}</div>
+          <div class="cell-sub">${U.esc(o.paymentMethod||'')}</div></td>
+        <td><span class="pill ${o.paymentStatus==='verified'?'p-verified':'p-unverified'}">
+          ${U.esc((o.paymentStatus||'').replace(/_/g,' '))}</span></td>
+        <td><div class="row gap-2">
+          <button class="btn btn-ghost btn-sm" onclick="Payments.viewProof('${o.orderId}')">View</button>
+          ${o.paymentStatus!=='verified'?`<button class="btn btn-success btn-sm" onclick="Payments.verify('${o.orderId}')">Verify</button>`:''}
+        </div></td>
+      </tr>`).join('')}</tbody></table>`;
+    lucide.createIcons();
+  },
+  async viewProof(orderId){
+    const s=await getDoc(doc(db,'orders',orderId));
+    if(!s.exists()) return Toast.show('Order not found','error');
+    const o=s.data();
+    if(!o.paymentProofPath) return Toast.show('No proof uploaded','error');
+    Modals.open(`
+      <div class="sheet-head"><div class="sheet-title">Payment screenshot</div>
+        <button class="sheet-close" onclick="Modals.close()"><i data-lucide="x" style="width:16px;height:16px"></i></button></div>
+      <div class="txt-mut" style="font-size:12px;margin-bottom:10px">Loading secure signed URL…</div>
+      <div id="proof-body" style="text-align:center">
+        <div class="skel" style="width:100%;height:300px;border-radius:12px"></div>
+      </div>`);
     try{
-      const uploaded=await Storage.uploadMany('submissions',this._files,`offers/${Auth.user.uid}`);
-      const imageUrls=uploaded.map(u=>u.publicUrl||'').filter(Boolean);
-      btn.textContent='Submitting…';
-      const offerId=await Data.createSellingSubmission({
-        userId:Auth.user.uid,
-        sellerName:Auth.profile?.fullName||'',
-        sellerPhone:Utils.normalizePhone(phone)||phone,
-        productName:name, category:cat, description:desc,
-        expectedPrice:price, condition:cond,
-        images:imageUrls, additionalInfo:notes
+      const url=await StorageSB.signProof(o.paymentProofPath);
+      document.getElementById('proof-body').innerHTML=`
+        <img src="${U.esc(url)}" class="proof-img">
+        <div class="kv" style="margin-top:14px;text-align:left">
+          <span class="k">Sender phone</span><span class="v tabular">${U.esc(o.paymentPhone||'—')}</span>
+          <span class="k">Txn ref</span><span class="v">${U.esc(o.transactionReference||'—')}</span>
+          <span class="k">Amount</span><span class="v tabular">${U.money(o.totalPrice)}</span>
+        </div>`;
+    }catch(e){
+      document.getElementById('proof-body').innerHTML=
+        `<div class="empty"><div class="emoji"><i data-lucide="alert-triangle" style="width:22px;height:22px"></i></div>
+          <h3>Could not load proof</h3><p>${U.esc(e.message||'')}</p></div>`;
+      lucide.createIcons();
+    }
+  },
+  async verify(orderId){
+    try{
+      await updateDoc(doc(db,'orders',orderId),{
+        paymentStatus:'verified', updatedAt:serverTimestamp()
       });
-      Modals.open(`
-        <div class="sheet-grab"></div>
-        <div style="text-align:center;padding:8px 0">
-          <div style="width:64px;height:64px;border-radius:20px;background:var(--grad-soft);
-            border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#4ADE80">
-            <i data-lucide="check-circle" style="width:28px;height:28px"></i></div>
-          <div class="h-sec" style="margin-bottom:6px">Submitted successfully!</div>
-          <p class="txt-sec" style="font-size:13px;margin-bottom:6px">TIJARA STORE will review your offer. If approved, our team will contact you.</p>
-          <div class="card" style="margin:14px 0;padding:10px">
-            <div class="txt-mut" style="font-size:11px">Offer ID</div>
-            <div class="tabular" style="font-size:13px;font-weight:900;color:var(--cyan)">${Utils.esc(offerId.slice(-10).toUpperCase())}</div>
-          </div>
-          <button class="btn btn-primary btn-block" onclick="Modals.close();Router.go('progress')">View in Progress</button>
-          <button class="btn btn-ghost btn-block" style="margin-top:8px" onclick="Modals.close()">Done</button>
-        </div>`);
-    }catch(err){ console.error(err); Toast.show(err.message||'Submit failed','error');
-      btn.disabled=false; btn.textContent='SUBMIT FOR REVIEW'; }
+      Toast.show('Payment verified','success');
+    }catch(e){ Toast.show('Verify failed','error'); }
   }
 };
-Router.register('sell',()=>Sell.render());
 
-/* ---------------------------------------------------------------------------
-   CONTACT
---------------------------------------------------------------------------- */
-Router.register('contact',()=>`
-  <div class="wrap" style="padding-top:16px">
-    <div class="hero" style="padding:24px 20px">
-      <div class="txt-cyan" style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px">Contact</div>
-      <h1 class="h-sec" style="margin-bottom:6px">We're here to help</h1>
-      <p style="margin:0">Have questions about products, orders or selling? Contact our team.</p>
-    </div>
-    <div class="card card-pad" style="margin-top:14px">
-      <div class="row between" style="padding:10px 0;border-bottom:1px solid var(--border-soft)">
-        <div><div class="txt-mut" style="font-size:11px">Location</div>
-          <div class="h-sm">Jimma, Ethiopia</div></div>
-        <i data-lucide="map-pin" style="width:18px;height:18px;color:var(--cyan)"></i>
+/* ============================================================================
+   USERS
+   ============================================================================ */
+const Users = {
+  _unsub:null,
+  render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Customers</h1><p>All registered customers.</p></div>
       </div>
-      <div class="row between" style="padding:10px 0;border-bottom:1px solid var(--border-soft)">
-        <div><div class="txt-mut" style="font-size:11px">Phone</div>
-          <div class="h-sm tabular">0996350347</div></div>
-        <a class="btn btn-primary btn-sm" href="tel:0996350347"><i data-lucide="phone" style="width:14px;height:14px"></i> Call</a>
-      </div>
-      <div class="row between" style="padding:10px 0;border-bottom:1px solid var(--border-soft)">
-        <div><div class="txt-mut" style="font-size:11px">Telegram</div>
-          <div class="h-sm">@hnfawwl</div></div>
-        <a class="btn btn-ghost btn-sm" href="https://t.me/hnfawwl" target="_blank" rel="noopener">
-          <i data-lucide="send" style="width:14px;height:14px"></i> Open</a>
-      </div>
-      <div class="row between" style="padding:10px 0">
-        <div><div class="txt-mut" style="font-size:11px">Website</div>
-          <div class="h-sm">Tijara.com.et</div></div>
-        <a class="btn btn-ghost btn-sm" href="https://Tijara.com.et" target="_blank" rel="noopener">
-          <i data-lucide="external-link" style="width:14px;height:14px"></i> Visit</a>
-      </div>
-    </div>
-    <p class="txt-mut" style="text-align:center;font-size:11px;margin-top:16px">© 2026 TIJARA STORE · Jimma</p>
-  </div>`);
+      <div class="table-wrap" id="users-table"></div>`;
+    if(this._unsub){ try{ this._unsub(); }catch(_){} }
+    this._unsub = onSnapshot(collection(db,'users'), snap=>{
+      this._users = snap.docs.map(d=>({uid:d.id,...d.data()}))
+        .sort((a,b)=>((b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)));
+      this.paint();
+    });
+  },
+  paint(){
+    const el=document.getElementById('users-table'); if(!el) return;
+    const list=this._users||[];
+    if(!list.length){ el.innerHTML=`<div class="empty">
+      <div class="emoji"><i data-lucide="users" style="width:22px;height:22px"></i></div>
+      <h3>No customers yet</h3><p>Customers appear after they sign in.</p></div>`;
+      lucide.createIcons(); return; }
+    el.innerHTML=`<table class="table"><thead><tr>
+      <th>Customer</th><th>Phone</th><th>Joined</th>
+    </tr></thead><tbody>${list.map(u=>`
+      <tr>
+        <td><div class="cell-title">${U.esc(u.fullName||'—')}</div></td>
+        <td class="tabular">${U.esc(u.phoneNumber||'—')}</td>
+        <td class="txt-mut" style="font-size:11px">${U.fmt(u.createdAt)}</td>
+      </tr>`).join('')}</tbody></table>`;
+    lucide.createIcons();
+  }
+};
 
-/* ---------------------------------------------------------------------------
+/* ============================================================================
+   NOTIFICATIONS (broadcast helper)
+   ============================================================================ */
+const Notifications = {
+  render(){
+    const content=document.getElementById('content');
+    content.innerHTML=`
+      <div class="page-head">
+        <div><h1>Notifications</h1><p>Send announcements to a customer or all customers.</p></div>
+      </div>
+      <div class="card card-pad" style="max-width:600px">
+        <form id="notif-form" class="col gap-3">
+          <div><label class="label">Recipient</label>
+            <select class="input" id="notif-target">
+              <option value="all">All customers</option>
+              <option value="one">Specific customer UID</option>
+            </select></div>
+          <div id="notif-uid-wrap" class="hidden">
+            <label class="label">Customer UID</label>
+            <input class="input" id="notif-uid" placeholder="Firebase uid"></div>
+          <div><label class="label">Title</label>
+            <input class="input" id="notif-title" required placeholder="e.g. Weekend sale"></div>
+          <div><label class="label">Message</label>
+            <textarea class="input" id="notif-msg" rows="3" required></textarea></div>
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="notif-send">Send notification</button>
+        </form>
+      </div>`;
+    document.getElementById('notif-target').addEventListener('change',(e)=>{
+      document.getElementById('notif-uid-wrap').classList.toggle('hidden', e.target.value!=='one');
+    });
+    document.getElementById('notif-form').addEventListener('submit',(e)=>this.send(e));
+    lucide.createIcons();
+  },
+  async send(e){
+    e.preventDefault();
+    const target=document.getElementById('notif-target').value;
+    const uid=document.getElementById('notif-uid').value.trim();
+    const title=document.getElementById('notif-title').value.trim();
+    const msg=document.getElementById('notif-msg').value.trim();
+    if(!title||!msg) return Toast.show('Fill title & message','error');
+    const btn=document.getElementById('notif-send');
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      let uids=[];
+      if(target==='one'){ if(!uid) throw new Error('Enter UID'); uids=[uid]; }
+      else {
+        const s=await getDocs(collection(db,'users'));
+        uids=s.docs.map(d=>d.id);
+      }
+      for(const u of uids){
+        await addDoc(collection(db,'notifications'),{
+          userId:u, title, message:msg, type:'broadcast',
+          relatedId:null, isRead:false, createdAt:serverTimestamp()
+        });
+      }
+      Toast.show(`Sent to ${uids.length} user(s)`,'success');
+      document.getElementById('notif-form').reset();
+      document.getElementById('notif-uid-wrap').classList.add('hidden');
+    }catch(err){ Toast.show(err.message||'Send failed','error'); }
+    finally{ btn.disabled=false; btn.textContent='Send notification'; }
+  }
+};
+
+/* ============================================================================
    BOOT
---------------------------------------------------------------------------- */
-Auth.init();
-Shell.init();
-Router.go('home');
+   ============================================================================ */
+AdminAuth.init();
 lucide.createIcons();
 </script>
 </body>
