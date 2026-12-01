@@ -8,687 +8,598 @@
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkbg: '#030B20',
-                        secondarybg: '#07152F',
-                        cardbg: '#0B1B38',
-                        primaryblue: '#087BFF',
-                        electricblue: '#087CFF',
-                        cyanaccent: '#00D5FF',
-                        secondarytext: '#AAB9D1'
-                    }
-                }
-            }
+            theme: { extend: { colors: {
+                darkbg: '#030B20', secondarybg: '#07152F', cardbg: '#0B1B38',
+                primaryblue: '#087BFF', electricblue: '#087CFF',
+                cyanaccent: '#00D5FF', secondarytext: '#AAB9D1'
+            }}}
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #030B20;
-            color: #FFFFFF;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .transition-smooth { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-        .glow-border {
-            box-shadow: 0 0 20px rgba(8, 123, 255, 0.12);
-            border: 1px solid rgba(0, 213, 255, 0.15);
-        }
-        .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .line-clamp-1 {
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .spin { animation: spin 1s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
+        body { font-family:'Inter',sans-serif; background:#030B20; color:#fff; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+        .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+        .transition-smooth{transition:all .25s cubic-bezier(.4,0,.2,1)}
+        .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+        .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .spin{animation:spin 1s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
     </style>
 </head>
 <body class="bg-darkbg text-white min-h-screen flex flex-col pb-20">
 
-    <!-- CONFIGURATION -->
-    <script>
-        // ================================================================
-        // BACKEND CONFIG — Tijara uses FIREBASE for data (products,
-        // orders, submissions) and SUPABASE STORAGE for images.
-        // The old fake R2 path is replaced with a REAL Supabase upload.
-        // ================================================================
-        const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
-            authDomain: "my-tiktok-cbd6f.firebaseapp.com",
-            databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
-            projectId: "my-tiktok-cbd6f",
-            storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
-            messagingSenderId: "964441294320",
-            appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
-        };
+<!-- ============ CONFIG (real Supabase values from HAWME) ============ -->
+<script>
+    const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+        authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+        databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
+        projectId: "my-tiktok-cbd6f",
+        storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+        messagingSenderId: "964441294320",
+        appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
+    };
+    // Supabase storage config (same project + key HAWME uses successfully)
+    const SUPABASE_CONFIG = {
+        storageUrl: "https://akoddbuemubeorwfwonv.supabase.co/storage/v1",
+        publishableKey: "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f",
+        bucket: "campaign-images"
+    };
+</script>
 
-        // ⚠️ REPLACE THESE WITH YOUR TIJARA SUPABASE PROJECT VALUES
-        // (Same project HAWME uses where storage works.)
-        const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
-        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-        const SUPABASE_BUCKET = "tijara-images"; // must exist & be public
-    </script>
-
-    <!-- HEADER -->
-    <header class="sticky top-0 z-40 bg-secondarybg/95 backdrop-blur-xl border-b border-primaryblue/20 px-4 py-3">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25">
-                    <span class="font-bold text-white text-lg tracking-wider">T</span>
-                </div>
-                <div>
-                    <h1 class="font-bold text-base tracking-wide text-white">TIJARA STORE</h1>
-                    <p class="text-[11px] text-cyanaccent flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-location-dot text-[10px]"></i> Jimma, Ethiopia
-                    </p>
-                </div>
+<!-- ============ HEADER ============ -->
+<header class="sticky top-0 z-40 bg-secondarybg/95 backdrop-blur-xl border-b border-primaryblue/20 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25">
+                <span class="font-bold text-white text-lg tracking-wider">T</span>
             </div>
-
-            <div class="flex items-center space-x-2">
-                <button onclick="openCart()" class="relative bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-secondarytext hover:text-white px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
-                    <i class="fa-solid fa-cart-shopping text-[13px]"></i>
-                    <span class="hidden sm:inline">Cart</span>
-                    <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-cyanaccent text-darkbg text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-                </button>
-                <button onclick="openSellModal()" class="bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold px-3 py-2 rounded-xl text-xs shadow-lg flex items-center gap-1.5 transition-smooth">
-                    <i class="fa-solid fa-tag text-[11px]"></i>
-                    <span class="hidden sm:inline">Sell Item</span>
-                </button>
+            <div>
+                <h1 class="font-bold text-base tracking-wide text-white">TIJARA STORE</h1>
+                <p class="text-[11px] text-cyanaccent flex items-center gap-1 font-medium">
+                    <i class="fa-solid fa-location-dot text-[10px]"></i> Jimma, Ethiopia
+                </p>
             </div>
         </div>
-    </header>
-
-    <!-- SEARCH + CATEGORY BAR -->
-    <div class="bg-secondarybg/50 border-b border-primaryblue/15 px-4 py-3 sticky top-[61px] z-30">
-        <div class="max-w-7xl mx-auto space-y-2.5">
-            <div class="relative">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-secondarytext text-xs"></i>
-                <input id="searchInput" type="text" oninput="filterProducts()" placeholder="Search products in Jimma..." class="w-full bg-cardbg border border-primaryblue/25 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-secondarytext focus:outline-none focus:border-cyanaccent/60">
-            </div>
-            <div id="categoryBar" class="flex space-x-2 overflow-x-auto no-scrollbar"></div>
-        </div>
-    </div>
-
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
-
-        <!-- HERO -->
-        <div class="rounded-2xl bg-gradient-to-r from-primaryblue/20 via-cardbg to-cyanaccent/10 border border-primaryblue/25 p-5 relative overflow-hidden">
-            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-cyanaccent/10 blur-2xl"></div>
-            <h2 class="text-lg font-bold text-white relative">Shop Local in Jimma 🇪🇹</h2>
-            <p class="text-xs text-secondarytext mt-1 max-w-md relative">Phones, computers, clothes & more — delivered to your door. Pay with Telebirr or CBE.</p>
-            <div class="flex items-center gap-3 mt-3 text-[11px] text-cyanaccent font-semibold relative">
-                <span><i class="fa-solid fa-truck-fast mr-1"></i> Fast Delivery</span>
-                <span><i class="fa-solid fa-shield-halved mr-1"></i> Verified Payments</span>
-            </div>
-        </div>
-
-        <!-- PRODUCTS -->
-        <div>
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="text-sm font-bold text-white">All Products</h3>
-                <span id="productCountLabel" class="text-[11px] text-secondarytext"></span>
-            </div>
-            <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-                <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-                <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-                <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-            </div>
-        </div>
-    </main>
-
-    <!-- ================= MODALS ================= -->
-
-    <!-- Product Detail + Checkout Modal -->
-    <div id="productModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-lg w-full p-5 relative shadow-2xl space-y-4 my-8">
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs z-10">
-                <i class="fa-solid fa-xmark"></i>
+        <div class="flex items-center space-x-2">
+            <button onclick="openCart()" class="relative bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-secondarytext hover:text-white px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
+                <i class="fa-solid fa-cart-shopping text-[13px]"></i>
+                <span class="hidden sm:inline">Cart</span>
+                <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-cyanaccent text-darkbg text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
             </button>
-            <div id="productModalBody"></div>
-        </div>
-    </div>
-
-    <!-- Cart Modal -->
-    <div id="cartModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-            <button onclick="closeCart()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
+            <button onclick="openSellModal()" class="bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold px-3 py-2 rounded-xl text-xs shadow-lg flex items-center gap-1.5 transition-smooth">
+                <i class="fa-solid fa-tag text-[11px]"></i>
+                <span class="hidden sm:inline">Sell Item</span>
             </button>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-cart-shopping text-cyanaccent text-sm"></i> Your Cart
-            </h3>
-            <div id="cartBody" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
-            <div id="cartFooter" class="space-y-3 pt-2 border-t border-primaryblue/15"></div>
+        </div>
+    </div>
+</header>
+
+<!-- ============ SEARCH + CATEGORIES ============ -->
+<div class="bg-secondarybg/50 border-b border-primaryblue/15 px-4 py-3 sticky top-[61px] z-30">
+    <div class="max-w-7xl mx-auto space-y-2.5">
+        <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-secondarytext text-xs"></i>
+            <input id="searchInput" type="text" oninput="filterProducts()" placeholder="Search products in Jimma..." class="w-full bg-cardbg border border-primaryblue/25 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-secondarytext focus:outline-none focus:border-cyanaccent/60">
+        </div>
+        <div id="categoryBar" class="flex space-x-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+</div>
+
+<!-- ============ MAIN ============ -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
+    <div class="rounded-2xl bg-gradient-to-r from-primaryblue/20 via-cardbg to-cyanaccent/10 border border-primaryblue/25 p-5 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-cyanaccent/10 blur-2xl"></div>
+        <h2 class="text-lg font-bold text-white relative">Shop Local in Jimma 🇪🇹</h2>
+        <p class="text-xs text-secondarytext mt-1 max-w-md relative">Phones, computers, clothes & more — delivered to your door. Pay with Telebirr or CBE.</p>
+        <div class="flex items-center gap-3 mt-3 text-[11px] text-cyanaccent font-semibold relative">
+            <span><i class="fa-solid fa-truck-fast mr-1"></i> Fast Delivery</span>
+            <span><i class="fa-solid fa-shield-halved mr-1"></i> Verified Payments</span>
         </div>
     </div>
 
-    <!-- Checkout / Order Form Modal -->
-    <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-            <button onclick="closeCheckout()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-receipt text-cyanaccent text-sm"></i> Complete Your Order
-            </h3>
-            <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Full Name</label>
-                    <input type="text" id="coName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
-                    <input type="tel" id="coPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Delivery Location (Jimma)</label>
-                    <input type="text" id="coLocation" required placeholder="e.g. Hermata, Merkato..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Payment Method</label>
-                    <select id="coPayment" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                        <option value="Telebirr">Telebirr</option>
-                        <option value="CBE">CBE</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Payment Proof Screenshot (required)</label>
-                    <input type="file" id="coProofFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
-                </div>
-                <div class="bg-secondarybg rounded-xl p-3 flex items-center justify-between">
-                    <span class="text-[11px] text-secondarytext">Total to pay</span>
-                    <span id="coTotal" class="text-sm font-bold text-cyanaccent">0 ETB</span>
-                </div>
-                <button type="submit" id="placeOrderBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
-                    Place Order & Upload Proof
-                </button>
-            </form>
+    <div>
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white">All Products</h3>
+            <span id="productCountLabel" class="text-[11px] text-secondarytext"></span>
+        </div>
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
+            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
+            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
+            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
         </div>
     </div>
+</main>
 
-    <!-- Sell Item Modal -->
-    <div id="sellModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-            <button onclick="closeSellModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-tag text-cyanaccent text-sm"></i> Sell Your Item
-            </h3>
-            <p class="text-[11px] text-secondarytext">Submit your item to Tijara admins for review. Once approved, it's listed on the store.</p>
-            <form id="sellForm" onsubmit="submitSellingOffer(event)" class="space-y-3">
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Your Name</label>
-                    <input type="text" id="sellName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
-                    <input type="tel" id="sellPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Product Name</label>
-                    <input type="text" id="sellProductName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Expected Price (ETB)</label>
-                    <input type="number" id="sellPrice" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Description</label>
-                    <textarea id="sellDescription" rows="2" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Item Photo (required)</label>
-                    <input type="file" id="sellImageFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
-                </div>
-                <button type="submit" id="sellSubmitBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
-                    Submit for Approval
-                </button>
-            </form>
-        </div>
+<!-- ============ MODALS ============ -->
+
+<!-- Product detail -->
+<div id="productModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-lg w-full p-5 relative shadow-2xl space-y-4 my-8">
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs z-10">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div id="productModalBody"></div>
     </div>
+</div>
 
-    <!-- Order Success Modal -->
-    <div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-cardbg border border-cyanaccent/40 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-3">
-            <div class="w-14 h-14 mx-auto rounded-full bg-cyanaccent/15 flex items-center justify-center text-cyanaccent text-2xl">
-                <i class="fa-solid fa-circle-check"></i>
+<!-- Cart -->
+<div id="cartModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
+        <button onclick="closeCart()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-cart-shopping text-cyanaccent text-sm"></i> Your Cart
+        </h3>
+        <div id="cartBody" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+        <div id="cartFooter" class="space-y-3 pt-2 border-t border-primaryblue/15"></div>
+    </div>
+</div>
+
+<!-- Checkout -->
+<div id="checkoutModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
+        <button onclick="closeCheckout()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-cyanaccent text-sm"></i> Complete Your Order
+        </h3>
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-3">
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Full Name</label>
+                <input type="text" id="coName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
             </div>
-            <h3 id="successTitle" class="text-base font-bold text-white">Success!</h3>
-            <p id="successMessage" class="text-xs text-secondarytext"></p>
-            <button onclick="closeSuccess()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs">Done</button>
-        </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
+                <input type="tel" id="coPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Delivery Location (Jimma)</label>
+                <input type="text" id="coLocation" required placeholder="e.g. Hermata, Merkato..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Payment Method</label>
+                <select id="coPayment" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="Telebirr">Telebirr</option>
+                    <option value="CBE">CBE</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Payment Proof Screenshot (required)</label>
+                <input type="file" id="coProofFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
+            </div>
+            <div class="bg-secondarybg rounded-xl p-3 flex items-center justify-between">
+                <span class="text-[11px] text-secondarytext">Total to pay</span>
+                <span id="coTotal" class="text-sm font-bold text-cyanaccent">0 ETB</span>
+            </div>
+            <button type="submit" id="placeOrderBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
+                Place Order & Upload Proof
+            </button>
+        </form>
     </div>
+</div>
 
-    <!-- Toast -->
-    <div id="toastNotification" class="fixed bottom-24 right-4 z-[60] bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
-        <div>
-            <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
-            <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed.</p>
-        </div>
+<!-- Sell -->
+<div id="sellModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
+        <button onclick="closeSellModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-tag text-cyanaccent text-sm"></i> Sell Your Item
+        </h3>
+        <p class="text-[11px] text-secondarytext">Submit your item to Tijara admins for review. Once approved, it's listed on the store.</p>
+        <form id="sellForm" onsubmit="submitSellingOffer(event)" class="space-y-3">
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Your Name</label>
+                <input type="text" id="sellName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
+                <input type="tel" id="sellPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Product Name</label>
+                <input type="text" id="sellProductName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Expected Price (ETB)</label>
+                <input type="number" id="sellPrice" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Description</label>
+                <textarea id="sellDescription" rows="2" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+            </div>
+            <div>
+                <label class="block text-[11px] text-secondarytext mb-1">Item Photo (required)</label>
+                <input type="file" id="sellImageFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
+            </div>
+            <button type="submit" id="sellSubmitBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
+                Submit for Approval
+            </button>
+        </form>
     </div>
+</div>
 
-    <!-- SUPABASE + FIREBASE SDK IMPORTS -->
-    <script type="module">
-        // Supabase (for storage uploads — the working pattern from HAWME)
-        import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+<!-- Success -->
+<div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-cardbg border border-cyanaccent/40 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-full bg-cyanaccent/15 flex items-center justify-center text-cyanaccent text-2xl">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+        <h3 id="successTitle" class="text-base font-bold text-white">Success!</h3>
+        <p id="successMessage" class="text-xs text-secondarytext"></p>
+        <button onclick="closeSuccess()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs">Done</button>
+    </div>
+</div>
 
-        // Firebase (for product/order/submission data)
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, addDoc, getDocs, doc, getDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+<!-- Toast -->
+<div id="toastNotification" class="fixed bottom-24 right-4 z-[60] bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
+    <div>
+        <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
+        <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed.</p>
+    </div>
+</div>
 
-        const app = initializeApp(FIREBASE_CONFIG);
-        const db = getFirestore(app);
+<!-- ============ FIREBASE SDK ============ -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        // Supabase client (same project as HAWME where storage works)
-        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
 
-        // Expose to global scope for the non-module script below
-        window.__db = db;
-        window.__supabase = supabase;
-        window.__fb = {
-            collection, addDoc, getDocs, doc, getDoc, query, where, onSnapshot, serverTimestamp
-        };
+    window.__db = db;
+    window.__fb = { collection, addDoc, doc, onSnapshot, serverTimestamp };
+    window.__ready = true;
+    document.dispatchEvent(new Event('backend-ready'));
+</script>
 
-        window.__ready = true;
-        document.dispatchEvent(new Event('backend-ready'));
-    </script>
+<!-- ============ APP LOGIC ============ -->
+<script>
+    let allProducts = [];
+    let filteredProducts = [];
+    let activeCategory = 'All';
+    let cart = [];
+    let checkoutItems = [];
 
-    <!-- APP LOGIC -->
-    <script>
-        // ---------- State ----------
-        let allProducts = [];
-        let filteredProducts = [];
-        let activeCategory = 'All';
-        let cart = [];
-        let selectedProduct = null;
+    const CATEGORIES = ['All','Phones','Computers','Electronics','Clothes','Accessories','Home & Living','Other'];
 
-        const CATEGORIES = ['All', 'Phones', 'Computers', 'Electronics', 'Clothes', 'Accessories', 'Home & Living', 'Other'];
+    document.addEventListener('backend-ready', () => {
+        renderCategoryBar();
+        loadProducts();
+    });
 
-        document.addEventListener('backend-ready', () => {
-            renderCategoryBar();
-            loadProducts();
+    /* ============================================================
+       REAL SUPABASE UPLOAD — exact working pattern from HAWME.
+       POSTs raw file to /storage/v1/object/{bucket}/{path} with
+       apikey + Bearer headers, then returns the public URL.
+       No supabase-js, no fake R2 strings.
+       ============================================================ */
+    async function uploadImage(file, folder = 'tijara') {
+        if (!file) throw new Error('No file selected');
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+        const clean = `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+        const path = `${folder}/${clean}`;
+        const url = `${SUPABASE_CONFIG.storageUrl}/object/${SUPABASE_CONFIG.bucket}/${path}`;
+
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'apikey': SUPABASE_CONFIG.publishableKey,
+                'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`,
+                'Content-Type': file.type || 'image/jpeg',
+                'x-upsert': 'true'
+            },
+            body: file
         });
 
-        // ---------- REAL Supabase image upload (FIX) ----------
-        async function uploadImage(file, folder = 'submissions') {
-            const supabase = window.__supabase;
-            if (!supabase) throw new Error('Supabase not ready');
-            if (!file) return null;
-
-            const cleanName = file.name.replace(/\s+/g, '_');
-            const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${cleanName}`;
-
-            const { data, error } = await supabase.storage
-                .from(SUPABASE_BUCKET)
-                .upload(path, file, { cacheControl: '3600', upsert: false });
-
-            if (error) {
-                console.error('Supabase upload error:', error);
-                throw new Error(error.message || 'Image upload failed');
-            }
-
-            const { data: urlData } = supabase.storage
-                .from(SUPABASE_BUCKET)
-                .getPublicUrl(data.path);
-
-            return urlData.publicUrl;
+        if (!res.ok) {
+            const errText = await res.text();
+            throw new Error(`Upload failed (${res.status}): ${errText.slice(0,120)}`);
         }
 
-        // ---------- Data loading ----------
-        function loadProducts() {
-            const { collection, onSnapshot } = window.__fb;
-            const db = window.__db;
+        return `${SUPABASE_CONFIG.storageUrl}/object/public/${SUPABASE_CONFIG.bucket}/${path}`;
+    }
 
-            onSnapshot(collection(db, 'products'), (snap) => {
-                allProducts = [];
-                snap.forEach(d => {
-                    const p = { id: d.id, ...d.data() };
-                    if (p.status === 'active') allProducts.push(p);
-                });
-                filterProducts();
+    /* ---------- Products ---------- */
+    function loadProducts() {
+        const { collection, onSnapshot } = window.__fb;
+        onSnapshot(collection(window.__db, 'products'), (snap) => {
+            allProducts = [];
+            snap.forEach(d => {
+                const p = { id: d.id, ...d.data() };
+                if (p.status === 'active') allProducts.push(p);
             });
-        }
-
-        // ---------- Rendering ----------
-        function renderCategoryBar() {
-            const bar = document.getElementById('categoryBar');
-            bar.innerHTML = CATEGORIES.map(c => `
-                <button onclick="setCategory('${c}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-smooth ${c === activeCategory ? 'bg-primaryblue text-white' : 'bg-cardbg text-secondarytext border border-primaryblue/20'}">${c}</button>
-            `).join('');
-        }
-
-        function setCategory(cat) {
-            activeCategory = cat;
-            renderCategoryBar();
             filterProducts();
-        }
+        });
+    }
 
-        function filterProducts() {
-            const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-            filteredProducts = allProducts.filter(p => {
-                const matchCat = activeCategory === 'All' || p.category === activeCategory;
-                const matchQ = !q || (p.title || '').toLowerCase().includes(q) || (p.description || '').toLowerCase().includes(q);
-                return matchCat && matchQ;
+    function renderCategoryBar() {
+        document.getElementById('categoryBar').innerHTML = CATEGORIES.map(c => `
+            <button onclick="setCategory('${c}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-smooth ${c === activeCategory ? 'bg-primaryblue text-white' : 'bg-cardbg text-secondarytext border border-primaryblue/20'}">${c}</button>
+        `).join('');
+    }
+
+    function setCategory(cat) { activeCategory = cat; renderCategoryBar(); filterProducts(); }
+
+    function filterProducts() {
+        const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+        filteredProducts = allProducts.filter(p => {
+            const okCat = activeCategory === 'All' || p.category === activeCategory;
+            const okQ = !q || (p.title||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
+            return okCat && okQ;
+        });
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productsGrid');
+        document.getElementById('productCountLabel').innerText = `${filteredProducts.length} item(s)`;
+        if (!filteredProducts.length) {
+            grid.innerHTML = `<div class="col-span-full py-12 text-center text-secondarytext text-xs">No products found. Try another search or category.</div>`;
+            return;
+        }
+        grid.innerHTML = filteredProducts.map(p => {
+            const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image';
+            return `
+            <div class="bg-cardbg rounded-xl border border-primaryblue/15 overflow-hidden flex flex-col transition-smooth hover:border-cyanaccent/40">
+                <div class="relative aspect-square bg-secondarybg cursor-pointer" onclick="openProductDetail('${p.id}')">
+                    <img src="${img}" onerror="this.src='https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-cover">
+                    ${p.discount ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
+                </div>
+                <div class="p-2.5 flex flex-col flex-1 justify-between">
+                    <div>
+                        <span class="text-[9px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
+                        <h4 class="text-xs font-semibold text-white line-clamp-2 mt-0.5 cursor-pointer" onclick="openProductDetail('${p.id}')">${p.title || 'Untitled'}</h4>
+                    </div>
+                    <div class="mt-2">
+                        <div class="flex items-baseline gap-1.5">
+                            <span class="text-xs font-bold text-white">${Number(p.price||0).toLocaleString()} ETB</span>
+                            ${p.oldPrice ? `<span class="text-[10px] text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
+                        </div>
+                        <button onclick="addToCart('${p.id}')" class="w-full mt-2 bg-primaryblue/20 hover:bg-primaryblue/35 border border-primaryblue/40 text-cyanaccent text-[11px] font-semibold py-1.5 rounded-lg transition-smooth">
+                            <i class="fa-solid fa-plus mr-1 text-[9px]"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    function openProductDetail(id) {
+        const p = allProducts.find(x => x.id === id); if (!p) return;
+        const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image';
+        document.getElementById('productModalBody').innerHTML = `
+            <div class="aspect-square bg-secondarybg rounded-xl overflow-hidden mb-3">
+                <img src="${img}" onerror="this.src='https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-contain">
+            </div>
+            <span class="text-[10px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
+            <h3 class="text-base font-bold text-white mt-0.5">${p.title || 'Untitled'}</h3>
+            <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-lg font-extrabold text-white">${Number(p.price||0).toLocaleString()} ETB</span>
+                ${p.oldPrice ? `<span class="text-xs text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
+                ${p.discount ? `<span class="text-[10px] bg-red-500/20 text-red-400 font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
+            </div>
+            <p class="text-xs text-secondarytext mt-2 leading-relaxed">${p.description || 'No description provided.'}</p>
+            <button onclick="addToCart('${p.id}'); closeProductModal();" class="w-full mt-4 bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
+                <i class="fa-solid fa-cart-plus mr-1.5"></i> Add to Cart
+            </button>`;
+        document.getElementById('productModal').classList.remove('hidden');
+        document.getElementById('productModal').classList.add('flex');
+    }
+    function closeProductModal() {
+        document.getElementById('productModal').classList.add('hidden');
+        document.getElementById('productModal').classList.remove('flex');
+    }
+
+    /* ---------- Cart ---------- */
+    function addToCart(id) {
+        const p = allProducts.find(x => x.id === id); if (!p) return;
+        const ex = cart.find(c => c.id === id);
+        if (ex) ex.qty += 1;
+        else cart.push({ id: p.id, title: p.title, price: Number(p.price||0), image: p.images?.[0] || '', qty: 1 });
+        updateCartCount();
+        showToast(`${p.title} added to cart`, 'success');
+    }
+    function updateCartCount() {
+        document.getElementById('cartCount').innerText = cart.reduce((s,c)=>s+c.qty,0);
+    }
+    function cartTotal() { return cart.reduce((s,c)=>s+c.price*c.qty,0); }
+
+    function openCart() { renderCart(); document.getElementById('cartModal').classList.remove('hidden'); document.getElementById('cartModal').classList.add('flex'); }
+    function closeCart() { document.getElementById('cartModal').classList.add('hidden'); document.getElementById('cartModal').classList.remove('flex'); }
+
+    function renderCart() {
+        const body = document.getElementById('cartBody');
+        const footer = document.getElementById('cartFooter');
+        if (!cart.length) {
+            body.innerHTML = `<p class="text-center py-8 text-secondarytext text-xs">Your cart is empty.</p>`;
+            footer.innerHTML = ''; return;
+        }
+        body.innerHTML = cart.map(c => `
+            <div class="flex items-center gap-2.5 bg-secondarybg rounded-xl p-2.5 border border-primaryblue/15">
+                <img src="${c.image || 'https://placehold.co/80x80/0B1B38/00D5FF?text='}" class="w-12 h-12 rounded-lg object-cover bg-cardbg">
+                <div class="flex-1 min-w-0">
+                    <h4 class="text-xs font-semibold text-white line-clamp-1">${c.title}</h4>
+                    <span class="text-[11px] text-cyanaccent font-bold">${c.price.toLocaleString()} ETB</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="changeQty('${c.id}', -1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">−</button>
+                    <span class="text-xs font-semibold w-5 text-center">${c.qty}</span>
+                    <button onclick="changeQty('${c.id}', 1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">+</button>
+                </div>
+            </div>`).join('');
+        footer.innerHTML = `
+            <div class="flex items-center justify-between">
+                <span class="text-xs text-secondarytext">Total</span>
+                <span class="text-base font-extrabold text-cyanaccent">${cartTotal().toLocaleString()} ETB</span>
+            </div>
+            <button onclick="openCheckout()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
+                Proceed to Checkout
+            </button>`;
+    }
+    function changeQty(id, d) {
+        const item = cart.find(c => c.id === id); if (!item) return;
+        item.qty += d;
+        if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+        updateCartCount(); renderCart();
+    }
+
+    /* ---------- Checkout ---------- */
+    function openCheckout() {
+        if (!cart.length) { showToast('Cart is empty', 'error'); return; }
+        checkoutItems = JSON.parse(JSON.stringify(cart));
+        document.getElementById('coTotal').innerText = cartTotal().toLocaleString() + ' ETB';
+        closeCart();
+        document.getElementById('checkoutModal').classList.remove('hidden');
+        document.getElementById('checkoutModal').classList.add('flex');
+    }
+    function closeCheckout() {
+        document.getElementById('checkoutModal').classList.add('hidden');
+        document.getElementById('checkoutModal').classList.remove('flex');
+    }
+
+    async function submitOrder(e) {
+        e.preventDefault();
+        const btn = document.getElementById('placeOrderBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading proof...`;
+        try {
+            const proofFile = document.getElementById('coProofFile').files[0];
+            if (!proofFile) throw new Error('Please attach a payment screenshot');
+
+            // REAL Supabase upload
+            const proofUrl = await uploadImage(proofFile, 'tijara/payment-proofs');
+
+            const { addDoc, collection, serverTimestamp } = window.__fb;
+            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+            const itemsSummary = checkoutItems.map(c => `${c.title} x${c.qty}`).join(', ');
+            const firstImg = checkoutItems[0]?.image || '';
+
+            await addDoc(collection(window.__db, 'orders'), {
+                orderId,
+                items: checkoutItems,
+                productTitle: itemsSummary,
+                productImage: firstImg,
+                totalPrice: cartTotal(),
+                customerName: document.getElementById('coName').value,
+                customerPhone: document.getElementById('coPhone').value,
+                deliveryLocation: document.getElementById('coLocation').value,
+                paymentMethod: document.getElementById('coPayment').value,
+                paymentProofUrl: proofUrl,
+                paymentStatus: 'Pending Verification',
+                orderStatus: 'Pending',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
             });
-            renderProducts();
-        }
 
-        function renderProducts() {
-            const grid = document.getElementById('productsGrid');
-            document.getElementById('productCountLabel').innerText = `${filteredProducts.length} item(s)`;
-
-            if (filteredProducts.length === 0) {
-                grid.innerHTML = `<div class="col-span-full py-12 text-center text-secondarytext text-xs">No products found. Try another search or category.</div>`;
-                return;
-            }
-
-            grid.innerHTML = filteredProducts.map(p => {
-                const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image';
-                return `
-                <div class="bg-cardbg rounded-xl border border-primaryblue/15 overflow-hidden flex flex-col transition-smooth hover:border-cyanaccent/40">
-                    <div class="relative aspect-square bg-secondarybg cursor-pointer" onclick="openProductDetail('${p.id}')">
-                        <img src="${img}" onerror="this.src='https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-cover">
-                        ${p.discount ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
-                    </div>
-                    <div class="p-2.5 flex flex-col flex-1 justify-between">
-                        <div>
-                            <span class="text-[9px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
-                            <h4 class="text-xs font-semibold text-white line-clamp-2 mt-0.5 cursor-pointer" onclick="openProductDetail('${p.id}')">${p.title || 'Untitled'}</h4>
-                        </div>
-                        <div class="mt-2">
-                            <div class="flex items-baseline gap-1.5">
-                                <span class="text-xs font-bold text-white">${Number(p.price || 0).toLocaleString()} ETB</span>
-                                ${p.oldPrice ? `<span class="text-[10px] text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
-                            </div>
-                            <button onclick="addToCart('${p.id}')" class="w-full mt-2 bg-primaryblue/20 hover:bg-primaryblue/35 border border-primaryblue/40 text-cyanaccent text-[11px] font-semibold py-1.5 rounded-lg transition-smooth">
-                                <i class="fa-solid fa-plus mr-1 text-[9px]"></i> Add to Cart
-                            </button>
-                        </div>
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        // ---------- Product detail ----------
-        function openProductDetail(id) {
-            const p = allProducts.find(x => x.id === id);
-            if (!p) return;
-            selectedProduct = p;
-            const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image';
-
-            document.getElementById('productModalBody').innerHTML = `
-                <div class="aspect-square bg-secondarybg rounded-xl overflow-hidden mb-3">
-                    <img src="${img}" onerror="this.src='https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-contain">
-                </div>
-                <span class="text-[10px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
-                <h3 class="text-base font-bold text-white mt-0.5">${p.title || 'Untitled'}</h3>
-                <div class="flex items-baseline gap-2 mt-1">
-                    <span class="text-lg font-extrabold text-white">${Number(p.price || 0).toLocaleString()} ETB</span>
-                    ${p.oldPrice ? `<span class="text-xs text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
-                    ${p.discount ? `<span class="text-[10px] bg-red-500/20 text-red-400 font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
-                </div>
-                <p class="text-xs text-secondarytext mt-2 leading-relaxed">${p.description || 'No description provided.'}</p>
-                <button onclick="addToCart('${p.id}'); closeProductModal();" class="w-full mt-4 bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
-                    <i class="fa-solid fa-cart-plus mr-1.5"></i> Add to Cart
-                </button>
-            `;
-            document.getElementById('productModal').classList.remove('hidden');
-            document.getElementById('productModal').classList.add('flex');
-        }
-        function closeProductModal() {
-            document.getElementById('productModal').classList.add('hidden');
-            document.getElementById('productModal').classList.remove('flex');
-        }
-
-        // ---------- Cart ----------
-        function addToCart(id) {
-            const p = allProducts.find(x => x.id === id);
-            if (!p) return;
-            const existing = cart.find(c => c.id === id);
-            if (existing) existing.qty += 1;
-            else cart.push({ id: p.id, title: p.title, price: Number(p.price || 0), image: p.images?.[0] || '', qty: 1 });
+            cart = [];
             updateCartCount();
-            showToast(`${p.title} added to cart`, 'success');
+            closeCheckout();
+            showSuccess('Order Placed!', `Your order ${orderId} was received. Admin will verify your payment shortly.`);
+        } catch (err) {
+            console.error('Order error:', err);
+            showToast(err.message || 'Failed to place order', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Place Order & Upload Proof';
         }
+    }
 
-        function updateCartCount() {
-            const total = cart.reduce((s, c) => s + c.qty, 0);
-            document.getElementById('cartCount').innerText = total;
+    /* ---------- Sell submission ---------- */
+    function openSellModal() {
+        document.getElementById('sellModal').classList.remove('hidden');
+        document.getElementById('sellModal').classList.add('flex');
+    }
+    function closeSellModal() {
+        document.getElementById('sellModal').classList.add('hidden');
+        document.getElementById('sellModal').classList.remove('flex');
+    }
+
+    async function submitSellingOffer(e) {
+        e.preventDefault();
+        const btn = document.getElementById('sellSubmitBtn');
+        btn.disabled = true;
+        btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading image...`;
+        try {
+            const file = document.getElementById('sellImageFile').files[0];
+            if (!file) throw new Error('Please attach an item photo');
+
+            // REAL Supabase upload
+            const imageUrl = await uploadImage(file, 'tijara/submissions');
+
+            const { addDoc, collection, serverTimestamp } = window.__fb;
+            const offerId = 'SUB-' + Math.floor(100000 + Math.random() * 900000);
+
+            await addDoc(collection(window.__db, 'selling_submissions'), {
+                offerId,
+                sellerName: document.getElementById('sellName').value,
+                sellerPhone: document.getElementById('sellPhone').value,
+                productName: document.getElementById('sellProductName').value,
+                expectedPrice: Number(document.getElementById('sellPrice').value),
+                description: document.getElementById('sellDescription').value,
+                images: [imageUrl],
+                status: 'pending_review',
+                createdAt: serverTimestamp(),
+                updatedAt: serverTimestamp()
+            });
+
+            document.getElementById('sellForm').reset();
+            closeSellModal();
+            showSuccess('Submitted!', `Your offer ${offerId} is under review. Tijara admins will contact you soon.`);
+        } catch (err) {
+            console.error('Sell error:', err);
+            showToast(err.message || 'Failed to submit offer', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerText = 'Submit for Approval';
         }
+    }
 
-        function cartTotal() {
-            return cart.reduce((s, c) => s + c.price * c.qty, 0);
-        }
+    /* ---------- Success + Toast ---------- */
+    function showSuccess(title, message) {
+        document.getElementById('successTitle').innerText = title;
+        document.getElementById('successMessage').innerText = message;
+        document.getElementById('successModal').classList.remove('hidden');
+        document.getElementById('successModal').classList.add('flex');
+    }
+    function closeSuccess() {
+        document.getElementById('successModal').classList.add('hidden');
+        document.getElementById('successModal').classList.remove('flex');
+    }
 
-        function openCart() {
-            renderCart();
-            document.getElementById('cartModal').classList.remove('hidden');
-            document.getElementById('cartModal').classList.add('flex');
-        }
-        function closeCart() {
-            document.getElementById('cartModal').classList.add('hidden');
-            document.getElementById('cartModal').classList.remove('flex');
-        }
+    function showToast(message, type = 'success') {
+        const t = document.getElementById('toastNotification');
+        document.getElementById('toastMessage').innerText = message;
+        document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : 'Notice';
+        document.getElementById('toastIcon').innerHTML = type === 'success'
+            ? '<i class="fa-solid fa-circle-check"></i>'
+            : '<i class="fa-solid fa-triangle-exclamation"></i>';
+        t.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
+    }
 
-        function renderCart() {
-            const body = document.getElementById('cartBody');
-            const footer = document.getElementById('cartFooter');
-
-            if (cart.length === 0) {
-                body.innerHTML = `<p class="text-center py-8 text-secondarytext text-xs">Your cart is empty.</p>`;
-                footer.innerHTML = '';
-                return;
-            }
-
-            body.innerHTML = cart.map(c => `
-                <div class="flex items-center gap-2.5 bg-secondarybg rounded-xl p-2.5 border border-primaryblue/15">
-                    <img src="${c.image || 'https://placehold.co/80x80/0B1B38/00D5FF?text='}" class="w-12 h-12 rounded-lg object-cover bg-cardbg">
-                    <div class="flex-1 min-w-0">
-                        <h4 class="text-xs font-semibold text-white line-clamp-1">${c.title}</h4>
-                        <span class="text-[11px] text-cyanaccent font-bold">${c.price.toLocaleString()} ETB</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button onclick="changeQty('${c.id}', -1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">−</button>
-                        <span class="text-xs font-semibold w-5 text-center">${c.qty}</span>
-                        <button onclick="changeQty('${c.id}', 1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">+</button>
-                    </div>
-                </div>
-            `).join('');
-
-            footer.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="text-xs text-secondarytext">Total</span>
-                    <span class="text-base font-extrabold text-cyanaccent">${cartTotal().toLocaleString()} ETB</span>
-                </div>
-                <button onclick="openCheckout()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
-                    Proceed to Checkout
-                </button>
-            `;
-        }
-
-        function changeQty(id, delta) {
-            const item = cart.find(c => c.id === id);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-            updateCartCount();
-            renderCart();
-        }
-
-        // ---------- Checkout ----------
-        let checkoutItems = [];
-        function openCheckout() {
-            if (cart.length === 0) { showToast('Cart is empty', 'error'); return; }
-            checkoutItems = JSON.parse(JSON.stringify(cart));
-            document.getElementById('coTotal').innerText = cartTotal().toLocaleString() + ' ETB';
-            closeCart();
-            document.getElementById('checkoutModal').classList.remove('hidden');
-            document.getElementById('checkoutModal').classList.add('flex');
-        }
-        function closeCheckout() {
-            document.getElementById('checkoutModal').classList.add('hidden');
-            document.getElementById('checkoutModal').classList.remove('flex');
-        }
-
-        async function submitOrder(e) {
-            e.preventDefault();
-            const btn = document.getElementById('placeOrderBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading proof...`;
-
-            try {
-                const proofFile = document.getElementById('coProofFile').files[0];
-                if (!proofFile) throw new Error('Please attach a payment screenshot');
-
-                // REAL Supabase upload
-                const proofUrl = await uploadImage(proofFile, 'payment-proofs');
-
-                const { addDoc, collection, serverTimestamp } = window.__fb;
-                const db = window.__db;
-
-                const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-                const itemsSummary = checkoutItems.map(c => `${c.title} x${c.qty}`).join(', ');
-                const firstImg = checkoutItems[0]?.image || '';
-
-                await addDoc(collection(db, 'orders'), {
-                    orderId,
-                    items: checkoutItems,
-                    productTitle: itemsSummary,
-                    productImage: firstImg,
-                    totalPrice: cartTotal(),
-                    customerName: document.getElementById('coName').value,
-                    customerPhone: document.getElementById('coPhone').value,
-                    deliveryLocation: document.getElementById('coLocation').value,
-                    paymentMethod: document.getElementById('coPayment').value,
-                    paymentProofUrl: proofUrl,
-                    paymentStatus: 'Pending Verification',
-                    orderStatus: 'Pending',
-                    createdAt: serverTimestamp(),
-                    updatedAt: serverTimestamp()
-                });
-
-                cart = [];
-                updateCartCount();
-                closeCheckout();
-                showSuccess('Order Placed!', `Your order ${orderId} was received. Admin will verify your payment shortly.`);
-            } catch (err) {
-                console.error('Order error:', err);
-                showToast(err.message || 'Failed to place order', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Place Order & Upload Proof';
-            }
-        }
-
-        // ---------- Sell submission ----------
-        function openSellModal() {
-            document.getElementById('sellModal').classList.remove('hidden');
-            document.getElementById('sellModal').classList.add('flex');
-        }
-        function closeSellModal() {
-            document.getElementById('sellModal').classList.add('hidden');
-            document.getElementById('sellModal').classList.remove('flex');
-        }
-
-        async function submitSellingOffer(e) {
-            e.preventDefault();
-            const btn = document.getElementById('sellSubmitBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading image...`;
-
-            try {
-                const file = document.getElementById('sellImageFile').files[0];
-                if (!file) throw new Error('Please attach an item photo');
-
-                // REAL Supabase upload
-                const imageUrl = await uploadImage(file, 'submissions');
-
-                const { addDoc, collection, serverTimestamp } = window.__fb;
-                const db = window.__db;
-
-                const offerId = 'SUB-' + Math.floor(100000 + Math.random() * 900000);
-
-                await addDoc(collection(db, 'selling_submissions'), {
-                    offerId,
-                    sellerName: document.getElementById('sellName').value,
-                    sellerPhone: document.getElementById('sellPhone').value,
-                    productName: document.getElementById('sellProductName').value,
-                    expectedPrice: Number(document.getElementById('sellPrice').value),
-                    description: document.getElementById('sellDescription').value,
-                    images: [imageUrl],
-                    status: 'pending_review',
-                    createdAt: serverTimestamp(),
-                    updatedAt: serverTimestamp()
-                });
-
-                document.getElementById('sellForm').reset();
-                closeSellModal();
-                showSuccess('Submitted!', `Your offer ${offerId} is under review. Tijara admins will contact you on ${document.getElementById('sellPhone').value || 'your phone'}.`);
-            } catch (err) {
-                console.error('Sell error:', err);
-                showToast(err.message || 'Failed to submit offer', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerText = 'Submit for Approval';
-            }
-        }
-
-        // ---------- Success + Toast ----------
-        function showSuccess(title, message) {
-            document.getElementById('successTitle').innerText = title;
-            document.getElementById('successMessage').innerText = message;
-            document.getElementById('successModal').classList.remove('hidden');
-            document.getElementById('successModal').classList.add('flex');
-        }
-        function closeSuccess() {
-            document.getElementById('successModal').classList.add('hidden');
-            document.getElementById('successModal').classList.remove('flex');
-        }
-
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toastNotification');
-            document.getElementById('toastMessage').innerText = message;
-            document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : 'Notice';
-            document.getElementById('toastIcon').innerHTML = type === 'success'
-                ? '<i class="fa-solid fa-circle-check"></i>'
-                : '<i class="fa-solid fa-triangle-exclamation"></i>';
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3200);
-        }
-
-        // Expose handlers used in inline onclick
-        window.addToCart = addToCart;
-        window.openProductDetail = openProductDetail;
-        window.closeProductModal = closeProductModal;
-        window.openCart = openCart;
-        window.closeCart = closeCart;
-        window.changeQty = changeQty;
-        window.openCheckout = openCheckout;
-        window.closeCheckout = closeCheckout;
-        window.submitOrder = submitOrder;
-        window.openSellModal = openSellModal;
-        window.closeSellModal = closeSellModal;
-        window.submitSellingOffer = submitSellingOffer;
-        window.closeSuccess = closeSuccess;
-        window.setCategory = setCategory;
-        window.filterProducts = filterProducts;
-    </script>
+    // Expose to inline onclick
+    window.addToCart = addToCart;
+    window.openProductDetail = openProductDetail;
+    window.closeProductModal = closeProductModal;
+    window.openCart = openCart;
+    window.closeCart = closeCart;
+    window.changeQty = changeQty;
+    window.openCheckout = openCheckout;
+    window.closeCheckout = closeCheckout;
+    window.submitOrder = submitOrder;
+    window.openSellModal = openSellModal;
+    window.closeSellModal = closeSellModal;
+    window.submitSellingOffer = submitSellingOffer;
+    window.closeSuccess = closeSuccess;
+    window.setCategory = setCategory;
+    window.filterProducts = filterProducts;
+</script>
 </body>
 </html>
