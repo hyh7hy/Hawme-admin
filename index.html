@@ -2,604 +2,1140 @@
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Tijara Store — Jimma, Ethiopia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tijara Store — Shop Smart. Live Better. (Jimma, Ethiopia)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: { extend: { colors: {
-                darkbg: '#030B20', secondarybg: '#07152F', cardbg: '#0B1B38',
-                primaryblue: '#087BFF', electricblue: '#087CFF',
-                cyanaccent: '#00D5FF', secondarytext: '#AAB9D1'
-            }}}
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#030B20',
+                        secondarybg: '#07152F',
+                        cardbg: '#0B1B38',
+                        primaryblue: '#087BFF',
+                        electricblue: '#087CFF',
+                        cyanaccent: '#00D5FF',
+                        secondarytext: '#AAB9D1',
+                        warm: '#FFB84D'
+                    },
+                    fontFamily: {
+                        hand: ['"Caveat"', 'cursive']
+                    }
+                }
+            }
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family:'Inter',sans-serif; background:#030B20; color:#fff; overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
-        .no-scrollbar::-webkit-scrollbar{display:none} .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
-        .transition-smooth{transition:all .25s cubic-bezier(.4,0,.2,1)}
-        .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-        .line-clamp-2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        .spin{animation:spin 1s linear infinite} @keyframes spin{to{transform:rotate(360deg)}}
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030B20;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .glow-border { box-shadow: 0 0 20px rgba(8, 123, 255, 0.12); border: 1px solid rgba(0, 213, 255, 0.15); }
+        .transition-smooth { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .tilt { transform: rotate(-2deg); }
+        .tilt-r { transform: rotate(2deg); }
+        .paper-grain {
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(0,213,255,0.04) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(8,123,255,0.05) 0%, transparent 45%);
+        }
+        .category-chip { scroll-snap-align: start; }
+        .category-scroll { scroll-snap-type: x mandatory; }
+        .spin { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .float-in { animation: floatIn 0.4s ease-out; }
+        @keyframes floatIn { from { opacity:0; transform: translateY(8px);} to {opacity:1; transform:translateY(0);} }
     </style>
 </head>
-<body class="bg-darkbg text-white min-h-screen flex flex-col pb-20">
+<body class="bg-darkbg text-white min-h-screen flex flex-col pb-24 md:pb-0 paper-grain">
 
-<!-- ============ CONFIG (real Supabase values from HAWME) ============ -->
-<script>
-    const FIREBASE_CONFIG = {
-        apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
-        authDomain: "my-tiktok-cbd6f.firebaseapp.com",
-        databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
-        projectId: "my-tiktok-cbd6f",
-        storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
-        messagingSenderId: "964441294320",
-        appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
-    };
-    // Supabase storage config (same project + key HAWME uses successfully)
-    const SUPABASE_CONFIG = {
-        storageUrl: "https://akoddbuemubeorwfwonv.supabase.co/storage/v1",
-        publishableKey: "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f",
-        bucket: "campaign-images"
-    };
-</script>
+    <!-- CONFIGURATION -->
+    <script>
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+            authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+            databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
+            projectId: "my-tiktok-cbd6f",
+            storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+            messagingSenderId: "964441294320",
+            appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
+        };
+        // Real Supabase storage config (same project + key HAWME uses successfully)
+        const SUPABASE_CONFIG = {
+            storageUrl: "https://akoddbuemubeorwfwonv.supabase.co/storage/v1",
+            publishableKey: "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f",
+            bucket: "campaign-images"
+        };
+    </script>
 
-<!-- ============ HEADER ============ -->
-<header class="sticky top-0 z-40 bg-secondarybg/95 backdrop-blur-xl border-b border-primaryblue/20 px-4 py-3">
-    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-        <div class="flex items-center space-x-3">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25">
-                <span class="font-bold text-white text-lg tracking-wider">T</span>
-            </div>
-            <div>
-                <h1 class="font-bold text-base tracking-wide text-white">TIJARA STORE</h1>
-                <p class="text-[11px] text-cyanaccent flex items-center gap-1 font-medium">
-                    <i class="fa-solid fa-location-dot text-[10px]"></i> Jimma, Ethiopia
-                </p>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <button onclick="openCart()" class="relative bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-secondarytext hover:text-white px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
-                <i class="fa-solid fa-cart-shopping text-[13px]"></i>
-                <span class="hidden sm:inline">Cart</span>
-                <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-cyanaccent text-darkbg text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
-            </button>
-            <button onclick="openSellModal()" class="bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold px-3 py-2 rounded-xl text-xs shadow-lg flex items-center gap-1.5 transition-smooth">
-                <i class="fa-solid fa-tag text-[11px]"></i>
-                <span class="hidden sm:inline">Sell Item</span>
-            </button>
-        </div>
-    </div>
-</header>
-
-<!-- ============ SEARCH + CATEGORIES ============ -->
-<div class="bg-secondarybg/50 border-b border-primaryblue/15 px-4 py-3 sticky top-[61px] z-30">
-    <div class="max-w-7xl mx-auto space-y-2.5">
-        <div class="relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-secondarytext text-xs"></i>
-            <input id="searchInput" type="text" oninput="filterProducts()" placeholder="Search products in Jimma..." class="w-full bg-cardbg border border-primaryblue/25 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-secondarytext focus:outline-none focus:border-cyanaccent/60">
-        </div>
-        <div id="categoryBar" class="flex space-x-2 overflow-x-auto no-scrollbar"></div>
-    </div>
-</div>
-
-<!-- ============ MAIN ============ -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
-    <div class="rounded-2xl bg-gradient-to-r from-primaryblue/20 via-cardbg to-cyanaccent/10 border border-primaryblue/25 p-5 relative overflow-hidden">
-        <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-cyanaccent/10 blur-2xl"></div>
-        <h2 class="text-lg font-bold text-white relative">Shop Local in Jimma 🇪🇹</h2>
-        <p class="text-xs text-secondarytext mt-1 max-w-md relative">Phones, computers, clothes & more — delivered to your door. Pay with Telebirr or CBE.</p>
-        <div class="flex items-center gap-3 mt-3 text-[11px] text-cyanaccent font-semibold relative">
-            <span><i class="fa-solid fa-truck-fast mr-1"></i> Fast Delivery</span>
-            <span><i class="fa-solid fa-shield-halved mr-1"></i> Verified Payments</span>
-        </div>
-    </div>
-
-    <div>
-        <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-bold text-white">All Products</h3>
-            <span id="productCountLabel" class="text-[11px] text-secondarytext"></span>
-        </div>
-        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-            <div class="bg-cardbg p-3 rounded-xl border border-primaryblue/15 animate-pulse h-52"></div>
-        </div>
-    </div>
-</main>
-
-<!-- ============ MODALS ============ -->
-
-<!-- Product detail -->
-<div id="productModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-lg w-full p-5 relative shadow-2xl space-y-4 my-8">
-        <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs z-10">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <div id="productModalBody"></div>
-    </div>
-</div>
-
-<!-- Cart -->
-<div id="cartModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-        <button onclick="closeCart()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-cart-shopping text-cyanaccent text-sm"></i> Your Cart
-        </h3>
-        <div id="cartBody" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
-        <div id="cartFooter" class="space-y-3 pt-2 border-t border-primaryblue/15"></div>
-    </div>
-</div>
-
-<!-- Checkout -->
-<div id="checkoutModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-        <button onclick="closeCheckout()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-receipt text-cyanaccent text-sm"></i> Complete Your Order
-        </h3>
-        <form id="checkoutForm" onsubmit="submitOrder(event)" class="space-y-3">
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Full Name</label>
-                <input type="text" id="coName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
-                <input type="tel" id="coPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Delivery Location (Jimma)</label>
-                <input type="text" id="coLocation" required placeholder="e.g. Hermata, Merkato..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Payment Method</label>
-                <select id="coPayment" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                    <option value="Telebirr">Telebirr</option>
-                    <option value="CBE">CBE</option>
-                </select>
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Payment Proof Screenshot (required)</label>
-                <input type="file" id="coProofFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
-            </div>
-            <div class="bg-secondarybg rounded-xl p-3 flex items-center justify-between">
-                <span class="text-[11px] text-secondarytext">Total to pay</span>
-                <span id="coTotal" class="text-sm font-bold text-cyanaccent">0 ETB</span>
-            </div>
-            <button type="submit" id="placeOrderBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
-                Place Order & Upload Proof
-            </button>
-        </form>
-    </div>
-</div>
-
-<!-- Sell -->
-<div id="sellModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-4 my-8">
-        <button onclick="closeSellModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-            <i class="fa-solid fa-xmark"></i>
-        </button>
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-            <i class="fa-solid fa-tag text-cyanaccent text-sm"></i> Sell Your Item
-        </h3>
-        <p class="text-[11px] text-secondarytext">Submit your item to Tijara admins for review. Once approved, it's listed on the store.</p>
-        <form id="sellForm" onsubmit="submitSellingOffer(event)" class="space-y-3">
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Your Name</label>
-                <input type="text" id="sellName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
-                <input type="tel" id="sellPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Product Name</label>
-                <input type="text" id="sellProductName" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Expected Price (ETB)</label>
-                <input type="number" id="sellPrice" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Description</label>
-                <textarea id="sellDescription" rows="2" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
-            </div>
-            <div>
-                <label class="block text-[11px] text-secondarytext mb-1">Item Photo (required)</label>
-                <input type="file" id="sellImageFile" accept="image/*" required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
-            </div>
-            <button type="submit" id="sellSubmitBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
-                Submit for Approval
-            </button>
-        </form>
-    </div>
-</div>
-
-<!-- Success -->
-<div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-cardbg border border-cyanaccent/40 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl space-y-3">
-        <div class="w-14 h-14 mx-auto rounded-full bg-cyanaccent/15 flex items-center justify-center text-cyanaccent text-2xl">
-            <i class="fa-solid fa-circle-check"></i>
-        </div>
-        <h3 id="successTitle" class="text-base font-bold text-white">Success!</h3>
-        <p id="successMessage" class="text-xs text-secondarytext"></p>
-        <button onclick="closeSuccess()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs">Done</button>
-    </div>
-</div>
-
-<!-- Toast -->
-<div id="toastNotification" class="fixed bottom-24 right-4 z-[60] bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-    <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
-    <div>
-        <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
-        <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed.</p>
-    </div>
-</div>
-
-<!-- ============ FIREBASE SDK ============ -->
-<script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-
-    const app = initializeApp(FIREBASE_CONFIG);
-    const db = getFirestore(app);
-
-    window.__db = db;
-    window.__fb = { collection, addDoc, doc, onSnapshot, serverTimestamp };
-    window.__ready = true;
-    document.dispatchEvent(new Event('backend-ready'));
-</script>
-
-<!-- ============ APP LOGIC ============ -->
-<script>
-    let allProducts = [];
-    let filteredProducts = [];
-    let activeCategory = 'All';
-    let cart = [];
-    let checkoutItems = [];
-
-    const CATEGORIES = ['All','Phones','Computers','Electronics','Clothes','Accessories','Home & Living','Other'];
-
-    document.addEventListener('backend-ready', () => {
-        renderCategoryBar();
-        loadProducts();
-    });
-
-    /* ============================================================
-       REAL SUPABASE UPLOAD — exact working pattern from HAWME.
-       POSTs raw file to /storage/v1/object/{bucket}/{path} with
-       apikey + Bearer headers, then returns the public URL.
-       No supabase-js, no fake R2 strings.
-       ============================================================ */
-    async function uploadImage(file, folder = 'tijara') {
-        if (!file) throw new Error('No file selected');
-        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-        const clean = `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
-        const path = `${folder}/${clean}`;
-        const url = `${SUPABASE_CONFIG.storageUrl}/object/${SUPABASE_CONFIG.bucket}/${path}`;
-
-        const res = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'apikey': SUPABASE_CONFIG.publishableKey,
-                'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`,
-                'Content-Type': file.type || 'image/jpeg',
-                'x-upsert': 'true'
-            },
-            body: file
-        });
-
-        if (!res.ok) {
-            const errText = await res.text();
-            throw new Error(`Upload failed (${res.status}): ${errText.slice(0,120)}`);
-        }
-
-        return `${SUPABASE_CONFIG.storageUrl}/object/public/${SUPABASE_CONFIG.bucket}/${path}`;
-    }
-
-    /* ---------- Products ---------- */
-    function loadProducts() {
-        const { collection, onSnapshot } = window.__fb;
-        onSnapshot(collection(window.__db, 'products'), (snap) => {
-            allProducts = [];
-            snap.forEach(d => {
-                const p = { id: d.id, ...d.data() };
-                if (p.status === 'active') allProducts.push(p);
-            });
-            filterProducts();
-        });
-    }
-
-    function renderCategoryBar() {
-        document.getElementById('categoryBar').innerHTML = CATEGORIES.map(c => `
-            <button onclick="setCategory('${c}')" class="whitespace-nowrap px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-smooth ${c === activeCategory ? 'bg-primaryblue text-white' : 'bg-cardbg text-secondarytext border border-primaryblue/20'}">${c}</button>
-        `).join('');
-    }
-
-    function setCategory(cat) { activeCategory = cat; renderCategoryBar(); filterProducts(); }
-
-    function filterProducts() {
-        const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
-        filteredProducts = allProducts.filter(p => {
-            const okCat = activeCategory === 'All' || p.category === activeCategory;
-            const okQ = !q || (p.title||'').toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q);
-            return okCat && okQ;
-        });
-        renderProducts();
-    }
-
-    function renderProducts() {
-        const grid = document.getElementById('productsGrid');
-        document.getElementById('productCountLabel').innerText = `${filteredProducts.length} item(s)`;
-        if (!filteredProducts.length) {
-            grid.innerHTML = `<div class="col-span-full py-12 text-center text-secondarytext text-xs">No products found. Try another search or category.</div>`;
-            return;
-        }
-        grid.innerHTML = filteredProducts.map(p => {
-            const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image';
-            return `
-            <div class="bg-cardbg rounded-xl border border-primaryblue/15 overflow-hidden flex flex-col transition-smooth hover:border-cyanaccent/40">
-                <div class="relative aspect-square bg-secondarybg cursor-pointer" onclick="openProductDetail('${p.id}')">
-                    <img src="${img}" onerror="this.src='https://placehold.co/400x400/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-cover">
-                    ${p.discount ? `<span class="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
+    <!-- HEADER -->
+    <header class="sticky top-0 z-40 bg-secondarybg/90 backdrop-blur-xl border-b border-primaryblue/15 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer group" onclick="switchTab('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25 group-hover:scale-105 transition-smooth tilt">
+                    <span class="font-bold text-white text-lg tracking-wider">T</span>
                 </div>
-                <div class="p-2.5 flex flex-col flex-1 justify-between">
-                    <div>
-                        <span class="text-[9px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
-                        <h4 class="text-xs font-semibold text-white line-clamp-2 mt-0.5 cursor-pointer" onclick="openProductDetail('${p.id}')">${p.title || 'Untitled'}</h4>
-                    </div>
-                    <div class="mt-2">
-                        <div class="flex items-baseline gap-1.5">
-                            <span class="text-xs font-bold text-white">${Number(p.price||0).toLocaleString()} ETB</span>
-                            ${p.oldPrice ? `<span class="text-[10px] text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
-                        </div>
-                        <button onclick="addToCart('${p.id}')" class="w-full mt-2 bg-primaryblue/20 hover:bg-primaryblue/35 border border-primaryblue/40 text-cyanaccent text-[11px] font-semibold py-1.5 rounded-lg transition-smooth">
-                            <i class="fa-solid fa-plus mr-1 text-[9px]"></i> Add to Cart
+                <div>
+                    <h1 class="font-bold text-base tracking-wide text-white">TIJARA STORE</h1>
+                    <p class="text-[11px] text-secondarytext flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-location-dot text-cyanaccent text-[10px]"></i> Jimma, Ethiopia
+                    </p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-4 flex-1 max-w-md mx-8">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-secondarytext">
+                        <i class="fa-solid fa-search text-xs"></i>
+                    </span>
+                    <input type="text" id="desktopSearchInput" placeholder="Search phones, clothes, groceries..."
+                        class="w-full bg-cardbg border border-primaryblue/25 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-secondarytext focus:outline-none focus:border-cyanaccent transition-smooth">
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button id="authHeaderBtn" onclick="openAuthModal()" class="bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-cyanaccent px-3.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth shadow-sm">
+                    <i class="fa-solid fa-user text-[11px]"></i>
+                    <span id="authButtonText">Sign In</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-2.5 md:hidden">
+            <div class="relative w-full">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-secondarytext">
+                    <i class="fa-solid fa-search text-xs"></i>
+                </span>
+                <input type="text" id="mobileSearchInput" placeholder="Search products in Jimma..."
+                    class="w-full bg-cardbg border border-primaryblue/25 rounded-xl pl-10 pr-4 py-2 text-xs text-white placeholder-secondarytext focus:outline-none focus:border-cyanaccent">
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 mb-16 md:mb-0 space-y-6">
+
+        <!-- HOME -->
+        <section id="tab-home" class="space-y-6">
+            <!-- Hero (asymmetric, human) -->
+            <div class="relative rounded-3xl bg-gradient-to-br from-cardbg via-secondarybg to-darkbg p-6 md:p-8 border border-primaryblue/25 overflow-hidden glow-border">
+                <div class="absolute -right-12 -bottom-12 w-64 h-64 bg-primaryblue/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute top-4 right-6 text-warm font-hand text-2xl opacity-70 tilt-r hidden md:block">
+                    Jimma made 💙
+                </div>
+                <div class="relative z-10 max-w-lg">
+                    <span class="bg-primaryblue/15 text-cyanaccent text-[11px] font-medium px-3 py-1 rounded-full uppercase tracking-wider border border-primaryblue/25">
+                        Jimma's Digital Marketplace
+                    </span>
+                    <h2 class="text-2xl md:text-4xl font-extrabold mt-3 text-white tracking-tight leading-tight">
+                        Shop Smart.<br><span class="text-cyanaccent">Live Better.</span>
+                    </h2>
+                    <p class="text-secondarytext text-xs md:text-sm mt-2 leading-relaxed">
+                        Fresh groceries, certified electronics, everyday essentials — all delivered across Jimma with care.
+                    </p>
+                    <div class="mt-5 flex items-center gap-3">
+                        <button onclick="scrollToProducts()" class="bg-gradient-to-r from-primaryblue to-electricblue text-white font-medium px-5 py-2.5 rounded-xl shadow-lg shadow-primaryblue/25 hover:opacity-95 transition-smooth text-xs">
+                            Explore Products
+                        </button>
+                        <button onclick="switchTab('sell')" class="bg-cardbg border border-primaryblue/35 text-cyanaccent font-medium px-4 py-2.5 rounded-xl hover:bg-primaryblue/10 transition-smooth text-xs">
+                            Sell With Us
                         </button>
                     </div>
                 </div>
-            </div>`;
-        }).join('');
-    }
-
-    function openProductDetail(id) {
-        const p = allProducts.find(x => x.id === id); if (!p) return;
-        const img = (p.images && p.images[0]) ? p.images[0] : 'https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image';
-        document.getElementById('productModalBody').innerHTML = `
-            <div class="aspect-square bg-secondarybg rounded-xl overflow-hidden mb-3">
-                <img src="${img}" onerror="this.src='https://placehold.co/600x600/0B1B38/00D5FF?text=No+Image'" class="w-full h-full object-contain">
             </div>
-            <span class="text-[10px] text-cyanaccent uppercase font-semibold">${p.category || 'Other'}</span>
-            <h3 class="text-base font-bold text-white mt-0.5">${p.title || 'Untitled'}</h3>
-            <div class="flex items-baseline gap-2 mt-1">
-                <span class="text-lg font-extrabold text-white">${Number(p.price||0).toLocaleString()} ETB</span>
-                ${p.oldPrice ? `<span class="text-xs text-secondarytext line-through">${Number(p.oldPrice).toLocaleString()}</span>` : ''}
-                ${p.discount ? `<span class="text-[10px] bg-red-500/20 text-red-400 font-bold px-1.5 py-0.5 rounded">-${p.discount}%</span>` : ''}
-            </div>
-            <p class="text-xs text-secondarytext mt-2 leading-relaxed">${p.description || 'No description provided.'}</p>
-            <button onclick="addToCart('${p.id}'); closeProductModal();" class="w-full mt-4 bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
-                <i class="fa-solid fa-cart-plus mr-1.5"></i> Add to Cart
-            </button>`;
-        document.getElementById('productModal').classList.remove('hidden');
-        document.getElementById('productModal').classList.add('flex');
-    }
-    function closeProductModal() {
-        document.getElementById('productModal').classList.add('hidden');
-        document.getElementById('productModal').classList.remove('flex');
-    }
 
-    /* ---------- Cart ---------- */
-    function addToCart(id) {
-        const p = allProducts.find(x => x.id === id); if (!p) return;
-        const ex = cart.find(c => c.id === id);
-        if (ex) ex.qty += 1;
-        else cart.push({ id: p.id, title: p.title, price: Number(p.price||0), image: p.images?.[0] || '', qty: 1 });
-        updateCartCount();
-        showToast(`${p.title} added to cart`, 'success');
-    }
-    function updateCartCount() {
-        document.getElementById('cartCount').innerText = cart.reduce((s,c)=>s+c.qty,0);
-    }
-    function cartTotal() { return cart.reduce((s,c)=>s+c.price*c.qty,0); }
-
-    function openCart() { renderCart(); document.getElementById('cartModal').classList.remove('hidden'); document.getElementById('cartModal').classList.add('flex'); }
-    function closeCart() { document.getElementById('cartModal').classList.add('hidden'); document.getElementById('cartModal').classList.remove('flex'); }
-
-    function renderCart() {
-        const body = document.getElementById('cartBody');
-        const footer = document.getElementById('cartFooter');
-        if (!cart.length) {
-            body.innerHTML = `<p class="text-center py-8 text-secondarytext text-xs">Your cart is empty.</p>`;
-            footer.innerHTML = ''; return;
-        }
-        body.innerHTML = cart.map(c => `
-            <div class="flex items-center gap-2.5 bg-secondarybg rounded-xl p-2.5 border border-primaryblue/15">
-                <img src="${c.image || 'https://placehold.co/80x80/0B1B38/00D5FF?text='}" class="w-12 h-12 rounded-lg object-cover bg-cardbg">
-                <div class="flex-1 min-w-0">
-                    <h4 class="text-xs font-semibold text-white line-clamp-1">${c.title}</h4>
-                    <span class="text-[11px] text-cyanaccent font-bold">${c.price.toLocaleString()} ETB</span>
+            <!-- Categories (with distinct icons) -->
+            <div>
+                <div class="flex items-end justify-between mb-3">
+                    <h3 class="font-semibold text-sm text-white">Browse by category</h3>
+                    <span class="text-[11px] text-secondarytext font-hand">tap to filter →</span>
                 </div>
-                <div class="flex items-center gap-1.5">
-                    <button onclick="changeQty('${c.id}', -1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">−</button>
-                    <span class="text-xs font-semibold w-5 text-center">${c.qty}</span>
-                    <button onclick="changeQty('${c.id}', 1)" class="w-6 h-6 rounded-lg bg-cardbg text-secondarytext hover:text-white text-xs">+</button>
-                </div>
-            </div>`).join('');
-        footer.innerHTML = `
-            <div class="flex items-center justify-between">
-                <span class="text-xs text-secondarytext">Total</span>
-                <span class="text-base font-extrabold text-cyanaccent">${cartTotal().toLocaleString()} ETB</span>
+                <div id="categoryContainer" class="flex items-center space-x-2.5 overflow-x-auto no-scrollbar pb-1 category-scroll"></div>
             </div>
-            <button onclick="openCheckout()" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg">
-                Proceed to Checkout
-            </button>`;
-    }
-    function changeQty(id, d) {
-        const item = cart.find(c => c.id === id); if (!item) return;
-        item.qty += d;
-        if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
-        updateCartCount(); renderCart();
-    }
 
-    /* ---------- Checkout ---------- */
-    function openCheckout() {
-        if (!cart.length) { showToast('Cart is empty', 'error'); return; }
-        checkoutItems = JSON.parse(JSON.stringify(cart));
-        document.getElementById('coTotal').innerText = cartTotal().toLocaleString() + ' ETB';
-        closeCart();
-        document.getElementById('checkoutModal').classList.remove('hidden');
-        document.getElementById('checkoutModal').classList.add('flex');
-    }
-    function closeCheckout() {
-        document.getElementById('checkoutModal').classList.add('hidden');
-        document.getElementById('checkoutModal').classList.remove('flex');
-    }
+            <!-- Filter bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-secondarybg/40 p-3 rounded-xl border border-primaryblue/15">
+                <div class="flex items-center justify-between">
+                    <span id="productCountText" class="text-xs text-secondarytext font-medium">Loading items...</span>
+                    <button onclick="clearSearchAndFilters()" id="clearFiltersBtn" class="hidden text-xs text-cyanaccent underline ml-3">Clear filters</button>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span class="text-xs text-secondarytext">Sort:</span>
+                    <select id="sortSelect" onchange="filterAndRenderProducts()" class="bg-cardbg border border-primaryblue/25 text-white text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-cyanaccent">
+                        <option value="latest">Latest</option>
+                        <option value="price-low">Lowest Price</option>
+                        <option value="price-high">Highest Price</option>
+                        <option value="discount">Biggest Discount</option>
+                    </select>
+                </div>
+            </div>
 
-    async function submitOrder(e) {
-        e.preventDefault();
-        const btn = document.getElementById('placeOrderBtn');
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading proof...`;
-        try {
-            const proofFile = document.getElementById('coProofFile').files[0];
-            if (!proofFile) throw new Error('Please attach a payment screenshot');
+            <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="bg-cardbg rounded-xl p-3 border border-primaryblue/15 animate-pulse h-60"></div>
+                <div class="bg-cardbg rounded-xl p-3 border border-primaryblue/15 animate-pulse h-60"></div>
+                <div class="bg-cardbg rounded-xl p-3 border border-primaryblue/15 animate-pulse h-60"></div>
+                <div class="bg-cardbg rounded-xl p-3 border border-primaryblue/15 animate-pulse h-60"></div>
+            </div>
+        </section>
 
-            // REAL Supabase upload
-            const proofUrl = await uploadImage(proofFile, 'tijara/payment-proofs');
+        <!-- PROGRESS -->
+        <section id="tab-progress" class="hidden space-y-5">
+            <div class="bg-secondarybg p-5 rounded-2xl border border-primaryblue/25">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-chart-line text-cyanaccent text-sm"></i> My Customer Progress
+                </h2>
+                <p class="text-secondarytext text-xs mt-1">Track your active orders and selling submissions in Jimma.</p>
+                <div id="unfinishedCheckoutBanner" class="hidden mt-3 bg-primaryblue/10 border border-cyanaccent/30 p-3.5 rounded-xl flex items-center justify-between">
+                    <div>
+                        <h4 class="text-xs font-semibold text-cyanaccent">Unfinished checkout</h4>
+                        <p class="text-[11px] text-white mt-0.5">You have an incomplete order waiting.</p>
+                    </div>
+                    <button onclick="resumeUnfinishedCheckout()" class="bg-cyanaccent text-darkbg text-xs font-bold px-3.5 py-2 rounded-xl hover:opacity-90">Resume</button>
+                </div>
+            </div>
 
-            const { addDoc, collection, serverTimestamp } = window.__fb;
-            const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
-            const itemsSummary = checkoutItems.map(c => `${c.title} x${c.qty}`).join(', ');
-            const firstImg = checkoutItems[0]?.image || '';
+            <div class="flex border-b border-primaryblue/15">
+                <button onclick="switchProgressTab('orders')" id="progBtnOrders" class="flex-1 pb-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent transition-smooth">My Orders</button>
+                <button onclick="switchProgressTab('selling')" id="progBtnSelling" class="flex-1 pb-3 text-xs font-semibold text-secondarytext transition-smooth">My Selling Offers</button>
+            </div>
 
-            await addDoc(collection(window.__db, 'orders'), {
-                orderId,
-                items: checkoutItems,
-                productTitle: itemsSummary,
-                productImage: firstImg,
-                totalPrice: cartTotal(),
-                customerName: document.getElementById('coName').value,
-                customerPhone: document.getElementById('coPhone').value,
-                deliveryLocation: document.getElementById('coLocation').value,
-                paymentMethod: document.getElementById('coPayment').value,
-                paymentProofUrl: proofUrl,
-                paymentStatus: 'Pending Verification',
-                orderStatus: 'Pending',
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
+            <div id="myOrdersContainer" class="space-y-3">
+                <div class="text-center py-10 text-secondarytext text-xs">Please sign in to view your orders.</div>
+            </div>
+            <div id="mySellingContainer" class="space-y-3 hidden">
+                <div class="text-center py-10 text-secondarytext text-xs">Please sign in to view your selling submissions.</div>
+            </div>
+        </section>
+
+        <!-- SELL -->
+        <section id="tab-sell" class="hidden space-y-5 max-w-xl mx-auto">
+            <div class="bg-gradient-to-r from-cardbg to-secondarybg p-6 rounded-2xl border border-primaryblue/25 text-center space-y-3">
+                <span class="bg-cyanaccent/10 text-cyanaccent text-[11px] font-medium px-3 py-1 rounded-full border border-cyanaccent/25">Vendor Portal</span>
+                <h2 class="text-xl font-bold text-white">Want to sell something?</h2>
+                <p class="text-secondarytext text-xs leading-relaxed max-w-md mx-auto">Let Tijara Store help you reach more buyers securely in Jimma. Submit your product — we review within 24 hours.</p>
+                <button onclick="openSellForm()" class="bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold px-5 py-2.5 rounded-xl text-xs shadow-lg shadow-cyanaccent/15 hover:opacity-95 transition-smooth">
+                    Submit Your Product
+                </button>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+                <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 text-center">
+                    <i class="fa-solid fa-shield-halved text-cyanaccent text-sm mb-1.5"></i>
+                    <h4 class="font-semibold text-[11px] text-white">Secure</h4>
+                    <p class="text-[10px] text-secondarytext mt-0.5">Trusted collection</p>
+                </div>
+                <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 text-center">
+                    <i class="fa-solid fa-bullhorn text-cyanaccent text-sm mb-1.5"></i>
+                    <h4 class="font-semibold text-[11px] text-white">Visible</h4>
+                    <p class="text-[10px] text-secondarytext mt-0.5">Local shoppers</p>
+                </div>
+                <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 text-center">
+                    <i class="fa-solid fa-handshake text-cyanaccent text-sm mb-1.5"></i>
+                    <h4 class="font-semibold text-[11px] text-white">Support</h4>
+                    <p class="text-[10px] text-secondarytext mt-0.5">Direct assistance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="tab-contact" class="hidden space-y-5 max-w-md mx-auto text-center">
+            <div class="bg-secondarybg p-6 rounded-2xl border border-primaryblue/25 space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-lg shadow-primaryblue/25 tilt">
+                    <i class="fa-solid fa-headset text-xl text-white"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-white">TIJARA STORE</h2>
+                    <p class="text-xs text-secondarytext mt-0.5">Jimma, Ethiopia</p>
+                </div>
+                <p class="text-xs text-secondarytext leading-relaxed">Questions about products, orders, delivery or selling? Reach out — we reply fast.</p>
+                <div class="space-y-2.5 pt-2">
+                    <a href="tel:0996350347" class="flex items-center justify-center gap-2.5 w-full bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 py-2.5 rounded-xl text-xs font-semibold text-white transition-smooth">
+                        <i class="fa-solid fa-phone text-cyanaccent"></i> 0996350347
+                    </a>
+                    <a href="https://t.me/hnfawwl" target="_blank" class="flex items-center justify-center gap-2.5 w-full bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 py-2.5 rounded-xl text-xs font-semibold text-white transition-smooth">
+                        <i class="fa-brands fa-telegram text-cyanaccent text-sm"></i> @hnfawwl (Telegram)
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-secondarybg/95 backdrop-blur-xl border-t border-primaryblue/15 px-6 py-2.5">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center text-cyanaccent transition-smooth">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Home</span>
+            </button>
+            <button onclick="switchTab('progress')" id="nav-progress" class="flex flex-col items-center text-secondarytext hover:text-cyanaccent transition-smooth">
+                <i class="fa-solid fa-box-archive text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Progress</span>
+            </button>
+            <button onclick="switchTab('sell')" id="nav-sell" class="flex flex-col items-center text-secondarytext hover:text-cyanaccent transition-smooth">
+                <i class="fa-solid fa-circle-plus text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Sell</span>
+            </button>
+            <button onclick="switchTab('contact')" id="nav-contact" class="flex flex-col items-center text-secondarytext hover:text-cyanaccent transition-smooth">
+                <i class="fa-solid fa-headset text-base"></i>
+                <span class="text-[10px] mt-1 font-medium">Contact</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- Product Details -->
+    <div id="productModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 relative shadow-2xl">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-secondarybg hover:bg-primaryblue/20 text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs transition-smooth">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modalProductContent"></div>
+        </div>
+    </div>
+
+    <!-- Auth -->
+    <div id="authModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-sm w-full p-6 relative shadow-2xl space-y-4">
+            <button onclick="closeAuthModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-primaryblue/15 flex items-center justify-center text-cyanaccent mb-2.5">
+                    <i class="fa-solid fa-user-lock text-lg"></i>
+                </div>
+                <h3 class="text-base font-bold text-white" id="authModalTitle">Sign In / Register</h3>
+                <p class="text-[11px] text-secondarytext mt-0.5">Enter your details to access your account.</p>
+            </div>
+            <div class="space-y-3">
+                <div id="authNameField" class="hidden">
+                    <label class="block text-[11px] text-secondarytext mb-1">Full Name</label>
+                    <input type="text" id="authFullName" placeholder="e.g. Ahmed Kedir" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
+                    <input type="tel" id="authPhoneNumber" placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Password</label>
+                    <input type="password" id="authPassword" placeholder="••••••••" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <button onclick="handleDirectAuth()" id="authSubmitBtn" class="w-full bg-gradient-to-r from-primaryblue to-electricblue text-white font-semibold py-2.5 rounded-xl text-xs shadow-lg shadow-primaryblue/25 hover:opacity-95 transition-smooth">
+                    Sign In
+                </button>
+                <div class="text-center pt-1">
+                    <button onclick="toggleAuthMode()" id="authSwitchModeBtn" class="text-[11px] text-cyanaccent underline">Need an account? Register here</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 relative shadow-2xl">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="checkoutContent"></div>
+        </div>
+    </div>
+
+    <!-- Sell -->
+    <div id="sellModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto p-5 relative shadow-2xl space-y-4">
+            <button onclick="closeSellModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-circle-plus text-cyanaccent text-sm"></i> Submit Product for Sale
+            </h3>
+            <form id="sellForm" onsubmit="submitSellForm(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Product Name</label>
+                    <input type="text" id="sellProductName" required placeholder="e.g. Used Core i5 Laptop" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Category</label>
+                        <select id="sellCategory" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                            <option value="Phones">Phones</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Groceries">Groceries</option>
+                            <option value="Clothes">Clothes</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Home & Living">Home & Living</option>
+                            <option value="Beauty">Beauty</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Books">Books</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Condition</label>
+                        <select id="sellCondition" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                            <option value="New">New</option>
+                            <option value="Used">Used</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Expected Selling Price (ETB)</label>
+                    <input type="number" id="sellPrice" required placeholder="e.g. 15000" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Description</label>
+                    <textarea id="sellDescription" rows="2" required placeholder="Describe condition, model..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Product Images (Up to 3)</label>
+                    <input type="file" id="sellImages" accept="image/*" multiple required class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Seller Phone Number</label>
+                    <input type="tel" id="sellPhone" required placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanaccent">
+                </div>
+                <button type="submit" id="sellSubmitBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs hover:opacity-95 transition-smooth shadow-md">
+                    Submit For Review
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toastNotification" class="fixed bottom-20 right-4 z-50 bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+            <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
+            <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed.</p>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, getDoc, setDoc, query, where, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.__auth = auth;
+        window.__db = db;
+        window.__fb = { collection, addDoc, doc, getDoc, setDoc, query, where, onSnapshot, serverTimestamp, signInAnonymously, onAuthStateChanged, signOut };
+        window.__ready = true;
+        document.dispatchEvent(new Event('backend-ready'));
+    </script>
+
+    <!-- APP LOGIC -->
+    <script>
+        let currentUser = null;
+        let productsList = [];
+        let selectedCategory = 'All';
+        let currentSearchQuery = '';
+        let activeProductForOrder = null;
+        let unfinishedCheckoutData = null;
+        let isRegisterMode = false;
+        let checkoutState = { quantity: 1, paymentMethod: 'COD' };
+        let userOrdersUnsub = null;
+        let userSellingUnsub = null;
+
+        /* Distinct icon per category — human touch */
+        const categories = [
+            { name: 'All', icon: 'fa-border-all' },
+            { name: 'Phones', icon: 'fa-mobile-screen-button' },
+            { name: 'Computers', icon: 'fa-laptop-code' },
+            { name: 'Electronics', icon: 'fa-tv' },
+            { name: 'Groceries', icon: 'fa-carrot' },
+            { name: 'Clothes', icon: 'fa-shirt' },
+            { name: 'Accessories', icon: 'fa-headphones-simple' },
+            { name: 'Home & Living', icon: 'fa-couch' },
+            { name: 'Beauty', icon: 'fa-spray-can-sparkles' },
+            { name: 'Sports', icon: 'fa-futbol' },
+            { name: 'Books', icon: 'fa-book-open' },
+            { name: 'Other', icon: 'fa-box' }
+        ];
+
+        /* ============================================================
+           REAL SUPABASE UPLOAD — same working pattern as HAWME
+           ============================================================ */
+        async function uploadToSupabase(file, folder = 'tijara') {
+            if (!file) throw new Error('No file');
+            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+            const clean = `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+            const path = `${folder}/${clean}`;
+            const url = `${SUPABASE_CONFIG.storageUrl}/object/${SUPABASE_CONFIG.bucket}/${path}`;
+
+            const res = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'apikey': SUPABASE_CONFIG.publishableKey,
+                    'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`,
+                    'Content-Type': file.type || 'image/jpeg',
+                    'x-upsert': 'true'
+                },
+                body: file
             });
 
-            cart = [];
-            updateCartCount();
-            closeCheckout();
-            showSuccess('Order Placed!', `Your order ${orderId} was received. Admin will verify your payment shortly.`);
-        } catch (err) {
-            console.error('Order error:', err);
-            showToast(err.message || 'Failed to place order', 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerText = 'Place Order & Upload Proof';
+            if (!res.ok) {
+                const txt = await res.text();
+                throw new Error(`Upload failed (${res.status}): ${txt.slice(0,120)}`);
+            }
+            return `${SUPABASE_CONFIG.storageUrl}/object/public/${SUPABASE_CONFIG.bucket}/${path}`;
         }
-    }
 
-    /* ---------- Sell submission ---------- */
-    function openSellModal() {
-        document.getElementById('sellModal').classList.remove('hidden');
-        document.getElementById('sellModal').classList.add('flex');
-    }
-    function closeSellModal() {
-        document.getElementById('sellModal').classList.add('hidden');
-        document.getElementById('sellModal').classList.remove('flex');
-    }
+        document.addEventListener('backend-ready', () => {
+            renderCategories();
+            setupEventListeners();
+            checkAuthStatus();
+            loadProductsFromFirestore();
+            checkUnfinishedCheckout();
+        });
 
-    async function submitSellingOffer(e) {
-        e.preventDefault();
-        const btn = document.getElementById('sellSubmitBtn');
-        btn.disabled = true;
-        btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading image...`;
-        try {
-            const file = document.getElementById('sellImageFile').files[0];
-            if (!file) throw new Error('Please attach an item photo');
+        function checkAuthStatus() {
+            if (!window.__auth) return;
+            window.__fb.onAuthStateChanged(window.__auth, async (user) => {
+                const btnText = document.getElementById('authButtonText');
+                if (user) {
+                    currentUser = user;
+                    const userDocRef = window.__fb.doc(window.__db, 'users', user.uid);
+                    const userSnap = await window.__fb.getDoc(userDocRef);
+                    if (userSnap.exists()) {
+                        currentUser.profile = userSnap.data();
+                        const fn = currentUser.profile.fullName || 'Account';
+                        btnText.innerText = fn.split(' ')[0];
+                    } else {
+                        btnText.innerText = "Account";
+                    }
+                    loadUserOrdersAndSelling();
+                } else {
+                    currentUser = null;
+                    btnText.innerText = "Sign In";
+                    if (userOrdersUnsub) userOrdersUnsub();
+                    if (userSellingUnsub) userSellingUnsub();
+                    document.getElementById('myOrdersContainer').innerHTML = `<div class="text-center py-10 text-secondarytext text-xs">Please sign in to view your orders.</div>`;
+                    document.getElementById('mySellingContainer').innerHTML = `<div class="text-center py-10 text-secondarytext text-xs">Please sign in to view your selling submissions.</div>`;
+                }
+            });
+        }
 
-            // REAL Supabase upload
-            const imageUrl = await uploadImage(file, 'tijara/submissions');
+        function renderCategories() {
+            document.getElementById('categoryContainer').innerHTML = categories.map(cat => `
+                <button onclick="selectCategory('${cat.name}')" class="category-chip px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-smooth flex items-center gap-2 ${selectedCategory === cat.name ? 'bg-primaryblue text-white shadow-md shadow-primaryblue/20 border border-cyanaccent/40' : 'bg-cardbg text-secondarytext hover:text-white border border-primaryblue/15'}">
+                    <i class="fa-solid ${cat.icon} text-[11px] ${selectedCategory === cat.name ? 'text-white' : 'text-cyanaccent'}"></i>
+                    <span>${cat.name}</span>
+                </button>
+            `).join('');
+        }
 
-            const { addDoc, collection, serverTimestamp } = window.__fb;
-            const offerId = 'SUB-' + Math.floor(100000 + Math.random() * 900000);
+        window.selectCategory = function(catName) {
+            selectedCategory = catName;
+            renderCategories();
+            filterAndRenderProducts();
+        }
 
-            await addDoc(collection(window.__db, 'selling_submissions'), {
-                offerId,
-                sellerName: document.getElementById('sellName').value,
-                sellerPhone: document.getElementById('sellPhone').value,
-                productName: document.getElementById('sellProductName').value,
-                expectedPrice: Number(document.getElementById('sellPrice').value),
-                description: document.getElementById('sellDescription').value,
-                images: [imageUrl],
-                status: 'pending_review',
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
+        function setupEventListeners() {
+            const dSearch = document.getElementById('desktopSearchInput');
+            const mSearch = document.getElementById('mobileSearchInput');
+            const handle = (e) => {
+                currentSearchQuery = e.target.value.toLowerCase().trim();
+                document.getElementById('clearFiltersBtn').classList.remove('hidden');
+                filterAndRenderProducts();
+            };
+            if (dSearch) dSearch.addEventListener('input', handle);
+            if (mSearch) mSearch.addEventListener('input', handle);
+        }
+
+        window.clearSearchAndFilters = function() {
+            currentSearchQuery = '';
+            selectedCategory = 'All';
+            document.getElementById('desktopSearchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('clearFiltersBtn').classList.add('hidden');
+            renderCategories();
+            filterAndRenderProducts();
+        }
+
+        window.scrollToProducts = function() {
+            const el = document.getElementById('productGrid');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function loadProductsFromFirestore() {
+            if (!window.__db) return;
+            const q = window.__fb.query(window.__fb.collection(window.__db, 'products'), window.__fb.where('status', '==', 'active'));
+            window.__fb.onSnapshot(q, (snapshot) => {
+                productsList = [];
+                snapshot.forEach(d => productsList.push({ id: d.id, ...d.data() }));
+                filterAndRenderProducts();
+            }, (err) => {
+                console.error("Products load error:", err);
+                // fallback demo products, nice human categories
+                productsList = [
+                    { id: 'demo-1', productId: 'demo-1', title: 'Dell Latitude Core i5 Laptop', category: 'Computers', price: 18500, oldPrice: 22000, discount: 15, stockStatus: 'In Stock', description: 'Reliable business laptop, 8GB RAM / 256GB SSD. Perfect for students in Jimma.', images: ['https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=60'] },
+                    { id: 'demo-2', productId: 'demo-2', title: 'Samsung Galaxy A15', category: 'Phones', price: 14500, oldPrice: 16000, discount: 9, stockStatus: 'In Stock', description: 'Vibrant display, dual SIM, 128GB. Clean and ready to use.', images: ['https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=60'] },
+                    { id: 'demo-3', productId: 'demo-3', title: 'Fresh Jimma Avocados (1kg)', category: 'Groceries', price: 180, oldPrice: 220, discount: 18, stockStatus: 'In Stock', description: 'Hand-picked avocados from local Jimma farms. Same-day delivery.', images: ['https://images.unsplash.com/photo-1601039641847-7857b994d704?w=600&auto=format&fit=crop&q=60'] },
+                    { id: 'demo-4', productId: 'demo-4', title: 'Wireless Bluetooth Speaker', category: 'Electronics', price: 2200, oldPrice: 2800, discount: 21, stockStatus: 'In Stock', description: 'Crisp sound, 8-hour battery. Great for gatherings.', images: ['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&auto=format&fit=crop&q=60'] },
+                    { id: 'demo-5', productId: 'demo-5', title: 'Men\u2019s Casual Cotton Shirt', category: 'Clothes', price: 950, oldPrice: 1200, discount: 21, stockStatus: 'In Stock', description: 'Soft breathable cotton, sizes M\u2013XXL.', images: ['https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&auto=format&fit=crop&q=60'] },
+                    { id: 'demo-6', productId: 'demo-6', title: 'Study Desk Lamp (LED)', category: 'Home & Living', price: 850, oldPrice: 1100, discount: 23, stockStatus: 'In Stock', description: 'Adjustable brightness, perfect for late-night reading.', images: ['https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600&auto=format&fit=crop&q=60'] }
+                ];
+                filterAndRenderProducts();
+            });
+        }
+
+        window.filterAndRenderProducts = function() {
+            const grid = document.getElementById('productGrid');
+            const countText = document.getElementById('productCountText');
+            const sortBy = document.getElementById('sortSelect').value;
+
+            let filtered = productsList.filter(p => {
+                const okCat = selectedCategory === 'All' || p.category === selectedCategory;
+                const okSearch = !currentSearchQuery ||
+                    (p.title || '').toLowerCase().includes(currentSearchQuery) ||
+                    (p.category || '').toLowerCase().includes(currentSearchQuery) ||
+                    (p.description || '').toLowerCase().includes(currentSearchQuery);
+                return okCat && okSearch;
             });
 
-            document.getElementById('sellForm').reset();
-            closeSellModal();
-            showSuccess('Submitted!', `Your offer ${offerId} is under review. Tijara admins will contact you soon.`);
-        } catch (err) {
-            console.error('Sell error:', err);
-            showToast(err.message || 'Failed to submit offer', 'error');
-        } finally {
-            btn.disabled = false;
-            btn.innerText = 'Submit for Approval';
+            if (sortBy === 'price-low') filtered.sort((a,b) => a.price - b.price);
+            else if (sortBy === 'price-high') filtered.sort((a,b) => b.price - a.price);
+            else if (sortBy === 'discount') filtered.sort((a,b) => (b.discount||0) - (a.discount||0));
+            else filtered.sort((a,b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+            countText.innerText = `${filtered.length} items available`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center bg-cardbg rounded-xl border border-primaryblue/15">
+                        <i class="fa-solid fa-box-open text-2xl text-secondarytext mb-2"></i>
+                        <h4 class="text-xs font-semibold text-white">No products found</h4>
+                        <p class="text-[11px] text-secondarytext mt-0.5">Try a different search or category.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => `
+                <div onclick="openProductDetails('${p.productId || p.id}')" class="float-in bg-cardbg rounded-xl p-3 border border-primaryblue/15 hover:border-cyanaccent/40 transition-smooth cursor-pointer flex flex-col justify-between group shadow-sm">
+                    <div>
+                        <div class="relative w-full h-36 sm:h-40 rounded-lg overflow-hidden bg-secondarybg mb-2.5">
+                            <img src="${p.images?.[0] || 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop&q=60'}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-smooth">
+                            ${p.discount ? `<span class="absolute top-2 left-2 bg-primaryblue text-white text-[10px] font-bold px-2 py-0.5 rounded shadow tilt">${p.discount}% OFF</span>` : ''}
+                        </div>
+                        <span class="text-[10px] text-cyanaccent uppercase font-medium tracking-wider">${p.category}</span>
+                        <h4 class="font-semibold text-xs text-white mt-0.5 line-clamp-2">${p.title}</h4>
+                    </div>
+                    <div class="mt-3 pt-2 border-t border-primaryblue/10 flex items-end justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-white">${formatETB(p.price)}</span>
+                            ${p.oldPrice ? `<span class="block text-[10px] text-secondarytext line-through">${formatETB(p.oldPrice)}</span>` : ''}
+                        </div>
+                        <button class="bg-primaryblue/15 hover:bg-primaryblue text-cyanaccent hover:text-white text-[11px] px-2.5 py-1 rounded-lg transition-smooth">View</button>
+                    </div>
+                </div>
+            `).join('');
         }
-    }
 
-    /* ---------- Success + Toast ---------- */
-    function showSuccess(title, message) {
-        document.getElementById('successTitle').innerText = title;
-        document.getElementById('successMessage').innerText = message;
-        document.getElementById('successModal').classList.remove('hidden');
-        document.getElementById('successModal').classList.add('flex');
-    }
-    function closeSuccess() {
-        document.getElementById('successModal').classList.add('hidden');
-        document.getElementById('successModal').classList.remove('flex');
-    }
+        function formatETB(amount) { return Number(amount).toLocaleString() + ' ETB'; }
 
-    function showToast(message, type = 'success') {
-        const t = document.getElementById('toastNotification');
-        document.getElementById('toastMessage').innerText = message;
-        document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : 'Notice';
-        document.getElementById('toastIcon').innerHTML = type === 'success'
-            ? '<i class="fa-solid fa-circle-check"></i>'
-            : '<i class="fa-solid fa-triangle-exclamation"></i>';
-        t.classList.remove('translate-y-20', 'opacity-0');
-        setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3200);
-    }
+        window.openProductDetails = function(productId) {
+            const product = productsList.find(p => (p.productId === productId || p.id === productId));
+            if (!product) return;
+            activeProductForOrder = product;
+            document.getElementById('modalProductContent').innerHTML = `
+                <div class="space-y-3.5">
+                    <div class="w-full h-52 rounded-xl overflow-hidden bg-secondarybg relative">
+                        <img src="${product.images?.[0]}" alt="${product.title}" class="w-full h-full object-cover">
+                        ${product.discount ? `<span class="absolute top-2.5 left-2.5 bg-primaryblue text-white text-xs font-bold px-2 py-0.5 rounded-lg tilt">${product.discount}% OFF</span>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-semibold text-cyanaccent uppercase tracking-wider">${product.category}</span>
+                        <span class="text-[10px] bg-primaryblue/10 text-cyanaccent px-2 py-0.5 rounded-full border border-primaryblue/20">${product.stockStatus || 'In Stock'}</span>
+                    </div>
+                    <h2 class="text-base font-bold text-white">${product.title}</h2>
+                    <div class="flex items-baseline space-x-2.5">
+                        <span class="text-lg font-extrabold text-white">${formatETB(product.price)}</span>
+                        ${product.oldPrice ? `<span class="text-xs text-secondarytext line-through">${formatETB(product.oldPrice)}</span>` : ''}
+                    </div>
+                    <p class="text-xs text-secondarytext leading-relaxed">${product.description || 'No additional description provided.'}</p>
+                    <div class="bg-secondarybg/50 p-3 rounded-xl border border-primaryblue/15 space-y-1.5 text-[11px] text-secondarytext">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-truck text-cyanaccent"></i><span>Fast delivery across Jimma.</span></div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-cyanaccent"></i><span>Verified authentic by Tijara Store.</span></div>
+                    </div>
+                    <button onclick="startCheckoutProcess()" class="w-full bg-gradient-to-r from-primaryblue to-electricblue text-white font-bold py-2.5 rounded-xl text-xs shadow-lg shadow-primaryblue/20 hover:opacity-95 transition-smooth">ORDER NOW</button>
+                </div>`;
+            document.getElementById('productModal').classList.remove('hidden');
+            document.getElementById('productModal').classList.add('flex');
+        }
 
-    // Expose to inline onclick
-    window.addToCart = addToCart;
-    window.openProductDetail = openProductDetail;
-    window.closeProductModal = closeProductModal;
-    window.openCart = openCart;
-    window.closeCart = closeCart;
-    window.changeQty = changeQty;
-    window.openCheckout = openCheckout;
-    window.closeCheckout = closeCheckout;
-    window.submitOrder = submitOrder;
-    window.openSellModal = openSellModal;
-    window.closeSellModal = closeSellModal;
-    window.submitSellingOffer = submitSellingOffer;
-    window.closeSuccess = closeSuccess;
-    window.setCategory = setCategory;
-    window.filterProducts = filterProducts;
-</script>
+        window.closeProductModal = function() {
+            document.getElementById('productModal').classList.add('hidden');
+            document.getElementById('productModal').classList.remove('flex');
+        }
+
+        window.switchTab = function(tabName) {
+            ['home', 'progress', 'sell', 'contact'].forEach(t => {
+                const el = document.getElementById(`tab-${t}`);
+                const navEl = document.getElementById(`nav-${t}`);
+                if (t === tabName) {
+                    if (el) el.classList.remove('hidden');
+                    if (navEl) { navEl.classList.remove('text-secondarytext'); navEl.classList.add('text-cyanaccent'); }
+                } else {
+                    if (el) el.classList.add('hidden');
+                    if (navEl) { navEl.classList.remove('text-cyanaccent'); navEl.classList.add('text-secondarytext'); }
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ---------- AUTH (anonymous + profile) ---------- */
+        window.openAuthModal = function() {
+            if (currentUser && !currentUser.isAnonymous) {
+                if (confirm("Signed in as " + (currentUser.profile?.fullName || 'User') + ". Sign out?")) {
+                    window.__fb.signOut(window.__auth).then(() => showToast("Signed out", "success"));
+                }
+                return;
+            }
+            if (currentUser && currentUser.isAnonymous) {
+                if (confirm("Signed in as " + (currentUser.profile?.fullName || 'User') + ". Sign out?")) {
+                    window.__fb.signOut(window.__auth).then(() => showToast("Signed out", "success"));
+                }
+                return;
+            }
+            document.getElementById('authModal').classList.remove('hidden');
+            document.getElementById('authModal').classList.add('flex');
+        }
+        window.closeAuthModal = function() {
+            document.getElementById('authModal').classList.add('hidden');
+            document.getElementById('authModal').classList.remove('flex');
+        }
+        window.toggleAuthMode = function() {
+            isRegisterMode = !isRegisterMode;
+            const title = document.getElementById('authModalTitle');
+            const nameField = document.getElementById('authNameField');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const switchBtn = document.getElementById('authSwitchModeBtn');
+            if (isRegisterMode) {
+                title.innerText = "Create Account";
+                nameField.classList.remove('hidden');
+                submitBtn.innerText = "Register & Sign In";
+                switchBtn.innerText = "Already have an account? Sign In";
+            } else {
+                title.innerText = "Sign In";
+                nameField.classList.add('hidden');
+                submitBtn.innerText = "Sign In";
+                switchBtn.innerText = "Need an account? Register here";
+            }
+        }
+        window.handleDirectAuth = async function() {
+            const phone = document.getElementById('authPhoneNumber').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            const fullName = document.getElementById('authFullName').value.trim();
+            if (!phone || !password || (isRegisterMode && !fullName)) {
+                showToast("Please fill in all required fields.", "error");
+                return;
+            }
+            try {
+                const res = await window.__fb.signInAnonymously(window.__auth);
+                currentUser = res.user;
+                const userRef = window.__fb.doc(window.__db, 'users', currentUser.uid);
+                const profileData = {
+                    uid: currentUser.uid,
+                    fullName: fullName || ('User ' + phone.slice(-4)),
+                    phoneNumber: phone,
+                    createdAt: window.__fb.serverTimestamp(),
+                    updatedAt: window.__fb.serverTimestamp()
+                };
+                await window.__fb.setDoc(userRef, profileData, { merge: true });
+                currentUser.profile = profileData;
+                closeAuthModal();
+                showToast("Successfully signed in!", "success");
+                if (window.pendingCheckoutResume) {
+                    window.pendingCheckoutResume();
+                    window.pendingCheckoutResume = null;
+                }
+            } catch (err) {
+                console.error("Auth error:", err);
+                showToast("Authentication failed. Try again.", "error");
+            }
+        }
+
+        /* ---------- CHECKOUT ---------- */
+        window.startCheckoutProcess = function() {
+            if (!activeProductForOrder) return;
+            closeProductModal();
+            if (!currentUser) {
+                window.pendingCheckoutResume = () => startCheckoutProcess();
+                openAuthModal();
+                showToast("Please sign in to place an order.", "info");
+                return;
+            }
+            renderCheckoutStep1();
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            document.getElementById('checkoutModal').classList.add('flex');
+        }
+        window.closeCheckoutModal = function() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.remove('flex');
+        }
+
+        function renderCheckoutStep1() {
+            const p = activeProductForOrder;
+            document.getElementById('checkoutContent').innerHTML = `
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-primaryblue/15 pb-2.5">
+                        <h3 class="font-bold text-white text-xs">Checkout — Step 1 of 3</h3>
+                        <span class="text-[11px] text-cyanaccent">Delivery</span>
+                    </div>
+                    <div class="flex items-center space-x-3 bg-secondarybg p-2.5 rounded-xl border border-primaryblue/15">
+                        <img src="${p.images?.[0]}" class="w-12 h-12 rounded-lg object-cover">
+                        <div>
+                            <h4 class="font-semibold text-xs text-white">${p.title}</h4>
+                            <span class="text-xs font-bold text-cyanaccent">${formatETB(p.price)}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-[11px] text-secondarytext">Customer Info</label>
+                        <input type="text" id="chkName" value="${currentUser.profile?.fullName || ''}" placeholder="Full Name" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                        <input type="tel" id="chkPhone" value="${currentUser.profile?.phoneNumber || ''}" placeholder="Phone Number" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-[11px] text-secondarytext">Delivery in Jimma</label>
+                        <input type="text" id="chkArea" placeholder="Area / Neighborhood (e.g. Merkato)" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                        <input type="text" id="chkStreet" placeholder="Street or Landmark" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                        <textarea id="chkInstructions" rows="2" placeholder="Instructions (optional)" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+                    </div>
+                    <button onclick="proceedToCheckoutStep2()" class="w-full bg-gradient-to-r from-primaryblue to-electricblue text-white font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95">Continue to Payment</button>
+                </div>`;
+            saveUnfinishedCheckoutState();
+        }
+
+        window.proceedToCheckoutStep2 = function() {
+            checkoutState.customerName = document.getElementById('chkName').value;
+            checkoutState.customerPhone = document.getElementById('chkPhone').value;
+            checkoutState.area = document.getElementById('chkArea').value;
+            checkoutState.street = document.getElementById('chkStreet').value;
+            checkoutState.instructions = document.getElementById('chkInstructions').value;
+            if (!checkoutState.customerName || !checkoutState.customerPhone || !checkoutState.area) {
+                showToast("Please fill in name, phone and delivery area.", "error");
+                return;
+            }
+            renderCheckoutStep2();
+        }
+
+        function renderCheckoutStep2() {
+            document.getElementById('checkoutContent').innerHTML = `
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-primaryblue/15 pb-2.5">
+                        <h3 class="font-bold text-white text-xs">Checkout — Step 2 of 3</h3>
+                        <span class="text-[11px] text-cyanaccent">Payment</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <label class="flex items-center space-x-3 bg-secondarybg p-3 rounded-xl border border-primaryblue/25 cursor-pointer">
+                            <input type="radio" name="paymentMethodOption" value="COD" checked onchange="togglePaymentMethod('COD')" class="text-primaryblue">
+                            <div>
+                                <h4 class="font-semibold text-xs text-white">Payment on Delivery (COD)</h4>
+                                <p class="text-[10px] text-secondarytext">Pay cash upon arrival in Jimma.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 bg-secondarybg p-3 rounded-xl border border-primaryblue/25 cursor-pointer">
+                            <input type="radio" name="paymentMethodOption" value="Telebirr" onchange="togglePaymentMethod('Telebirr')" class="text-primaryblue">
+                            <div>
+                                <h4 class="font-semibold text-xs text-white">Telebirr (Pay First)</h4>
+                                <p class="text-[10px] text-secondarytext">Transfer and upload receipt screenshot.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 bg-secondarybg p-3 rounded-xl border border-primaryblue/25 cursor-pointer">
+                            <input type="radio" name="paymentMethodOption" value="CBE" onchange="togglePaymentMethod('CBE')" class="text-primaryblue">
+                            <div>
+                                <h4 class="font-semibold text-xs text-white">Commercial Bank of Ethiopia</h4>
+                                <p class="text-[10px] text-secondarytext">Bank transfer with receipt.</p>
+                            </div>
+                        </label>
+                    </div>
+                    <div id="prepaidDetailsBox" class="hidden bg-secondarybg/80 p-3.5 rounded-xl border border-primaryblue/25 space-y-2.5">
+                        <div id="telebirrInfo"><span class="text-[10px] bg-primaryblue/15 text-cyanaccent px-2 py-0.5 rounded font-semibold">Telebirr: 0996350347 (Hanif)</span></div>
+                        <div id="cbeInfo" class="hidden"><span class="text-[10px] bg-primaryblue/15 text-cyanaccent px-2 py-0.5 rounded font-semibold">CBE: 1000081905847 (Mekdes Yembo)</span></div>
+                        <div class="space-y-2 pt-1">
+                            <input type="tel" id="payPhone" placeholder="Sender Phone Number" class="w-full bg-cardbg border border-primaryblue/25 rounded-lg px-3 py-1.5 text-xs text-white">
+                            <input type="file" id="payProofFile" accept="image/*" class="w-full text-[11px] text-secondarytext file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-primaryblue/15 file:text-cyanaccent">
+                        </div>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="renderCheckoutStep1()" class="w-1/3 bg-secondarybg text-secondarytext py-2.5 rounded-xl text-xs">Back</button>
+                        <button onclick="proceedToCheckoutStep3()" class="w-2/3 bg-gradient-to-r from-primaryblue to-electricblue text-white font-bold py-2.5 rounded-xl text-xs shadow-lg">Review Order</button>
+                    </div>
+                </div>`;
+        }
+
+        window.togglePaymentMethod = function(method) {
+            checkoutState.paymentMethod = method;
+            const box = document.getElementById('prepaidDetailsBox');
+            if (method === 'COD') box.classList.add('hidden');
+            else {
+                box.classList.remove('hidden');
+                document.getElementById('telebirrInfo').classList.toggle('hidden', method !== 'Telebirr');
+                document.getElementById('cbeInfo').classList.toggle('hidden', method !== 'CBE');
+            }
+        }
+
+        window.proceedToCheckoutStep3 = function() {
+            if (checkoutState.paymentMethod !== 'COD') {
+                const payPhone = document.getElementById('payPhone')?.value;
+                const fileInput = document.getElementById('payProofFile');
+                if (!payPhone || !fileInput || fileInput.files.length === 0) {
+                    showToast("Please provide payment phone and screenshot proof.", "error");
+                    return;
+                }
+                checkoutState.paymentPhone = payPhone;
+                checkoutState.paymentProofFile = fileInput.files[0];
+            }
+            renderCheckoutStep3();
+        }
+
+        function renderCheckoutStep3() {
+            const p = activeProductForOrder;
+            document.getElementById('checkoutContent').innerHTML = `
+                <div class="space-y-3.5">
+                    <div class="flex items-center justify-between border-b border-primaryblue/15 pb-2.5">
+                        <h3 class="font-bold text-white text-xs">Checkout — Step 3 of 3</h3>
+                        <span class="text-[11px] text-cyanaccent">Confirmation</span>
+                    </div>
+                    <div class="bg-secondarybg p-3 rounded-xl border border-primaryblue/15 space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span class="text-secondarytext">Product:</span><span class="text-white font-semibold">${p.title}</span></div>
+                        <div class="flex justify-between"><span class="text-secondarytext">Total:</span><span class="text-cyanaccent font-bold">${formatETB(p.price)}</span></div>
+                        <div class="flex justify-between"><span class="text-secondarytext">Customer:</span><span class="text-white">${checkoutState.customerName}</span></div>
+                        <div class="flex justify-between"><span class="text-secondarytext">Location:</span><span class="text-white">${checkoutState.area}</span></div>
+                        <div class="flex justify-between"><span class="text-secondarytext">Payment:</span><span class="text-cyanaccent">${checkoutState.paymentMethod}</span></div>
+                    </div>
+                    <button onclick="confirmAndSubmitOrder()" id="confirmOrderBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-3 rounded-xl text-xs shadow-xl hover:opacity-95">CONFIRM ORDER</button>
+                </div>`;
+        }
+
+        window.confirmAndSubmitOrder = async function() {
+            const btn = document.getElementById('confirmOrderBtn');
+            btn.disabled = true;
+            btn.innerText = "Processing...";
+            try {
+                let paymentProofUrl = '';
+                if (checkoutState.paymentProofFile) {
+                    paymentProofUrl = await uploadToSupabase(checkoutState.paymentProofFile, 'tijara/payment-proofs');
+                }
+                const orderId = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+                const orderData = {
+                    orderId,
+                    userId: currentUser.uid,
+                    customerName: checkoutState.customerName,
+                    customerPhone: checkoutState.customerPhone,
+                    productId: activeProductForOrder.productId || activeProductForOrder.id,
+                    productTitle: activeProductForOrder.title,
+                    productImage: activeProductForOrder.images?.[0] || '',
+                    quantity: 1,
+                    unitPrice: activeProductForOrder.price,
+                    totalPrice: activeProductForOrder.price,
+                    deliveryLocation: `${checkoutState.area}, ${checkoutState.street}`,
+                    paymentMethod: checkoutState.paymentMethod,
+                    paymentPhone: checkoutState.paymentPhone || '',
+                    paymentProofUrl,
+                    paymentStatus: checkoutState.paymentMethod === 'COD' ? 'Pending COD' : 'Pending Verification',
+                    orderStatus: 'Pending',
+                    createdAt: window.__fb.serverTimestamp(),
+                    updatedAt: window.__fb.serverTimestamp()
+                };
+                await window.__fb.addDoc(window.__fb.collection(window.__db, 'orders'), orderData);
+                localStorage.removeItem('tijara_unfinished_checkout');
+                document.getElementById('checkoutContent').innerHTML = `
+                    <div class="text-center py-5 space-y-3">
+                        <div class="w-14 h-14 mx-auto rounded-full bg-primaryblue/15 text-cyanaccent flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">Order placed!</h3>
+                        <p class="text-xs text-secondarytext">Order ID: <strong class="text-cyanaccent">${orderId}</strong></p>
+                        <button onclick="closeCheckoutModal(); switchTab('progress');" class="w-full bg-primaryblue text-white font-semibold py-2.5 rounded-xl text-xs">View Order Progress</button>
+                    </div>`;
+                showToast("Order placed successfully!", "success");
+            } catch (err) {
+                console.error("Order error:", err);
+                showToast("Order submission failed: " + err.message, "error");
+                btn.disabled = false;
+                btn.innerText = "CONFIRM ORDER";
+            }
+        }
+
+        function saveUnfinishedCheckoutState() {
+            if (!activeProductForOrder) return;
+            localStorage.setItem('tijara_unfinished_checkout', JSON.stringify({ product: activeProductForOrder, state: checkoutState }));
+        }
+        function checkUnfinishedCheckout() {
+            const saved = localStorage.getItem('tijara_unfinished_checkout');
+            if (saved) {
+                unfinishedCheckoutData = JSON.parse(saved);
+                document.getElementById('unfinishedCheckoutBanner').classList.remove('hidden');
+            }
+        }
+        window.resumeUnfinishedCheckout = function() {
+            if (!unfinishedCheckoutData) return;
+            activeProductForOrder = unfinishedCheckoutData.product;
+            checkoutState = unfinishedCheckoutData.state;
+            startCheckoutProcess();
+        }
+
+        /* ---------- SELL ---------- */
+        window.openSellForm = function() {
+            if (!currentUser) {
+                openAuthModal();
+                showToast("Please sign in first.", "info");
+                return;
+            }
+            document.getElementById('sellModal').classList.remove('hidden');
+            document.getElementById('sellModal').classList.add('flex');
+        }
+        window.closeSellModal = function() {
+            document.getElementById('sellModal').classList.add('hidden');
+            document.getElementById('sellModal').classList.remove('flex');
+        }
+
+        window.submitSellForm = async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('sellSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading images...`;
+            try {
+                const files = Array.from(document.getElementById('sellImages').files).slice(0, 3);
+                const imageUrls = [];
+                for (const f of files) {
+                    const url = await uploadToSupabase(f, 'tijara/submissions');
+                    imageUrls.push(url);
+                }
+                const offerId = 'OFF-' + Math.floor(100000 + Math.random() * 900000);
+                const submissionData = {
+                    offerId,
+                    userId: currentUser.uid,
+                    sellerName: currentUser.profile?.fullName || 'Seller',
+                    sellerPhone: document.getElementById('sellPhone').value,
+                    productName: document.getElementById('sellProductName').value,
+                    category: document.getElementById('sellCategory').value,
+                    description: document.getElementById('sellDescription').value,
+                    expectedPrice: Number(document.getElementById('sellPrice').value),
+                    condition: document.getElementById('sellCondition').value,
+                    images: imageUrls,
+                    status: 'pending_review',
+                    createdAt: window.__fb.serverTimestamp(),
+                    updatedAt: window.__fb.serverTimestamp()
+                };
+                await window.__fb.addDoc(window.__fb.collection(window.__db, 'selling_submissions'), submissionData);
+                document.getElementById('sellForm').reset();
+                closeSellModal();
+                showToast("Submitted! We'll review within 24 hours.", "success");
+            } catch (err) {
+                console.error("Sell submit error:", err);
+                showToast("Upload failed: " + err.message, "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Submit For Review";
+            }
+        }
+
+        /* ---------- MY ORDERS / SELLING ---------- */
+        window.switchProgressTab = function(which) {
+            const ordersTab = document.getElementById('progBtnOrders');
+            const sellingTab = document.getElementById('progBtnSelling');
+            const ordersEl = document.getElementById('myOrdersContainer');
+            const sellingEl = document.getElementById('mySellingContainer');
+            if (which === 'orders') {
+                ordersTab.className = 'flex-1 pb-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent transition-smooth';
+                sellingTab.className = 'flex-1 pb-3 text-xs font-semibold text-secondarytext transition-smooth';
+                ordersEl.classList.remove('hidden'); sellingEl.classList.add('hidden');
+            } else {
+                sellingTab.className = 'flex-1 pb-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent transition-smooth';
+                ordersTab.className = 'flex-1 pb-3 text-xs font-semibold text-secondarytext transition-smooth';
+                sellingEl.classList.remove('hidden'); ordersEl.classList.add('hidden');
+            }
+        }
+
+        function loadUserOrdersAndSelling() {
+            if (!currentUser) return;
+            if (userOrdersUnsub) userOrdersUnsub();
+            if (userSellingUnsub) userSellingUnsub();
+
+            const ordersQ = window.__fb.query(window.__fb.collection(window.__db, 'orders'), window.__fb.where('userId', '==', currentUser.uid));
+            userOrdersUnsub = window.__fb.onSnapshot(ordersQ, (snap) => {
+                const orders = [];
+                snap.forEach(d => orders.push({ id: d.id, ...d.data() }));
+                orders.sort((a,b) => (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+                const el = document.getElementById('myOrdersContainer');
+                if (!orders.length) {
+                    el.innerHTML = `<div class="text-center py-10 text-secondarytext text-xs">No orders yet. Start shopping!</div>`;
+                    return;
+                }
+                el.innerHTML = orders.map(o => `
+                    <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 space-y-2">
+                        <div class="flex items-center justify-between pb-2 border-b border-primaryblue/10">
+                            <span class="text-[11px] font-mono text-cyanaccent">${o.orderId}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-primaryblue/15 text-cyanaccent font-semibold">${o.orderStatus || 'Pending'}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="${o.productImage || ''}" onerror="this.style.display='none'" class="w-12 h-12 rounded-lg object-cover bg-secondarybg">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-xs font-semibold text-white line-clamp-1">${o.productTitle}</h4>
+                                <p class="text-[11px] text-cyanaccent font-bold mt-0.5">${formatETB(o.totalPrice)}</p>
+                                <p class="text-[10px] text-secondarytext">${o.paymentMethod} · ${o.paymentStatus}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            });
+
+            const sellQ = window.__fb.query(window.__fb.collection(window.__db, 'selling_submissions'), window.__fb.where('userId', '==', currentUser.uid));
+            userSellingUnsub = window.__fb.onSnapshot(sellQ, (snap) => {
+                const subs = [];
+                snap.forEach(d => subs.push({ id: d.id, ...d.data() }));
+                subs.sort((a,b) => (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+                const el = document.getElementById('mySellingContainer');
+                if (!subs.length) {
+                    el.innerHTML = `<div class="text-center py-10 text-secondarytext text-xs">No selling submissions yet.</div>`;
+                    return;
+                }
+                el.innerHTML = subs.map(s => `
+                    <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 space-y-2">
+                        <div class="flex items-center justify-between pb-2 border-b border-primaryblue/10">
+                            <span class="text-[11px] font-mono text-cyanaccent">${s.offerId}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-primaryblue/15 text-cyanaccent font-semibold">${s.status}</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <img src="${s.images?.[0] || ''}" onerror="this.style.display='none'" class="w-12 h-12 rounded-lg object-cover bg-secondarybg">
+                            <div class="flex-1 min-w-0">
+                                <h4 class="text-xs font-semibold text-white line-clamp-1">${s.productName}</h4>
+                                <p class="text-[11px] text-cyanaccent font-bold mt-0.5">${formatETB(s.expectedPrice)}</p>
+                                <p class="text-[10px] text-secondarytext">${s.category} · ${s.condition || ''}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        /* ---------- TOAST ---------- */
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = message;
+            document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : (type === 'error' ? 'Oops' : 'Notice');
+            document.getElementById('toastIcon').innerHTML = type === 'success'
+                ? '<i class="fa-solid fa-circle-check"></i>'
+                : (type === 'error' ? '<i class="fa-solid fa-triangle-exclamation"></i>' : '<i class="fa-solid fa-circle-info"></i>');
+            toast.classList.remove('translate-y-20','opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20','opacity-0'), 3200);
+        }
+    </script>
 </body>
 </html>
